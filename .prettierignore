@@ -1,0 +1,9 @@
+﻿node_modules/
+dist/
+.agents/
+.git/
+.insforge/
+package-lock.json
+skills-lock.json
+.env*
+backend/supabase/.temp/

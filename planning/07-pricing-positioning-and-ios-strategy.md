@@ -1,6 +1,7 @@
 # Phase 07: Pricing Overhaul, iOS Emulation & Store Rejection Strategy
 
 ## 1. Executive Context & Real-World Constraints
+
 - **Founder Working Constraints**: 4 days/week dedicated to day-job. Delivery commitments must reflect realistic sprint capacity. Minimum delivery speed lock is **7 business days**.
 - **Hardware Constraints**: No physical iOS device or Apple Mac hardware currently available.
 - **Market Constraints**: Dual-market reality — serving high-paying international clients (USD) while capturing high-volume Bangladeshi businesses (BDT) without cannibalizing perceived value.
@@ -11,6 +12,7 @@
 ## 2. Solving the iOS Testing & Emulation Challenge (Without a Mac)
 
 ### The Technical Reality
+
 Apple strictly ties the native iOS Simulator to Xcode on macOS. You cannot run an official Apple Simulator natively inside Windows. However, world-class agencies and remote developers deploy 4 battle-tested strategies to build and test iOS apps from a Windows PC:
 
 ```
@@ -36,6 +38,7 @@ Apple strictly ties the native iOS Simulator to Xcode on macOS. You cannot run a
 ```
 
 ### Strategic Recommendation for Client Work:
+
 1. **Promote PWAs as the Smart Business Alternative**:
    - For 80% of small/mid-range clients (e-commerce, booking, portfolios), a **Progressive Web App (PWA)** is superior. It costs less, installs directly from the browser, has full push notifications (iOS 16.4+), bypasses Apple's 30% in-app transaction fee, and has **zero store rejection risk**.
 2. **Cloud Mac & Appetize.io for True Native Work**:
@@ -47,7 +50,9 @@ Apple strictly ties the native iOS Simulator to Xcode on macOS. You cannot run a
 ## 3. App Store Rejection Risk Management (Contractual & Operational Shield)
 
 ### The Problem
+
 Apple's App Store Review Team is an unpredictable third-party gatekeeper. Common rejections for hybrid or AI-built apps include:
+
 - **Guideline 4.2 (Minimum Functionality)**: "Your app is simply a repackaged website."
 - **Guideline 5.1.1 (Data Collection & Privacy)**: Missing privacy policy URL or undeclared tracking.
 - **Guideline 2.1 (App Completeness)**: Broken placeholder links or missing demo account credentials.
@@ -55,15 +60,16 @@ Apple's App Store Review Team is an unpredictable third-party gatekeeper. Common
 If your contract promises "App Live in 7 Days", an Apple review delay or rejection will cause you to breach your contract through no fault of your own.
 
 ### The Solution: The "Staging vs. Store" Contractual Boundary
+
 Enterprise agencies separate project milestones into two distinct phases:
 
 1. **Milestone A: Staging & Code Delivery (Covered by Your 7-Day Speed Lock)**
    - Custom code complete, UI tested, client approval received on staging/TestFlight.
-   - *Your 7-day guarantee applies strictly to this milestone.*
+   - _Your 7-day guarantee applies strictly to this milestone._
 2. **Milestone B: Store Compliance & Publishing (Subject to Apple Review Protocols)**
    - Client provides their Apple Developer Account ($99/yr paid directly to Apple).
    - We prepare assets, privacy labels, and submit to TestFlight / App Store.
-   - **The Store Guarantee**: *"We guarantee submission and provide up to 2 free revision cycles to address any Apple/Google compliance guidelines until approval."*
+   - **The Store Guarantee**: _"We guarantee submission and provide up to 2 free revision cycles to address any Apple/Google compliance guidelines until approval."_
 
 ---
 
@@ -71,20 +77,21 @@ Enterprise agencies separate project milestones into two distinct phases:
 
 Because of your 4-day work schedule, all delivery commitments across the portfolio are shifted from unrealistic 3–5 day turnarounds to a sustainable, elite **7–10 Business Day Sprint**:
 
-| Tier | Previous Commitment | Revised Elite Commitment | Real-World Work Schedule |
-| :--- | :--- | :--- | :--- |
-| **Starter Web** | 3–5 Days | **7–10 Days** | 3 focused work-sessions over 7–10 calendar days |
-| **Business Pro** | 5–7 Days | **10–14 Days** | 4–6 work-sessions over 2 weeks |
-| **E-Commerce Store** | 10–14 Days | **10–14 Days** | Full store, payment rails, inventory, and order dispatch |
-| **Mobile: Android Only** | 5–7 Days | **7–10 Days** | Google Play bundle, fast review turnaround |
-| **Mobile: iOS Only** | 10–14 Days | **10–14 Days** | Apple HIG compliance, TestFlight & App Store submission |
-| **Mobile: iOS + Android** | 14–21 Days | **14–21 Days** | Dual-platform Flutter codebase, simultaneous store release |
+| Tier                      | Previous Commitment | Revised Elite Commitment | Real-World Work Schedule                                   |
+| :------------------------ | :------------------ | :----------------------- | :--------------------------------------------------------- |
+| **Starter Web**           | 3–5 Days            | **7–10 Days**            | 3 focused work-sessions over 7–10 calendar days            |
+| **Business Pro**          | 5–7 Days            | **10–14 Days**           | 4–6 work-sessions over 2 weeks                             |
+| **E-Commerce Store**      | 10–14 Days          | **10–14 Days**           | Full store, payment rails, inventory, and order dispatch   |
+| **Mobile: Android Only**  | 5–7 Days            | **7–10 Days**            | Google Play bundle, fast review turnaround                 |
+| **Mobile: iOS Only**      | 10–14 Days          | **10–14 Days**           | Apple HIG compliance, TestFlight & App Store submission    |
+| **Mobile: iOS + Android** | 14–21 Days          | **14–21 Days**           | Dual-platform Flutter codebase, simultaneous store release |
 
 ---
 
 ## 5. Dual-Currency Pricing Architecture
 
 ### A. Global International Market (USD)
+
 - **Web Starter**: **$179** (Clean entry point, filter out low-quality tire kickers).
 - **Business Growth**: **$349** (Anchor tier for corporate sites, CMS, animations).
 - **E-Commerce Store**: **$499** · **10–14 Days** (Corrects the $299 inverted anomaly; reflects high value of payment rails).
@@ -95,6 +102,7 @@ Because of your 4-day work schedule, all delivery commitments across the portfol
 - **Care Growth**: **$59/mo** (Everything in Essential + 2 hours of edits, speed tuneups).
 
 ### B. Bangladesh Domestic Market (BDT)
+
 - **F-Commerce to Web Launch (উদ্যোক্তা স্পেশাল)**: **৳19,990** (~$170)
   - 1-Click WhatsApp checkout, mobile responsive, cash on delivery (COD) ready, Google Maps.
 - **Smart Business Pro (কর্পোরেট প্যাকেজ)**: **৳39,990** (~$340)

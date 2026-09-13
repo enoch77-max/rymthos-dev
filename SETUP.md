@@ -80,6 +80,7 @@ npx supabase functions deploy web-audit --no-verify-jwt
 ```
 
 Your endpoints will be live at:
+
 - `https://<your-project-ref>.supabase.co/functions/v1/lead-pipeline`
 - `https://<your-project-ref>.supabase.co/functions/v1/web-audit`
 
@@ -90,15 +91,18 @@ Your endpoints will be live at:
 When deploying your frontend (to Vercel, Netlify, Cloudflare Pages, or InsForge):
 
 Set the following environment variables in your hosting dashboard:
+
 ```env
 VITE_LEAD_API=https://<your-project-ref>.supabase.co/functions/v1/lead-pipeline
 VITE_AUDIT_API=https://<your-project-ref>.supabase.co/functions/v1/web-audit
 ```
 
 To build locally for production:
+
 ```bash
 npm run build
 ```
+
 This produces a single standalone file at `dist/index.html` (via `vite-plugin-singlefile`) which can be deployed anywhere or opened directly.
 
 ---

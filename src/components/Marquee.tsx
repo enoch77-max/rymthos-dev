@@ -4,8 +4,20 @@ import BrandIcon from './BrandIcon';
 
 // Core product-building stack only — no AI tooling here.
 const items = [
-  'React', 'Next.js', 'TypeScript', 'Flutter', 'Node.js', 'PostgreSQL',
-  'Tailwind', 'Firebase', 'Stripe', 'Docker', 'AWS', 'GraphQL', 'Figma', 'Python',
+  'React',
+  'Next.js',
+  'TypeScript',
+  'Flutter',
+  'Node.js',
+  'PostgreSQL',
+  'Tailwind',
+  'Firebase',
+  'Stripe',
+  'Docker',
+  'AWS',
+  'GraphQL',
+  'Figma',
+  'Python',
 ];
 
 function Row({ hidden = false }: { hidden?: boolean }) {

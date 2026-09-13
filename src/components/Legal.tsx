@@ -36,7 +36,9 @@ const TERMS: Section[] = [
   },
   {
     t: '4. What\u2019s included in care plans',
-    p: ['Care plans keep your existing product healthy. They are not a bucket of free development.'],
+    p: [
+      'Care plans keep your existing product healthy. They are not a bucket of free development.',
+    ],
     bullets: [
       'Essential & Growth cover monitoring, backups, security patches, domain/hosting management, and bug fixes for what we built.',
       'Growth adds up to 2 hours/month of small changes (text, images, settings). Unused hours don\u2019t roll over.',
@@ -171,12 +173,17 @@ export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void 
     <div className="fixed inset-0 z-[85] bg-paper text-ink overflow-y-auto">
       <div className="sticky top-0 z-10 bg-paper/90 backdrop-blur-md border-b-2 border-ink">
         <div className="max-w-3xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
-          <button onClick={onClose} className="group flex items-center gap-2 text-sm font-semibold hover:text-verm transition-colors">
+          <button
+            onClick={onClose}
+            className="group flex items-center gap-2 text-sm font-semibold hover:text-verm transition-colors"
+          >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back
           </button>
           <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 bg-ink text-lime flex items-center justify-center"><Icon className="w-3.5 h-3.5" /></span>
+            <span className="w-7 h-7 bg-ink text-lime flex items-center justify-center">
+              <Icon className="w-3.5 h-3.5" />
+            </span>
             <span className="t-display text-base lg:text-lg">{title}</span>
           </div>
           <span className="t-label text-mut hidden sm:block">Updated Jan 2026</span>
@@ -185,7 +192,9 @@ export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void 
 
       <div className="max-w-3xl mx-auto px-5 lg:px-8 py-12">
         <div className="mb-10">
-          <div className="t-label text-verm mb-3">{doc === 'terms' ? 'The agreement between us' : 'Your data, your rules'}</div>
+          <div className="t-label text-verm mb-3">
+            {doc === 'terms' ? 'The agreement between us' : 'Your data, your rules'}
+          </div>
           <h1 className="t-display text-4xl lg:text-6xl mb-4">{title}</h1>
           <p className="text-mut text-sm leading-relaxed max-w-xl">
             {doc === 'terms'
@@ -196,10 +205,15 @@ export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void 
 
         <div className="space-y-8">
           {sections.map((s) => (
-            <section key={s.t} className="border-l-2 border-line-2 pl-6 hover:border-verm transition-colors">
+            <section
+              key={s.t}
+              className="border-l-2 border-line-2 pl-6 hover:border-verm transition-colors"
+            >
               <h2 className="font-semibold text-lg mb-2">{s.t}</h2>
               {s.p?.map((para, i) => (
-                <p key={i} className="text-sm text-mut leading-relaxed mb-2">{para}</p>
+                <p key={i} className="text-sm text-mut leading-relaxed mb-2">
+                  {para}
+                </p>
               ))}
               {s.bullets && (
                 <ul className="space-y-2">
@@ -217,9 +231,13 @@ export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void 
 
         <div className="mt-12 bg-ink text-paper p-6">
           <p className="text-sm text-paper/70 leading-relaxed">
-            Questions about anything here? Message us before you commit. A two-minute answer now saves everyone a headache later.
+            Questions about anything here? Message us before you commit. A two-minute answer now
+            saves everyone a headache later.
           </p>
-          <a href="mailto:rymthos.dev@gmail.com" className="inline-block mt-3 text-sm font-semibold text-lime hover:text-verm transition-colors">
+          <a
+            href="mailto:rymthos.dev@gmail.com"
+            className="inline-block mt-3 text-sm font-semibold text-lime hover:text-verm transition-colors"
+          >
             rymthos.dev@gmail.com →
           </a>
         </div>

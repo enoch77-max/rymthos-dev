@@ -39,6 +39,7 @@ This document tracks all upcoming milestones, architectural enhancements, and do
 ## Priority 4: Showcase Projects Strategic Roadmap
 
 ### 1. 100ToolCrate (`100toolcrate.com`)
+
 - **Current State**: Live tooling platform with 100+ browser tools.
 - **Next Steps**:
   - Add missing OpenGraph image card (`og:image`) for viral sharing on LinkedIn/Twitter.
@@ -47,6 +48,7 @@ This document tracks all upcoming milestones, architectural enhancements, and do
   - Monetization & Pro tier: API access for batch file conversions and PDF tools.
 
 ### 2. Salah Companion (`github.com/enoch77-max/Salah_Companion`)
+
 - **Current State**: Open-source Flutter app with zero trackers and zero ads.
 - **Next Steps**:
   - Prepare Google Play Store & Apple App Store listings (screenshots, localized descriptions).
@@ -54,12 +56,14 @@ This document tracks all upcoming milestones, architectural enhancements, and do
   - Position it as the benchmark case study for zero-knowledge privacy architecture and Flutter cross-platform mastery.
 
 ### 3. Commerce Engine (In Progress)
+
 - **Current State**: Headless storefront with Stripe checkout and PostgreSQL inventory.
 - **Next Steps**:
   - Deploy a live interactive staging demo so prospective e-commerce clients can experience the sub-second checkout flow live.
   - Connect with bKash/Nagad mock gateway for Bangladesh prospective clients.
 
 ### 4. Pulse Analytics (In Progress)
+
 - **Current State**: Real-time BI dashboard with role-based access.
 - **Next Steps**:
   - Deploy a sandbox demo dashboard with interactive charts, dark mode toggle, and dummy metrics.

@@ -1,5 +1,3 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 
 const included = [
@@ -14,29 +12,23 @@ const included = [
 ];
 
 export default function SmallBusiness({ currency = 'USD' }: { currency?: 'USD' | 'BDT' }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '600px 0px' });
   const go = () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="offer" ref={ref} className="relative py-28 lg:py-36 overflow-hidden">
+    <section id="offer" className="relative py-28 lg:py-36 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <div className="t-label text-verm mb-5">(08) · SMALL BUSINESS SPECIAL</div>
             <h2 className="t-display text-6xl lg:text-8xl text-ink mb-6">
-              Big-studio<br />
+              Big-studio
+              <br />
               quality, <span className="bg-lime px-3 inline-block -rotate-1">small budget.</span>
             </h2>
             <p className="text-mut text-lg leading-relaxed max-w-xl mb-8">
-              Most small businesses get a recycled template with the logo swapped out.
-              You get a site custom engineered for your brand with 1-click WhatsApp order capture,
-              fast mobile loading, and local Google Maps presence.
+              Most small businesses get a recycled template with the logo swapped out. You get a
+              site custom engineered for your brand with 1-click WhatsApp order capture, fast mobile
+              loading, and local Google Maps presence.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-x-8 gap-y-3 mb-10 max-w-xl">
@@ -59,31 +51,28 @@ export default function SmallBusiness({ currency = 'USD' }: { currency?: 'USD' |
                 <ArrowRight className="w-4 h-4" />
               </span>
             </button>
-          </motion.div>
+          </div>
 
           {/* price ticket */}
-          <motion.div
-            initial={{ opacity: 0, rotate: 3, y: 24 }}
-            animate={inView ? { opacity: 1, rotate: 2, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="lg:col-span-5"
-          >
-            <div className="relative bg-ink text-paper border-2 border-ink p-10 hard-shadow-verm">
+          <div className="lg:col-span-5">
+            <div className="relative bg-ink text-paper border-2 border-ink p-6 sm:p-10 hard-shadow-verm">
               {/* perforation */}
               <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-paper border-2 border-ink" />
               <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-6 h-6 rounded-full bg-paper border-2 border-ink" />
 
               <div className="t-label text-paper/50 mb-4">LAUNCH TICKET · LIMITED SLOTS</div>
-              <div className="flex items-baseline gap-4 mb-1">
-                <span className="t-display text-7xl lg:text-8xl text-lime">
+              <div className="flex flex-wrap items-baseline gap-2 sm:gap-4 mb-1">
+                <span className="t-display text-5xl sm:text-6xl lg:text-7xl text-lime tracking-tight">
                   {currency === 'USD' ? '$149' : '৳16,990'}
                 </span>
-                <span className="t-mono text-paper/40 line-through text-xl">
+                <span className="t-mono text-paper/40 line-through text-lg sm:text-xl">
                   {currency === 'USD' ? '$399' : '৳45,000'}
                 </span>
               </div>
               <div className="text-xs text-paper/60 mb-2">
-                {currency === 'USD' ? 'or ৳16,990 BDT for local businesses' : 'or $149 USD for international founders'}
+                {currency === 'USD'
+                  ? 'or ৳16,990 BDT for local businesses'
+                  : 'or $149 USD for international founders'}
               </div>
               <div className="t-label text-verm mb-8">SAVE 62% · THIS MONTH</div>
 
@@ -106,7 +95,7 @@ export default function SmallBusiness({ currency = 'USD' }: { currency?: 'USD' |
                 NO. 003 / 05 · ADMIT ONE PROJECT
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

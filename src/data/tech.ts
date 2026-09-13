@@ -1,6 +1,13 @@
 export type TechCategory =
-  | 'Frontend' | 'Backend' | 'Mobile' | 'Database' | 'Cloud & DevOps'
-  | 'AI' | 'Design' | 'Payments' | 'Commerce & CMS';
+  | 'Frontend'
+  | 'Backend'
+  | 'Mobile'
+  | 'Database'
+  | 'Cloud & DevOps'
+  | 'AI'
+  | 'Design'
+  | 'Payments'
+  | 'Commerce & CMS';
 
 export interface Tech {
   name: string;
@@ -56,7 +63,24 @@ export const techs: Tech[] = [
 ];
 
 export const categories: TechCategory[] = [
-  'Frontend', 'Backend', 'Mobile', 'Database', 'Cloud & DevOps', 'AI', 'Design', 'Payments', 'Commerce & CMS',
+  'Frontend',
+  'Backend',
+  'Mobile',
+  'Database',
+  'Cloud & DevOps',
+  'AI',
+  'Design',
+  'Payments',
+  'Commerce & CMS',
 ];
 
-export const heroChips = ['React', 'TypeScript', 'Flutter', 'Node.js', 'Figma', 'Stripe', 'Firebase', 'Tailwind'];
+export const heroChips = [
+  'React',
+  'TypeScript',
+  'Flutter',
+  'Node.js',
+  'Figma',
+  'Stripe',
+  'Firebase',
+  'Tailwind',
+];

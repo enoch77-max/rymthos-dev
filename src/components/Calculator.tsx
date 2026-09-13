@@ -1,8 +1,17 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, Globe, ShoppingCart, Smartphone, Code2, Check,
-  Server, Mail, Wrench, ArrowRight, Info,
+  ArrowLeft,
+  Globe,
+  ShoppingCart,
+  Smartphone,
+  Code2,
+  Check,
+  Server,
+  Mail,
+  Wrench,
+  ArrowRight,
+  Info,
 } from 'lucide-react';
 
 type TypeKey = 'website' | 'ecommerce' | 'mobile' | 'webapp';
@@ -13,7 +22,10 @@ interface PlanPricing {
   bdt: number;
 }
 
-const TYPES: Record<TypeKey, { label: string; icon: typeof Globe; blurb: string; plans: PlanPricing[] }> = {
+const TYPES: Record<
+  TypeKey,
+  { label: string; icon: typeof Globe; blurb: string; plans: PlanPricing[] }
+> = {
   website: {
     label: 'Website',
     icon: Globe,
@@ -73,8 +85,22 @@ const CARE: { name: string; usd: number; bdt: number; desc: string }[] = [
   { name: 'Growth', usd: 59, bdt: 5990, desc: '+ bug fixes, speed tuning & 2h edits/mo' },
 ];
 
-export default function Calculator({ onClose, onContact }: { onClose: () => void; onContact: () => void }) {
-  const [currency, setCurrency] = useState<'USD' | 'BDT'>('USD');
+interface CalculatorProps {
+  onClose: () => void;
+  onContact: () => void;
+  currency?: 'USD' | 'BDT';
+  onCurrencyChange?: (c: 'USD' | 'BDT') => void;
+}
+
+export default function Calculator({
+  onClose,
+  onContact,
+  currency: externalCurrency,
+  onCurrencyChange,
+}: CalculatorProps) {
+  const [internalCurrency, setInternalCurrency] = useState<'USD' | 'BDT'>('USD');
+  const currency = externalCurrency ?? internalCurrency;
+  const setCurrency = onCurrencyChange ?? setInternalCurrency;
   const [type, setType] = useState<TypeKey>('website');
   const [planIdx, setPlanIdx] = useState(0);
   const [addons, setAddons] = useState<number[]>([]);
@@ -113,7 +139,10 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
       {/* header */}
       <div className="sticky top-0 z-10 bg-paper/90 backdrop-blur-md border-b-2 border-ink">
         <div className="max-w-[1200px] mx-auto px-5 lg:px-10 h-16 flex items-center justify-between">
-          <button onClick={onClose} className="group flex items-center gap-2 text-sm font-semibold hover:text-verm transition-colors">
+          <button
+            onClick={onClose}
+            className="group flex items-center gap-2 text-sm font-semibold hover:text-verm transition-colors"
+          >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to site
           </button>
@@ -130,7 +159,9 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
               ))}
             </div>
             <span className="t-display text-lg hidden sm:block">COST CALCULATOR</span>
-            <span className="t-label bg-ink text-paper px-2 py-1 hidden md:block">Estimates only</span>
+            <span className="t-label bg-ink text-paper px-2 py-1 hidden md:block">
+              Estimates only
+            </span>
           </div>
         </div>
       </div>
@@ -148,14 +179,21 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
                 return (
                   <button
                     key={k}
-                    onClick={() => { setType(k); setPlanIdx(0); }}
+                    onClick={() => {
+                      setType(k);
+                      setPlanIdx(0);
+                    }}
                     className={`text-left p-5 border-2 transition-all ${
-                      active ? 'border-ink bg-ink text-paper hard-shadow-verm' : 'border-ink bg-card hover:-translate-y-0.5'
+                      active
+                        ? 'border-ink bg-ink text-paper hard-shadow-verm'
+                        : 'border-ink bg-card hover:-translate-y-0.5'
                     }`}
                   >
                     <T.icon className={`w-5 h-5 mb-3 ${active ? 'text-lime' : 'text-verm'}`} />
                     <div className="font-semibold">{T.label}</div>
-                    <div className={`text-xs mt-0.5 ${active ? 'text-paper/60' : 'text-mut'}`}>{T.blurb}</div>
+                    <div className={`text-xs mt-0.5 ${active ? 'text-paper/60' : 'text-mut'}`}>
+                      {T.blurb}
+                    </div>
                   </button>
                 );
               })}
@@ -171,12 +209,15 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
                   key={p.name}
                   onClick={() => setPlanIdx(i)}
                   className={`p-4 border-2 text-left transition-all ${
-                    planIdx === i ? 'border-ink bg-lime hard-shadow-sm' : 'border-ink bg-card hover:-translate-y-0.5'
+                    planIdx === i
+                      ? 'border-ink bg-lime hard-shadow-sm'
+                      : 'border-ink bg-card hover:-translate-y-0.5'
                   }`}
                 >
                   <div className="font-semibold text-sm mb-1">{p.name}</div>
                   <div className="t-display text-xl">
-                    {sym}{getPrice(p.usd, p.bdt).toLocaleString()}
+                    {sym}
+                    {getPrice(p.usd, p.bdt).toLocaleString()}
                   </div>
                 </button>
               ))}
@@ -194,17 +235,24 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
                     key={a.name}
                     onClick={() => toggleAddon(i)}
                     className={`group flex items-center gap-3 px-4 py-3 border-2 text-left transition-all ${
-                      on ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-card hover:border-ink hover:-translate-y-px'
+                      on
+                        ? 'border-ink bg-ink text-paper'
+                        : 'border-line-2 bg-card hover:border-ink hover:-translate-y-px'
                     }`}
                   >
-                    <span className={`w-[18px] h-[18px] border-2 flex items-center justify-center shrink-0 transition-colors ${
-                      on ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
-                    }`}>
+                    <span
+                      className={`w-[18px] h-[18px] border-2 flex items-center justify-center shrink-0 transition-colors ${
+                        on ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
+                      }`}
+                    >
                       {on && <Check className="w-3 h-3 text-paper" strokeWidth={3} />}
                     </span>
                     <span className="flex-1 text-[13px] font-medium leading-snug">{a.name}</span>
-                    <span className={`t-mono text-[11px] shrink-0 tabular ${on ? 'text-lime' : 'text-mut-2'}`}>
-                      +{sym}{getPrice(a.usd, a.bdt).toLocaleString()}
+                    <span
+                      className={`t-mono text-[11px] shrink-0 tabular ${on ? 'text-lime' : 'text-mut-2'}`}
+                    >
+                      +{sym}
+                      {getPrice(a.usd, a.bdt).toLocaleString()}
                     </span>
                   </button>
                 );
@@ -221,16 +269,24 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
                   key={c.name}
                   onClick={() => setCare(i)}
                   className={`p-4 border-2 text-left transition-all ${
-                    care === i ? 'border-ink bg-ink text-paper hard-shadow-sm' : 'border-ink bg-card hover:-translate-y-0.5'
+                    care === i
+                      ? 'border-ink bg-ink text-paper hard-shadow-sm'
+                      : 'border-ink bg-card hover:-translate-y-0.5'
                   }`}
                 >
                   <Wrench className={`w-4 h-4 mb-2 ${care === i ? 'text-lime' : 'text-verm'}`} />
                   <div className="font-semibold text-sm flex items-baseline gap-1.5">
-                    {c.name} {c.usd > 0 && <span className="t-mono text-xs text-verm">
-                      {sym}{getPrice(c.usd, c.bdt).toLocaleString()}/mo
-                    </span>}
+                    {c.name}{' '}
+                    {c.usd > 0 && (
+                      <span className="t-mono text-xs text-verm">
+                        {sym}
+                        {getPrice(c.usd, c.bdt).toLocaleString()}/mo
+                      </span>
+                    )}
                   </div>
-                  <div className={`text-[11px] mt-1 ${care === i ? 'text-paper/60' : 'text-mut'}`}>{c.desc}</div>
+                  <div className={`text-[11px] mt-1 ${care === i ? 'text-paper/60' : 'text-mut'}`}>
+                    {c.desc}
+                  </div>
                 </button>
               ))}
             </div>
@@ -242,14 +298,24 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { v: 5, l: 'Managed basic cloud', d: currency === 'USD' ? '~$5/mo for sites' : '~৳550/mo' },
-                  { v: 25, l: 'Pro scalable cloud', d: currency === 'USD' ? '~$25/mo for stores & apps' : '~৳2,800/mo' },
+                  {
+                    v: 5,
+                    l: 'Managed basic cloud',
+                    d: currency === 'USD' ? '~$5/mo for sites' : '~৳550/mo',
+                  },
+                  {
+                    v: 25,
+                    l: 'Pro scalable cloud',
+                    d: currency === 'USD' ? '~$25/mo for stores & apps' : '~৳2,800/mo',
+                  },
                 ].map((h) => (
                   <button
                     key={h.v}
                     onClick={() => setHosting(h.v)}
                     className={`p-4 border-2 text-left transition-all ${
-                      hosting === h.v ? 'border-ink bg-lime hard-shadow-sm' : 'border-ink bg-card hover:-translate-y-0.5'
+                      hosting === h.v
+                        ? 'border-ink bg-lime hard-shadow-sm'
+                        : 'border-ink bg-card hover:-translate-y-0.5'
                     }`}
                   >
                     <Server className="w-4 h-4 mb-2" />
@@ -292,7 +358,8 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
                   transition={{ duration: 0.25 }}
                   className="t-display text-4xl lg:text-5xl text-lime"
                 >
-                  {sym}{build.toLocaleString()}
+                  {sym}
+                  {build.toLocaleString()}
                 </motion.span>
               </AnimatePresence>
             </div>
@@ -325,11 +392,15 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
                   transition={{ duration: 0.25 }}
                   className="t-display text-3xl lg:text-4xl text-paper block text-right"
                 >
-                  {sym}{Math.round(running).toLocaleString()}<span className="text-base text-paper/50">/{billing}</span>
+                  {sym}
+                  {Math.round(running).toLocaleString()}
+                  <span className="text-base text-paper/50">/{billing}</span>
                 </motion.span>
               </AnimatePresence>
               <div className="text-[11px] text-paper/40 mt-2 space-y-1">
-                <div>Hosting + Care {CARE[care].usd > 0 && '(includes 2 months free on yearly)'}</div>
+                <div>
+                  Hosting + Care {CARE[care].usd > 0 && '(includes 2 months free on yearly)'}
+                </div>
                 {billing === 'yr' && <div>Includes domain registration at cost</div>}
               </div>
             </div>
@@ -344,7 +415,8 @@ export default function Calculator({ onClose, onContact }: { onClose: () => void
 
             <div className="flex gap-2 mt-5 text-[11px] text-paper/40 leading-relaxed">
               <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              Estimates only. Your final quote is fixed in writing before we build. Zero surprise fees, ever.
+              Estimates only. Your final quote is fixed in writing before we build. Zero surprise
+              fees, ever.
             </div>
           </div>
         </div>

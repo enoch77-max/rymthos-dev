@@ -1,6 +1,16 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
-import { Mail, Phone, MessageCircle, Globe, Send, CheckCircle2, ArrowUpRight, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import {
+  Mail,
+  Phone,
+  MessageCircle,
+  Globe,
+  Send,
+  CheckCircle2,
+  ArrowUpRight,
+  Check,
+} from 'lucide-react';
+import founderPhoto from '../assets/founder.jpg';
 
 type LegalDoc = 'terms' | 'privacy';
 
@@ -49,13 +59,17 @@ const methods = [
 ];
 
 export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) => void }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '600px 0px' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [via, setVia] = useState<'inbox' | 'whatsapp'>('inbox');
   const [agree, setAgree] = useState(false);
   const [hp, setHp] = useState(''); // honeypot: humans never see or fill this
-  const [form, setForm] = useState({ name: '', email: '', type: 'Website', budget: '$200–$500', message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    type: 'Website',
+    budget: '$200–$500',
+    message: '',
+  });
 
   useEffect(() => {
     const onPrefill = (e: Event) => {
@@ -138,7 +152,9 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
           body: JSON.stringify({ ...form, kind: 'project' }),
         });
         if (res.ok) delivered = true;
-      } catch { /* offline host or backend down: keep going */ }
+      } catch {
+        /* offline host or backend down: keep going */
+      }
     }
 
     // 2) Web3Forms inbox copy, regardless of backend state.
@@ -158,7 +174,9 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
           }),
         });
         if (res.ok) delivered = true;
-      } catch { /* same: keep going */ }
+      } catch {
+        /* same: keep going */
+      }
     }
 
     if (delivered) {
@@ -171,33 +189,25 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
     setStatus('sent');
   };
 
-  const field = 'w-full bg-transparent border-b-2 border-line-2 focus:border-verm py-3 text-ink text-base outline-none transition-colors placeholder:text-mut-2';
+  const field =
+    'w-full bg-transparent border-b-2 border-line-2 focus:border-verm py-3 text-ink text-base outline-none transition-colors placeholder:text-mut-2';
   const label = 't-label text-mut block mb-2';
 
   return (
-    <section id="contact" ref={ref} className="relative py-28 lg:py-36 bg-paper-2 border-t-2 border-ink">
+    <section id="contact" className="relative py-28 lg:py-36 bg-paper-2 border-t-2 border-ink">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="mb-16"
-        >
+        <div className="mb-16">
           <div className="t-label text-verm mb-5">(12) · CONTACT</div>
           <h2 className="t-display text-6xl lg:text-9xl text-ink">
-            Let's make<br />
+            Let's make
+            <br />
             something <span className="text-verm">worth shipping.</span>
           </h2>
-        </motion.div>
+        </div>
 
         <div className="grid lg:grid-cols-12 gap-10">
           {/* form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             {status === 'sent' ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
@@ -233,48 +243,113 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                 className="bg-card border-2 border-ink hard-shadow p-12 text-center"
               >
                 <h3 className="t-display text-3xl text-ink mb-2">Couldn't send.</h3>
-                <p className="text-mut max-w-sm mx-auto mb-6">No worries. Send the same brief directly:</p>
+                <p className="text-mut max-w-sm mx-auto mb-6">
+                  No worries. Send the same brief directly:
+                </p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button onClick={openWhatsApp} className="bg-[#25D366] text-paper px-5 py-3 text-sm font-semibold hover:bg-ink transition-colors">
+                  <button
+                    onClick={openWhatsApp}
+                    className="bg-[#25D366] text-paper px-5 py-3 text-sm font-semibold hover:bg-ink transition-colors"
+                  >
                     Send via WhatsApp
                   </button>
-                  <button onClick={openEmail} className="border-2 border-ink px-5 py-3 text-sm font-semibold hover:bg-ink hover:text-paper transition-colors">
+                  <button
+                    onClick={openEmail}
+                    className="border-2 border-ink px-5 py-3 text-sm font-semibold hover:bg-ink hover:text-paper transition-colors"
+                  >
                     Send via Email
                   </button>
                 </div>
-                <button onClick={() => setStatus('idle')} className="block mx-auto mt-5 t-label text-mut hover:text-ink transition-colors">
+                <button
+                  onClick={() => setStatus('idle')}
+                  className="block mx-auto mt-5 t-label text-mut hover:text-ink transition-colors"
+                >
                   Back to form
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={submit} className="bg-card border-2 border-ink hard-shadow p-8 lg:p-10 space-y-7">
+              <form
+                onSubmit={submit}
+                className="bg-card border-2 border-ink hard-shadow p-8 lg:p-10 space-y-7"
+              >
                 <div className="grid sm:grid-cols-2 gap-7">
                   <div>
-                    <label htmlFor="name" className={label}>Your name</label>
-                    <input id="name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} placeholder="Jane Founder" />
+                    <label htmlFor="name" className={label}>
+                      Your name
+                    </label>
+                    <input
+                      id="name"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className={field}
+                      placeholder="Jane Founder"
+                    />
                   </div>
                   <div>
-                    <label htmlFor="email" className={label}>Email</label>
-                    <input id="email" required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={field} placeholder="jane@brand.com" />
+                    <label htmlFor="email" className={label}>
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      required
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className={field}
+                      placeholder="jane@brand.com"
+                    />
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-7">
                   <div>
-                    <label htmlFor="project-type" className={label}>Project type</label>
-                    <select id="project-type" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className={`${field} appearance-none cursor-pointer`}>
-                      {['Website', 'E-Commerce', 'Mobile App', 'Web App', 'Branding', 'Other'].map((o) => <option key={o}>{o}</option>)}
+                    <label htmlFor="project-type" className={label}>
+                      Project type
+                    </label>
+                    <select
+                      id="project-type"
+                      value={form.type}
+                      onChange={(e) => setForm({ ...form, type: e.target.value })}
+                      className={`${field} appearance-none cursor-pointer`}
+                    >
+                      {['Website', 'E-Commerce', 'Mobile App', 'Web App', 'Branding', 'Other'].map(
+                        (o) => (
+                          <option key={o}>{o}</option>
+                        )
+                      )}
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="budget" className={label}>Budget</label>
-                    <select id="budget" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} className={`${field} appearance-none cursor-pointer`}>
-                      {['Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+'].map((o) => <option key={o}>{o}</option>)}
+                    <label htmlFor="budget" className={label}>
+                      Budget
+                    </label>
+                    <select
+                      id="budget"
+                      value={form.budget}
+                      onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                      className={`${field} appearance-none cursor-pointer`}
+                    >
+                      {['Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+'].map(
+                        (o) => (
+                          <option key={o}>{o}</option>
+                        )
+                      )}
                     </select>
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="message" className={label}>The vision</label>
-                  <textarea id="message" required rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${field} resize-none`} placeholder="Goals, timeline, references. Anything that helps us quote accurately." />
+                  <label htmlFor="message" className={label}>
+                    The vision
+                  </label>
+                  <textarea
+                    id="message"
+                    required
+                    rows={4}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className={`${field} resize-none`}
+                    placeholder="Goals, timeline, references. Anything that helps us quote accurately."
+                  />
                 </div>
 
                 {/* honeypot — invisible to people, irresistible to bots */}
@@ -296,20 +371,31 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                     onChange={(e) => setAgree(e.target.checked)}
                     className="sr-only"
                   />
-                  <span className={`w-5 h-5 border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                    agree ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
-                  }`}>
+                  <span
+                    className={`w-5 h-5 border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                      agree ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
+                    }`}
+                  >
                     {agree && <Check className="w-3 h-3 text-paper" strokeWidth={3} />}
                   </span>
                   <span className="text-xs text-mut leading-relaxed">
                     I’ve read and agree to the{' '}
-                    <button type="button" onClick={() => onOpenLegal('terms')} className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors">
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal('terms')}
+                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors"
+                    >
                       Terms &amp; Conditions
                     </button>{' '}
                     and{' '}
-                    <button type="button" onClick={() => onOpenLegal('privacy')} className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors">
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal('privacy')}
+                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors"
+                    >
                       Privacy Policy
-                    </button>.
+                    </button>
+                    .
                   </span>
                 </label>
 
@@ -325,28 +411,32 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                     </span>
                   </button>
                   <span className="t-label text-mut">
-                    {API_ENDPOINT || WEB3FORMS_KEY ? 'Sent straight to our inbox' : 'Delivered via WhatsApp'} or{' '}
-                    <button type="button" onClick={openEmail} className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors">email</button>
+                    {API_ENDPOINT || WEB3FORMS_KEY
+                      ? 'Sent straight to our inbox'
+                      : 'Delivered via WhatsApp'}{' '}
+                    or{' '}
+                    <button
+                      type="button"
+                      onClick={openEmail}
+                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors"
+                    >
+                      email
+                    </button>
                   </span>
                 </div>
               </form>
             )}
-          </motion.div>
+          </div>
 
           {/* channels */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="lg:col-span-5 space-y-4"
-          >
+          <div className="lg:col-span-5 space-y-4">
             {/* who answers — identity at the moment of commitment */}
             <div className="flex items-center gap-4 bg-ink text-paper p-4">
               <img
-                src="/photo.jpg"
+                src={founderPhoto}
                 onError={(e) => {
                   const t = e.currentTarget as HTMLImageElement;
-                  if (!t.src.includes('postimg.cc')) t.src = 'https://i.postimg.cc/7LmBHj90/Man-wearing-structured-coat-2K-202608122133-1.jpg';
+                  if (t.src !== '/photo.jpg') t.src = '/photo.jpg';
                 }}
                 alt="Md. Billal Hossain"
                 loading="lazy"
@@ -354,7 +444,9 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                 className="w-12 h-12 object-cover border-2 border-paper/20 grayscale"
               />
               <div>
-                <div className="text-sm font-semibold">A real human answers. Never a ticket queue.</div>
+                <div className="text-sm font-semibold">
+                  A real human answers. Never a ticket queue.
+                </div>
                 <div className="t-label text-paper/50 mt-1">Real replies · within 24h</div>
               </div>
             </div>
@@ -384,11 +476,12 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
             <div className="bg-ink text-paper border-2 border-ink p-6">
               <div className="t-label text-paper/50 mb-3">What happens next</div>
               <p className="text-sm text-paper/80 leading-relaxed">
-                Scope and fixed quote within <span className="text-lime font-semibold">48 hours</span>.
-                Currently booking the next sprint.
+                Scope and fixed quote within{' '}
+                <span className="text-lime font-semibold">48 hours</span>. Currently booking the
+                next sprint.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,10 +1,21 @@
-import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import {
-  SearchCheck, ArrowRight, CheckCircle2, AlertTriangle, XCircle,
-  ShieldCheck, RefreshCw, Copy, Check, MessageSquare, Terminal,
-  TrendingDown, TrendingUp, Sparkles, ExternalLink, Globe, Lock,
-  Smartphone, Eye, Layers, Zap
+  SearchCheck,
+  ArrowRight,
+  CheckCircle2,
+  XCircle,
+  ShieldCheck,
+  RefreshCw,
+  Copy,
+  Check,
+  MessageSquare,
+  TrendingDown,
+  TrendingUp,
+  Globe,
+  Lock,
+  Smartphone,
+  Zap,
 } from 'lucide-react';
 import { AUDIT_ENDPOINT, WA_NUMBER } from '../lib/lead';
 
@@ -34,11 +45,26 @@ export interface AuditReportData {
 }
 
 const BLACKLIST = [
-  'google.com', 'facebook.com', 'amazon.com', 'youtube.com',
-  'instagram.com', 'tiktok.com', 'twitter.com', 'x.com',
-  'linkedin.com', 'apple.com', 'microsoft.com', 'netflix.com',
-  'wikipedia.org', 'reddit.com', 'github.com', 'cloudflare.com',
-  'yahoo.com', 'bing.com', 'pinterest.com', 'whatsapp.com'
+  'google.com',
+  'facebook.com',
+  'amazon.com',
+  'youtube.com',
+  'instagram.com',
+  'tiktok.com',
+  'twitter.com',
+  'x.com',
+  'linkedin.com',
+  'apple.com',
+  'microsoft.com',
+  'netflix.com',
+  'wikipedia.org',
+  'reddit.com',
+  'github.com',
+  'cloudflare.com',
+  'yahoo.com',
+  'bing.com',
+  'pinterest.com',
+  'whatsapp.com',
 ];
 
 function getOrCreateVisitorToken(): string {
@@ -52,9 +78,6 @@ function getOrCreateVisitorToken(): string {
 }
 
 export default function AuditBand() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '600px 0px' });
-
   const [url, setUrl] = useState('');
   const [err, setErr] = useState('');
   const [state, setState] = useState<'idle' | 'scanning' | 'result' | 'limit_reached'>('idle');
@@ -87,7 +110,11 @@ export default function AuditBand() {
   ];
 
   const normalize = (raw: string) =>
-    raw.trim().toLowerCase().replace(/^(https?:\/\/)+/, '').replace(/\/+$/, '');
+    raw
+      .trim()
+      .toLowerCase()
+      .replace(/^(https?:\/\/)+/, '')
+      .replace(/\/+$/, '');
 
   const isValidDomain = (v: string) =>
     v.length > 0 && !v.includes(' ') && /^(?:[\w-]+\.)+[a-z]{2,}(?:[/?#]\S*)?$/.test(v);
@@ -110,7 +137,9 @@ export default function AuditBand() {
 
     const isBlacklisted = BLACKLIST.some((b) => cleanHost === b || cleanHost.endsWith('.' + b));
     if (isBlacklisted) {
-      setErr('Major platforms and social networks are excluded. Please test your own business or client website.');
+      setErr(
+        'Major platforms and social networks are excluded. Please test your own business or client website.'
+      );
       return;
     }
 
@@ -134,7 +163,7 @@ export default function AuditBand() {
             'x-visitor-token': visitorToken,
           },
           body: JSON.stringify({ url: fullUrl, visitorToken }),
-          signal: AbortSignal.timeout(9500),
+          signal: AbortSignal.timeout(22000),
         });
 
         if (res.status === 429) {
@@ -152,30 +181,57 @@ export default function AuditBand() {
           const json = await res.json();
           if (json.ok) {
             // Standardize issues format
-            const rawIssues = json.issues || [];
-            const criticals = json.criticalIssues || [];
-            const warns = json.warnings || [];
-            
-            const normalizedIssues: AuditIssue[] = rawIssues.length > 0
-              ? rawIssues
-              : [
-                  ...criticals.map((c: any) => ({
-                    title: c.title,
-                    category: 'Security & Protection',
-                    whatIsWrong: c.detail || c.whatIsWrong || '',
-                    whatItCostsYou: 'Lost trust and potential visitor drop-off.',
-                    simpleFix: c.fix || c.simpleFix || '',
-                    severity: 'Critical',
-                  })),
-                  ...warns.map((w: any) => ({
-                    title: w.title,
-                    category: 'Visual Design & Mobile Layout',
-                    whatIsWrong: w.detail || w.whatIsWrong || '',
-                    whatItCostsYou: 'Reduced conversion and visual friction.',
-                    simpleFix: w.fix || w.simpleFix || '',
-                    severity: 'Warning',
-                  })),
-                ];
+            const rawIssues: any[] = json.issues || [];
+            const criticals: any[] = json.criticalIssues || [];
+            const warns: any[] = json.warnings || [];
+
+            const list =
+              rawIssues.length > 0
+                ? rawIssues
+                : [
+                    ...criticals.map((c) => ({
+                      title: c.title,
+                      category: 'Security & Protection',
+                      whatIsWrong: c.detail || c.whatIsWrong || '',
+                      whatItCostsYou: 'Lost trust and potential visitor drop-off.',
+                      simpleFix: c.fix || c.simpleFix || '',
+                      severity: 'Critical',
+                    })),
+                    ...warns.map((w) => ({
+                      title: w.title,
+                      category: 'Visual Design & Mobile Layout',
+                      whatIsWrong: w.detail || w.whatIsWrong || '',
+                      whatItCostsYou: 'Reduced conversion and visual friction.',
+                      simpleFix: w.fix || w.simpleFix || '',
+                      severity: 'Warning',
+                    })),
+                  ];
+
+            const normalizedIssues: AuditIssue[] = list.map((iss) => {
+              const catRaw = String(iss.category || '');
+              let cat: AuditIssue['category'] = 'Speed & Search Ranking';
+              if (/security|protect|auth|script/i.test(catRaw)) {
+                cat = 'Security & Protection';
+              } else if (/mobile|visual|layout|design|usability|ui/i.test(catRaw)) {
+                cat = 'Visual Design & Mobile Layout';
+              }
+              const sev =
+                iss.severity === 'Critical' || iss.severity === 'High' ? 'Critical' : 'Warning';
+              return {
+                title: String(iss.title || 'Identified Issue'),
+                category: cat,
+                whatIsWrong: String(iss.whatIsWrong || iss.detail || ''),
+                whatItCostsYou: String(
+                  iss.whatItCostsYou || 'Reduces visitor retention and conversion rate.'
+                ),
+                simpleFix: String(
+                  iss.simpleFix ||
+                    iss.fix ||
+                    'Optimize responsive styles and server security configurations.'
+                ),
+                severity: sev,
+              };
+            });
 
             data = {
               domain: json.domain,
@@ -236,10 +292,21 @@ export default function AuditBand() {
       'KEY ISSUES DETECTED (' + report.issues.length + '):',
       ...report.issues.map(
         (iss, idx) =>
-          (idx + 1) + '. [' + (iss.category || 'General') + '] ' + iss.title + '\n' +
-          '   Problem: ' + iss.whatIsWrong + '\n' +
-          '   Impact: ' + iss.whatItCostsYou + '\n' +
-          '   Fix: ' + iss.simpleFix
+          idx +
+          1 +
+          '. [' +
+          (iss.category || 'General') +
+          '] ' +
+          iss.title +
+          '\n' +
+          '   Problem: ' +
+          iss.whatIsWrong +
+          '\n' +
+          '   Impact: ' +
+          iss.whatItCostsYou +
+          '\n' +
+          '   Fix: ' +
+          iss.simpleFix
       ),
       '',
       'BUSINESS IMPACT:',
@@ -263,7 +330,16 @@ export default function AuditBand() {
       window.dispatchEvent(
         new CustomEvent('prefill-brief', {
           detail: {
-            message: 'Hi Billal, I just ran a diagnostic audit on my website (' + report.domain + '). Score: ' + report.score + '/100 (' + report.siteType + '). Identified issues: ' + report.issues.map((i) => i.title).join(', ') + '. I want Rymthos Dev to optimize my site and fix these issues.',
+            message:
+              'Hi Billal, I just ran a diagnostic audit on my website (' +
+              report.domain +
+              '). Score: ' +
+              report.score +
+              '/100 (' +
+              report.siteType +
+              '). Identified issues: ' +
+              report.issues.map((i) => i.title).join(', ') +
+              '. I want Rymthos Dev to optimize my site and fix these issues.',
             type: report.siteType.includes('Commerce') ? 'E-Commerce' : 'Website',
           },
         })
@@ -289,18 +365,13 @@ export default function AuditBand() {
   };
 
   return (
-    <section ref={ref} id="audit" className="relative bg-ink text-paper overflow-hidden py-24 lg:py-32">
+    <section id="audit" className="relative bg-ink text-paper overflow-hidden py-24 lg:py-32">
       {/* Background radial glow */}
       <div className="absolute -left-28 top-0 w-[420px] h-[420px] bg-verm/15 rounded-full blur-[140px]" />
       <div className="absolute -right-28 bottom-0 w-[420px] h-[420px] bg-lime/10 rounded-full blur-[140px]" />
 
       <div className="relative max-w-[1440px] mx-auto px-5 lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="mb-12"
-        >
+        <div className="mb-12">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2.5 t-label text-lime">
               <SearchCheck className="w-4 h-4" />
@@ -313,8 +384,8 @@ export default function AuditBand() {
                 remainingAudits > 1
                   ? 'border-lime/40 bg-lime/10 text-lime'
                   : remainingAudits === 1
-                  ? 'border-amber-400/40 bg-amber-400/10 text-amber-400'
-                  : 'border-verm/40 bg-verm/10 text-verm'
+                    ? 'border-amber-400/40 bg-amber-400/10 text-amber-400'
+                    : 'border-verm/40 bg-verm/10 text-verm'
               }`}
             >
               <Zap className="w-3.5 h-3.5 shrink-0" />
@@ -325,14 +396,15 @@ export default function AuditBand() {
           </div>
 
           <h2 className="t-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] max-w-4xl">
-            Audit your website.<br />
+            Audit your website.
+            <br />
             <span className="text-verm">Find what's hurting your customers &amp; sales.</span>
           </h2>
           <p className="text-paper/60 leading-relaxed max-w-2xl mt-4 text-sm md:text-base">
             Enter your website address. Our system scans mobile screen cutoffs, font readability,
             customer ordering friction, and security gaps — explained in plain, normal language.
           </p>
-        </motion.div>
+        </div>
 
         {/* ========================================================================= */}
         {/* STATE 1: IDLE / INPUT */}
@@ -428,14 +500,18 @@ export default function AuditBand() {
               </div>
               <div className="space-y-4">
                 <div>
-                  <span className="t-label text-verm font-bold">COMPLIMENTARY DAILY LIMIT REACHED</span>
+                  <span className="t-label text-verm font-bold">
+                    COMPLIMENTARY DAILY LIMIT REACHED
+                  </span>
                   <h3 className="t-display text-2xl lg:text-3xl text-paper mt-1">
                     You have used your 2 free audits for today.
                   </h3>
                 </div>
                 <p className="text-paper/80 text-sm md:text-base leading-relaxed max-w-2xl">
-                  To keep this diagnostic tool fast and accessible to real business owners, we limit free scans to 2 per day.
-                  If you need a <strong>complete, in-depth security and visual overhaul</strong> of your website or web app, discuss directly with Md. Billal Hossain.
+                  To keep this diagnostic tool fast and accessible to real business owners, we limit
+                  free scans to 2 per day. If you need a{' '}
+                  <strong>complete, in-depth security and visual overhaul</strong> of your website
+                  or web app, discuss directly with Md. Billal Hossain.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -451,7 +527,14 @@ export default function AuditBand() {
                   </button>
 
                   <a
-                    href={'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hi Billal, I audited my site on your portfolio and reached the 2-audit limit. I would like to discuss an in-depth audit and quote.')}
+                    href={
+                      'https://wa.me/' +
+                      WA_NUMBER +
+                      '?text=' +
+                      encodeURIComponent(
+                        'Hi Billal, I audited my site on your portfolio and reached the 2-audit limit. I would like to discuss an in-depth audit and quote.'
+                      )
+                    }
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center gap-2.5 border-2 border-paper/20 bg-paper/10 px-5 py-3.5 text-sm font-semibold hover:border-lime hover:text-lime transition-colors"
@@ -490,7 +573,11 @@ export default function AuditBand() {
                   <div
                     key={idx}
                     className={`flex items-center gap-3 transition-opacity duration-300 ${
-                      isDone ? 'text-lime opacity-90' : isCurrent ? 'text-paper font-semibold' : 'text-paper/20'
+                      isDone
+                        ? 'text-lime opacity-90'
+                        : isCurrent
+                          ? 'text-paper font-semibold'
+                          : 'text-paper/20'
                     }`}
                   >
                     {isDone ? (
@@ -562,8 +649,8 @@ export default function AuditBand() {
                     {report.score < 50
                       ? 'Needs Attention'
                       : report.score < 75
-                      ? 'Moderate Friction'
-                      : 'Healthy Foundation'}
+                        ? 'Moderate Friction'
+                        : 'Healthy Foundation'}
                   </div>
                 </div>
                 <div
@@ -571,8 +658,8 @@ export default function AuditBand() {
                     report.score < 50
                       ? 'text-verm'
                       : report.score < 75
-                      ? 'text-amber-400'
-                      : 'text-lime'
+                        ? 'text-amber-400'
+                        : 'text-lime'
                   }`}
                 >
                   {report.score}
@@ -589,7 +676,9 @@ export default function AuditBand() {
                     <TrendingDown className="w-5 h-5" />
                   </div>
                   <div className="space-y-2 flex-1">
-                    <div className="t-label text-verm font-bold">WHAT THIS MEANS FOR YOUR BUSINESS</div>
+                    <div className="t-label text-verm font-bold">
+                      WHAT THIS MEANS FOR YOUR BUSINESS
+                    </div>
                     <p className="text-sm md:text-base text-paper/90 leading-relaxed">
                       {report.businessImpact}
                     </p>
@@ -599,7 +688,9 @@ export default function AuditBand() {
                       <div className="bg-ink/90 border border-verm/40 p-4 mt-3 text-xs text-paper/90 flex items-start gap-3">
                         <span className="text-lg leading-none">🇧🇩</span>
                         <div>
-                          <strong className="text-lime block mb-1">Founder Note (Local Business Reality):</strong>
+                          <strong className="text-lime block mb-1">
+                            Founder Note (Local Business Reality):
+                          </strong>
                           <span className="leading-relaxed">{report.banglishNote}</span>
                         </div>
                       </div>
@@ -639,8 +730,8 @@ export default function AuditBand() {
                               issue.category === 'Security & Protection'
                                 ? 'bg-verm/20 text-verm'
                                 : issue.category === 'Visual Design & Mobile Layout'
-                                ? 'bg-amber-400/20 text-amber-400'
-                                : 'bg-lime/20 text-lime'
+                                  ? 'bg-amber-400/20 text-amber-400'
+                                  : 'bg-lime/20 text-lime'
                             }`}
                           >
                             {issue.category || 'Architecture'}
@@ -719,7 +810,11 @@ export default function AuditBand() {
                     onClick={copyReport}
                     className="flex items-center gap-2 border-2 border-paper/20 px-4 py-3.5 text-sm font-semibold text-paper/70 hover:text-paper hover:border-paper/40 transition-colors"
                   >
-                    {copied ? <Check className="w-4 h-4 text-lime" /> : <Copy className="w-4 h-4" />}
+                    {copied ? (
+                      <Check className="w-4 h-4 text-lime" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
                     {copied ? 'Report copied!' : 'Copy report'}
                   </button>
                 </div>
@@ -752,9 +847,7 @@ function generateIntelligentAudit(domain: string): AuditReportData {
   const isTools = /crate|tool|calc|converter|regex|json|format|minify|compress|test/i.test(d);
   const isEcom = /shop|store|mart|wear|fashion|cloth|shoe|buy|cart|market|bazar|daraz/i.test(d);
   const isClinic = /dental|clinic|doctor|health|care|med|pharma|smile/i.test(d);
-  const isRestaurant = /cafe|food|restaurant|kitchen|dine|pizza|burger/i.test(d);
   const isPortfolio = /portfolio|billal|dev|design|cv|resume|works|agency/i.test(d);
-  const isSaaS = /app|soft|cloud|tech|io|ai|platform/i.test(d);
   const isBD = d.endsWith('.bd') || /bd|dhaka|bengal/i.test(d);
 
   let siteType = 'Professional Business Website';
@@ -771,17 +864,23 @@ function generateIntelligentAudit(domain: string): AuditReportData {
     issues.push({
       title: 'Unprotected Script Vulnerability',
       category: 'Security & Protection',
-      whatIsWrong: 'The website does not restrict where browser scripts can execute from, leaving the door open for malicious third parties to inject scam popups or manipulate tool outputs.',
-      whatItCostsYou: 'Users and developers visiting your tools will immediately lose trust and leave if their browser displays security warnings or unverified popups.',
-      simpleFix: 'Add strict website security rules that only permit trusted scripts from your own domain.',
+      whatIsWrong:
+        'The website does not restrict where browser scripts can execute from, leaving the door open for malicious third parties to inject scam popups or manipulate tool outputs.',
+      whatItCostsYou:
+        'Users and developers visiting your tools will immediately lose trust and leave if their browser displays security warnings or unverified popups.',
+      simpleFix:
+        'Add strict website security rules that only permit trusted scripts from your own domain.',
       severity: 'Critical',
     });
     issues.push({
       title: 'Missing Social Preview Cards',
       category: 'Visual Design & Mobile Layout',
-      whatIsWrong: 'When users share your tools on WhatsApp, Twitter, or Discord, the link displays as plain text with no graphic preview.',
-      whatItCostsYou: 'Shared links without visual preview images receive up to 60% fewer clicks, limiting viral word-of-mouth growth.',
-      simpleFix: 'Add visual preview tags with branded tool screenshots to make shared links visually engaging.',
+      whatIsWrong:
+        'When users share your tools on WhatsApp, Twitter, or Discord, the link displays as plain text with no graphic preview.',
+      whatItCostsYou:
+        'Shared links without visual preview images receive up to 60% fewer clicks, limiting viral word-of-mouth growth.',
+      simpleFix:
+        'Add visual preview tags with branded tool screenshots to make shared links visually engaging.',
       severity: 'Warning',
     });
   } else if (isEcom) {
@@ -790,16 +889,21 @@ function generateIntelligentAudit(domain: string): AuditReportData {
     issues.push({
       title: 'Order Redirection Friction',
       category: 'Speed & Search Ranking',
-      whatIsWrong: 'Customers cannot complete their order in 1 click on-site and are forced to message manually on Facebook or wait for a reply.',
-      whatItCostsYou: 'Over 45% of online shoppers abandon their purchase when forced into manual messaging queues.',
-      simpleFix: 'Deploy instant 1-click on-site checkout with automated WhatsApp order confirmation.',
+      whatIsWrong:
+        'Customers cannot complete their order in 1 click on-site and are forced to message manually on Facebook or wait for a reply.',
+      whatItCostsYou:
+        'Over 45% of online shoppers abandon their purchase when forced into manual messaging queues.',
+      simpleFix:
+        'Deploy instant 1-click on-site checkout with automated WhatsApp order confirmation.',
       severity: 'Critical',
     });
     issues.push({
       title: 'Missing Automatic Order Tracking',
       category: 'Visual Design & Mobile Layout',
-      whatIsWrong: 'Customers have no self-serve way to check the status of their order or view past purchases.',
-      whatItCostsYou: 'Creates endless repetitive customer support messages asking "Where is my parcel?"',
+      whatIsWrong:
+        'Customers have no self-serve way to check the status of their order or view past purchases.',
+      whatItCostsYou:
+        'Creates endless repetitive customer support messages asking "Where is my parcel?"',
       simpleFix: 'Add lightweight 1-tap phone number order lookup with live delivery status.',
       severity: 'Warning',
     });
@@ -809,8 +913,10 @@ function generateIntelligentAudit(domain: string): AuditReportData {
     issues.push({
       title: 'Absent 24/7 Self-Serve Appointment Booking',
       category: 'Visual Design & Mobile Layout',
-      whatIsWrong: 'Patients must call during clinic hours to book a consultation. There is no automated evening booking calendar.',
-      whatItCostsYou: 'Over 40% of patients look for medical services after 8 PM and book with neighboring clinics that allow instant online booking.',
+      whatIsWrong:
+        'Patients must call during clinic hours to book a consultation. There is no automated evening booking calendar.',
+      whatItCostsYou:
+        'Over 40% of patients look for medical services after 8 PM and book with neighboring clinics that allow instant online booking.',
       simpleFix: 'Integrate a live synchronized booking calendar with instant SMS confirmation.',
       severity: 'Critical',
     });
@@ -820,8 +926,10 @@ function generateIntelligentAudit(domain: string): AuditReportData {
     issues.push({
       title: 'Mobile Touch Target Tightness',
       category: 'Visual Design & Mobile Layout',
-      whatIsWrong: 'Interactive project buttons and links are spaced too closely together for comfortable finger taps on smartphones.',
-      whatItCostsYou: 'Recruiters and prospective clients browsing on mobile experience mis-taps and leave before viewing your best work.',
+      whatIsWrong:
+        'Interactive project buttons and links are spaced too closely together for comfortable finger taps on smartphones.',
+      whatItCostsYou:
+        'Recruiters and prospective clients browsing on mobile experience mis-taps and leave before viewing your best work.',
       simpleFix: 'Expand touch targets to minimum 44px with comfortable responsive spacing.',
       severity: 'Warning',
     });
@@ -829,9 +937,12 @@ function generateIntelligentAudit(domain: string): AuditReportData {
     issues.push({
       title: 'Unprotected Connection Downgrade Risk',
       category: 'Security & Protection',
-      whatIsWrong: 'The site does not force browsers to permanently use encrypted connections on public Wi-Fi networks.',
-      whatItCostsYou: 'Browsers may show "Not Secure" warnings to prospective clients, destroying their confidence in your business.',
-      simpleFix: 'Enable permanent encryption rules in your server settings to ensure every connection stays fully secure.',
+      whatIsWrong:
+        'The site does not force browsers to permanently use encrypted connections on public Wi-Fi networks.',
+      whatItCostsYou:
+        'Browsers may show "Not Secure" warnings to prospective clients, destroying their confidence in your business.',
+      simpleFix:
+        'Enable permanent encryption rules in your server settings to ensure every connection stays fully secure.',
       severity: 'Critical',
     });
   }
@@ -839,18 +950,19 @@ function generateIntelligentAudit(domain: string): AuditReportData {
   const businessImpact = isTools
     ? 'Your platform provides useful tools, but missing script security and unoptimized social sharing preview cards prevent word-of-mouth growth.'
     : isEcom
-    ? 'Forcing customers to message manually to place orders causes an estimated 40% to 55% loss in completed sales. Modern buyers expect immediate on-site checkout.'
-    : 'Unresponsive mobile elements and missing security rules cause prospective clients to bounce and damage your organic Google discoverability.';
+      ? 'Forcing customers to message manually to place orders causes an estimated 40% to 55% loss in completed sales. Modern buyers expect immediate on-site checkout.'
+      : 'Unresponsive mobile elements and missing security rules cause prospective clients to bounce and damage your organic Google discoverability.';
 
-  const banglishNote = isBD || isEcom
-    ? 'Website theke customer-ke Facebook inbox e pathale instant sales bounce kore. Automatic on-site checkout thakle sales 40%+ barano possible.'
-    : undefined;
+  const banglishNote =
+    isBD || isEcom
+      ? 'Website theke customer-ke Facebook inbox e pathale instant sales bounce kore. Automatic on-site checkout thakle sales 40%+ barano possible.'
+      : undefined;
 
   const estimatedRecovery = isEcom
     ? '+35% to +50% checkout completion rate'
     : isClinic
-    ? '+40% increase in after-hours appointment bookings'
-    : '+30% to +45% increase in mobile visitor retention';
+      ? '+40% increase in after-hours appointment bookings'
+      : '+30% to +45% increase in mobile visitor retention';
 
   return {
     domain,

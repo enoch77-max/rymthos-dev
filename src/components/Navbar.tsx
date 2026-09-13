@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, ArrowUp, Calculator, Mail, Phone, MessageCircle } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  ArrowUp,
+  Calculator,
+  Mail,
+  Phone,
+  MessageCircle,
+} from 'lucide-react';
 import { SA_PHONE_NUMBER, SA_PHONE_RAW, BD_PHONE_DISPLAY, WA_NUMBER, EMAIL } from '../lib/lead';
 
 const links = [
@@ -57,14 +66,22 @@ export default function Navbar({
     window.addEventListener('scroll', onScroll, { passive: true });
     const tick = () => {
       const d = new Date();
-      setTime(d.toLocaleTimeString('en-US', {
-        hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC',
-      }));
+      setTime(
+        d.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'UTC',
+        })
+      );
       setQuarter(`Q${Math.floor(d.getMonth() / 3) + 1} ${d.getFullYear()}`);
     };
     tick();
     const i = setInterval(tick, 30000);
-    return () => { window.removeEventListener('scroll', onScroll); clearInterval(i); };
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearInterval(i);
+    };
   }, []);
 
   const go = (h: string) => {
@@ -100,7 +117,14 @@ export default function Navbar({
       >
         <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
           <div className="flex items-center justify-between h-16">
-            <a href="#home" onClick={(e) => { e.preventDefault(); go('#home'); }} className="flex items-baseline gap-1">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                go('#home');
+              }}
+              className="flex items-baseline gap-1"
+            >
               <span className="t-display text-xl tracking-tight">RYMTHOS</span>
               <span className="t-mono text-[10px] text-verm">®DEV</span>
             </a>
@@ -112,11 +136,16 @@ export default function Navbar({
                   <a
                     key={l.href}
                     href={l.href}
-                    onClick={(e) => { e.preventDefault(); go(l.href); }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      go(l.href);
+                    }}
                     className={`t-label transition-colors relative py-1 ${isActive ? 'text-ink' : 'text-mut hover:text-ink'}`}
                   >
                     {l.label}
-                    <span className={`absolute -bottom-0.5 left-0 h-[2px] bg-verm transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`} />
+                    <span
+                      className={`absolute -bottom-0.5 left-0 h-[2px] bg-verm transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`}
+                    />
                   </a>
                 );
               })}
@@ -169,7 +198,9 @@ export default function Navbar({
             className="fixed inset-0 z-[90] bg-ink text-paper flex flex-col"
           >
             <div className="max-w-[1440px] mx-auto px-5 lg:px-10 w-full h-24 flex items-center justify-between">
-              <span className="t-display text-xl">RYMTHOS<span className="t-mono text-[10px] text-verm ml-1">®DEV</span></span>
+              <span className="t-display text-xl">
+                RYMTHOS<span className="t-mono text-[10px] text-verm ml-1">®DEV</span>
+              </span>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
@@ -187,7 +218,10 @@ export default function Navbar({
                     <motion.a
                       key={l.href}
                       href={l.href}
-                      onClick={(e) => { e.preventDefault(); go(l.href); }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(l.href);
+                      }}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.05 + i * 0.04 }}
@@ -210,7 +244,9 @@ export default function Navbar({
                       <button
                         onClick={() => onToggleCurrency('USD')}
                         className={`py-2 text-xs font-semibold border transition-colors ${
-                          currency === 'USD' ? 'bg-verm text-paper border-verm' : 'border-paper/20 text-paper/70'
+                          currency === 'USD'
+                            ? 'bg-verm text-paper border-verm'
+                            : 'border-paper/20 text-paper/70'
                         }`}
                       >
                         $ US Dollar (USD)
@@ -218,7 +254,9 @@ export default function Navbar({
                       <button
                         onClick={() => onToggleCurrency('BDT')}
                         className={`py-2 text-xs font-semibold border transition-colors ${
-                          currency === 'BDT' ? 'bg-verm text-paper border-verm' : 'border-paper/20 text-paper/70'
+                          currency === 'BDT'
+                            ? 'bg-verm text-paper border-verm'
+                            : 'border-paper/20 text-paper/70'
                         }`}
                       >
                         ৳ Bangladeshi Taka (BDT)
@@ -230,7 +268,10 @@ export default function Navbar({
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  onClick={() => { setOpen(false); onOpenCalc(); }}
+                  onClick={() => {
+                    setOpen(false);
+                    onOpenCalc();
+                  }}
                   className="group bg-lime text-ink border-2 border-lime p-6 text-left hover:bg-verm hover:border-verm transition-colors hard-shadow-sm"
                 >
                   <div className="flex items-center gap-3 mb-2">
@@ -238,7 +279,10 @@ export default function Navbar({
                     <span className="t-label">Interactive tool</span>
                   </div>
                   <div className="t-display text-3xl mb-1">Cost Calculator</div>
-                  <p className="text-sm opacity-70">Build your estimate with plan, add-ons, care, and hosting. See the number before you talk to us.</p>
+                  <p className="text-sm opacity-70">
+                    Build your estimate with plan, add-ons, care, and hosting. See the number before
+                    you talk to us.
+                  </p>
                 </motion.button>
 
                 <motion.div
@@ -248,26 +292,48 @@ export default function Navbar({
                   className="border border-paper/15 p-6 space-y-3"
                 >
                   <div className="t-label text-paper/40 mb-2">Direct</div>
-                  <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 text-sm text-paper/80 hover:text-verm transition-colors">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="flex items-center gap-3 text-sm text-paper/80 hover:text-verm transition-colors"
+                  >
                     <Mail className="w-4 h-4" /> {EMAIL}
                   </a>
-                  <a href={`tel:+${SA_PHONE_RAW}`} className="flex items-center justify-between text-sm text-paper/80 hover:text-verm transition-colors">
+                  <a
+                    href={`tel:+${SA_PHONE_RAW}`}
+                    className="flex items-center justify-between text-sm text-paper/80 hover:text-verm transition-colors"
+                  >
                     <span className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-lime" /> {SA_PHONE_NUMBER}
                     </span>
-                    <span className="text-[10px] text-lime border border-lime/30 px-1.5 py-0.5 font-mono">Direct Call (KSA)</span>
+                    <span className="text-[10px] text-lime border border-lime/30 px-1.5 py-0.5 font-mono">
+                      Direct Call (KSA)
+                    </span>
                   </a>
-                  <a href={`https://wa.me/${SA_PHONE_RAW}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-sm text-paper/80 hover:text-verm transition-colors">
+                  <a
+                    href={`https://wa.me/${SA_PHONE_RAW}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-sm text-paper/80 hover:text-verm transition-colors"
+                  >
                     <span className="flex items-center gap-3">
                       <MessageCircle className="w-4 h-4 text-emerald-400" /> {SA_PHONE_NUMBER}
                     </span>
-                    <span className="text-[10px] text-emerald-400 border border-emerald-400/30 px-1.5 py-0.5 font-mono">WhatsApp (KSA)</span>
+                    <span className="text-[10px] text-emerald-400 border border-emerald-400/30 px-1.5 py-0.5 font-mono">
+                      WhatsApp (KSA)
+                    </span>
                   </a>
-                  <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-sm text-paper/80 hover:text-verm transition-colors">
+                  <a
+                    href={`https://wa.me/${WA_NUMBER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-sm text-paper/80 hover:text-verm transition-colors"
+                  >
                     <span className="flex items-center gap-3">
                       <MessageCircle className="w-4 h-4 text-paper/70" /> {BD_PHONE_DISPLAY}
                     </span>
-                    <span className="text-[10px] text-paper/40 border border-paper/20 px-1.5 py-0.5 font-mono">WhatsApp (BD)</span>
+                    <span className="text-[10px] text-paper/40 border border-paper/20 px-1.5 py-0.5 font-mono">
+                      WhatsApp (BD)
+                    </span>
                   </a>
                 </motion.div>
               </div>

@@ -1,6 +1,7 @@
 # Phase 02: Supabase Architecture & Database Migration
 
 ## 1. Objectives
+
 1. Replace the legacy InsForge backend with a modern, production-grade **Supabase** infrastructure.
 2. Structure PostgreSQL tables for both client inquiries (`leads`) and live website diagnostic runs (`audit_reports`).
 3. Enforce strict **Row Level Security (RLS)** with zero public key leaks.
@@ -63,6 +64,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_reports_created ON public.audit_reports (cr
 ## 3. Row Level Security (RLS) Policy Architecture
 
 To ensure total security:
+
 ```sql
 -- 1. Lock down tables by default
 ALTER TABLE public.leads ENABLE ROW LEVEL SECURITY;
@@ -84,6 +86,7 @@ CREATE POLICY "Deny public read on audit_reports" ON public.audit_reports
 ## 4. Supabase Edge Functions Architecture
 
 Two isolated edge functions will be set up in the Supabase project:
+
 1. `supabase/functions/lead-pipeline/index.ts`:
    - Validates incoming form input + honeypot.
    - Invokes OpenRouter DeepSeek V4 Flash for lead analysis & scoring.

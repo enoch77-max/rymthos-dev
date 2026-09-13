@@ -2,8 +2,7 @@
 // Single-color wordmarks use Simple Icons' real SVG paths masked in brand hex;
 // multi-color marks are hand-built to match the originals. Transparent bg.
 
-const MASK_URL = (slug: string) =>
-  `https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${slug}.svg`;
+const MASK_URL = (slug: string) => `https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${slug}.svg`;
 
 function Mark({ slug, color, className }: { slug: string; color: string; className: string }) {
   return (
@@ -59,11 +58,20 @@ export const localLogos: PaymentLogo[] = [
     node: (
       <span className={wrap} title="Nagad">
         <svg viewBox="0 0 24 24" className="h-8 w-8" aria-hidden>
-          <path d="M15.2 7a7.1 7.1 0 1 1-6.4-1.6" fill="none" stroke="#F6921E" strokeWidth="3.2" strokeLinecap="round" />
+          <path
+            d="M15.2 7a7.1 7.1 0 1 1-6.4-1.6"
+            fill="none"
+            stroke="#F6921E"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
           <polygon points="8.6,4.6 11.2,3.9 11.6,6.2 9.2,6.5" fill="#F6921E" />
           <polygon points="11.8,3.8 14.4,3.2 14.1,5.5 12.2,5.7" fill="#E31E24" />
           <circle cx="11.7" cy="10.6" r="1.25" fill="#E31E24" />
-          <path d="M10.7 12.2l2.2.8 1.9-.4.4 1.1-1.9.7.7 1.9-1.1.4-.8-2-1.7.6-.5-1Z" fill="#E31E24" />
+          <path
+            d="M10.7 12.2l2.2.8 1.9-.4.4 1.1-1.9.7.7 1.9-1.1.4-.8-2-1.7.6-.5-1Z"
+            fill="#E31E24"
+          />
         </svg>
         <span className={`${brandText} text-[1.7rem] text-[#E31E24]`}>নগদ</span>
       </span>
@@ -87,7 +95,9 @@ export const localLogos: PaymentLogo[] = [
     name: 'SSLCommerz',
     node: (
       <span className={wrap} title="SSLCommerz">
-        <span className="bg-[#00A9E0] text-white text-xs font-extrabold px-1.5 py-1 rounded-[3px]">SSL</span>
+        <span className="bg-[#00A9E0] text-white text-xs font-extrabold px-1.5 py-1 rounded-[3px]">
+          SSL
+        </span>
         <span className={`${brandText} text-[1.35rem] text-[#0077B6]`}>Commerz</span>
       </span>
     ),
@@ -114,7 +124,9 @@ export const localLogos: PaymentLogo[] = [
           <rect x="15.6" y="10" width="1.4" height="4.5" fill="#C2185B" opacity=".5" />
         </svg>
         <span className={`${brandText} text-[1.05rem] leading-[1.1] text-[#7C2D8E]`}>
-          Cash on<br />Delivery
+          Cash on
+          <br />
+          Delivery
         </span>
       </span>
     ),
@@ -131,7 +143,9 @@ export const localLogos: PaymentLogo[] = [
           <rect x="2.8" y="18.6" width="18.4" height="2.6" fill="#101013" />
         </svg>
         <span className={`${brandText} text-[1.05rem] leading-[1.1] text-ink`}>
-          Bank<br />Transfer
+          Bank
+          <br />
+          Transfer
         </span>
       </span>
     ),
@@ -139,7 +153,14 @@ export const localLogos: PaymentLogo[] = [
 ];
 
 export const globalLogos: PaymentLogo[] = [
-  { name: 'Visa', node: <span className={wrap}><Mark slug="visa" color="#1A1F71" className="h-7 w-[4.8rem]" /></span> },
+  {
+    name: 'Visa',
+    node: (
+      <span className={wrap}>
+        <Mark slug="visa" color="#1A1F71" className="h-7 w-[4.8rem]" />
+      </span>
+    ),
+  },
   {
     name: 'Mastercard',
     node: (
@@ -149,12 +170,28 @@ export const globalLogos: PaymentLogo[] = [
           <circle cx="40" cy="20" r="15" fill="#F79E1B" />
           <path d="M32 7.31 A15 15 0 0 1 32 32.69 A15 15 0 0 1 32 7.31 Z" fill="#FF5F00" />
         </svg>
-        <span className="font-semibold text-[1.15rem] lowercase tracking-tight text-[#4a4a4a]">mastercard</span>
+        <span className="font-semibold text-[1.15rem] lowercase tracking-tight text-[#4a4a4a]">
+          mastercard
+        </span>
       </span>
     ),
   },
-  { name: 'American Express', node: <span className={wrap}><Mark slug="americanexpress" color="#006FCF" className="h-8 w-8" /></span> },
-  { name: 'Stripe', node: <span className={wrap}><Mark slug="stripe" color="#635BFF" className="h-6 w-[4.4rem]" /></span> },
+  {
+    name: 'American Express',
+    node: (
+      <span className={wrap}>
+        <Mark slug="americanexpress" color="#006FCF" className="h-8 w-8" />
+      </span>
+    ),
+  },
+  {
+    name: 'Stripe',
+    node: (
+      <span className={wrap}>
+        <Mark slug="stripe" color="#635BFF" className="h-6 w-[4.4rem]" />
+      </span>
+    ),
+  },
   {
     name: 'PayPal',
     node: (
@@ -189,9 +226,24 @@ export const globalLogos: PaymentLogo[] = [
     node: (
       <span className={wrap} title="Flutterwave">
         <svg viewBox="0 0 24 24" className="h-7 w-8" aria-hidden fill="none">
-          <path d="M4 6C4 6 8.5 7 11.5 10C14.5 13 15.5 18 15.5 18" stroke="#F5A623" strokeWidth="2.8" strokeLinecap="round" />
-          <path d="M8.5 6C8.5 6 13 7 16 10C19 13 20 18 20 18" stroke="#E31E24" strokeWidth="2.8" strokeLinecap="round" />
-          <path d="M4 12C4 12 7 13 9 15C11 17 11.5 20 11.5 20" stroke="#00A9E0" strokeWidth="2.8" strokeLinecap="round" />
+          <path
+            d="M4 6C4 6 8.5 7 11.5 10C14.5 13 15.5 18 15.5 18"
+            stroke="#F5A623"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8.5 6C8.5 6 13 7 16 10C19 13 20 18 20 18"
+            stroke="#E31E24"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M4 12C4 12 7 13 9 15C11 17 11.5 20 11.5 20"
+            stroke="#00A9E0"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
         </svg>
         <span className="font-bold text-[1.3rem] text-ink tracking-tight">Flutterwave</span>
       </span>

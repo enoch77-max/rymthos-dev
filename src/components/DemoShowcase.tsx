@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ShoppingBasket, Stethoscope, Wrench, UtensilsCrossed, Home, Dumbbell } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ShoppingBasket,
+  Stethoscope,
+  Wrench,
+  UtensilsCrossed,
+  Home,
+  Dumbbell,
+} from 'lucide-react';
 
 const slides = [
   {
@@ -79,10 +89,15 @@ export default function DemoShowcase() {
   const [dragging, setDragging] = useState(false);
   const startX = useRef<number | null>(null);
   const moved = useRef(false);
-  const goContact = () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+  const goContact = () =>
+    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
   const step = (d: number) => setIdx((i) => (i + d + slides.length) % slides.length);
 
-  const onDown = (e: React.PointerEvent) => { startX.current = e.clientX; moved.current = false; setDragging(true); };
+  const onDown = (e: React.PointerEvent) => {
+    startX.current = e.clientX;
+    moved.current = false;
+    setDragging(true);
+  };
   const onMove = (e: React.PointerEvent) => {
     if (startX.current === null) return;
     const dx = e.clientX - startX.current;
@@ -109,28 +124,32 @@ export default function DemoShowcase() {
   const s = slides[idx];
 
   return (
-    <section id="showroom" ref={ref} className="relative py-28 lg:py-36 bg-ink text-paper overflow-hidden">
+    <section
+      id="showroom"
+      ref={ref}
+      className="relative py-28 lg:py-36 bg-ink text-paper overflow-hidden"
+    >
       <div className="absolute -top-40 right-[-10%] w-[560px] h-[560px] bg-verm/10 rounded-full blur-[180px] animate-floaty" />
-      <div className="absolute bottom-[-20%] left-[-8%] w-[460px] h-[460px] bg-lime/8 rounded-full blur-[160px] animate-floaty" style={{ animationDelay: '2s' }} />
+      <div
+        className="absolute bottom-[-20%] left-[-8%] w-[460px] h-[460px] bg-lime/8 rounded-full blur-[160px] animate-floaty"
+        style={{ animationDelay: '2s' }}
+      />
 
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10 relative">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
-        >
+        <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <div className="t-label text-lime mb-5">(04) · THE SHOWROOM</div>
             <h2 className="t-display text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
-              Watch them<br />work. <span className="text-verm">Then picture yours.</span>
+              Watch them
+              <br />
+              work. <span className="text-verm">Then picture yours.</span>
             </h2>
           </div>
           <p className="text-paper/50 max-w-sm text-sm leading-relaxed md:text-right">
-            Seven businesses, seven sectors. Drag through them — every one is
-            built to move a number that matters.
+            Seven businesses, seven sectors. Drag through them — every one is built to move a number
+            that matters.
           </p>
-        </motion.div>
+        </div>
 
         {/* stage */}
         <div
@@ -154,7 +173,12 @@ export default function DemoShowcase() {
               className="absolute inset-0"
               style={{ x: dragging ? dragX * 0.15 : 0 }}
             >
-              <img src={s.img} alt={s.title} className="absolute inset-0 w-full h-full object-cover animate-kenburns" loading="lazy" />
+              <img
+                src={s.img}
+                alt={s.title}
+                className="absolute inset-0 w-full h-full object-cover animate-kenburns"
+                loading="lazy"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
 
@@ -166,7 +190,9 @@ export default function DemoShowcase() {
                   </span>
                   <span className="t-label text-white/70">{s.sector}</span>
                 </div>
-                <span className="t-label text-white/40">0{idx + 1} — 0{slides.length}</span>
+                <span className="t-label text-white/40">
+                  0{idx + 1} — 0{slides.length}
+                </span>
               </div>
 
               {/* bottom block */}
@@ -174,19 +200,30 @@ export default function DemoShowcase() {
                 <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
                   <div>
                     <h3 className="t-display text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-[-0.03em] text-white">
-                      {s.title}<span style={{ color: s.accent }}>.</span>
+                      {s.title}
+                      <span style={{ color: s.accent }}>.</span>
                     </h3>
                     {s.titleNote && <div className="t-label text-white/40 mt-2">{s.titleNote}</div>}
-                    <p className="text-white/70 text-sm md:text-base mt-3 max-w-md leading-relaxed">{s.pitch}</p>
+                    <p className="text-white/70 text-sm md:text-base mt-3 max-w-md leading-relaxed">
+                      {s.pitch}
+                    </p>
                   </div>
                   <div className="flex items-center gap-8 shrink-0">
                     <div>
-                      <div className="t-display text-4xl md:text-5xl leading-none" style={{ color: s.accent }}>{s.stat[0]}</div>
+                      <div
+                        className="t-display text-4xl md:text-5xl leading-none"
+                        style={{ color: s.accent }}
+                      >
+                        {s.stat[0]}
+                      </div>
                       <div className="t-label text-white/50 mt-1.5">{s.stat[1]}</div>
                       <div className="t-label text-white/35 mt-0.5">{s.stat[2]}</div>
                     </div>
                     <button
-                      onClick={(e) => { e.stopPropagation(); goContact(); }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goContact();
+                      }}
                       className="group w-14 h-14 bg-white text-ink flex items-center justify-center hover:bg-[color:var(--acc)] hover:text-white transition-colors"
                       style={{ ['--acc' as string]: s.accent }}
                       aria-label="Build one like this"
@@ -221,15 +258,26 @@ export default function DemoShowcase() {
                 onClick={() => setIdx(i)}
                 aria-label={d.title}
                 className="h-2 transition-all duration-500"
-                style={{ width: i === idx ? 40 : 14, background: i === idx ? d.accent : 'rgba(255,255,255,0.18)' }}
+                style={{
+                  width: i === idx ? 40 : 14,
+                  background: i === idx ? d.accent : 'rgba(255,255,255,0.18)',
+                }}
               />
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={() => step(-1)} aria-label="Previous" className="w-12 h-12 border-2 border-paper/25 flex items-center justify-center hover:bg-paper hover:text-ink transition-colors">
+            <button
+              onClick={() => step(-1)}
+              aria-label="Previous"
+              className="w-12 h-12 border-2 border-paper/25 flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
+            >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <button onClick={() => step(1)} aria-label="Next" className="w-12 h-12 border-2 border-paper/25 flex items-center justify-center hover:bg-paper hover:text-ink transition-colors">
+            <button
+              onClick={() => step(1)}
+              aria-label="Next"
+              className="w-12 h-12 border-2 border-paper/25 flex items-center justify-center hover:bg-paper hover:text-ink transition-colors"
+            >
               <ArrowRight className="w-4 h-4" />
             </button>
             <button

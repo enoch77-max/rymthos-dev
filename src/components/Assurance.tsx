@@ -1,6 +1,13 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { Plus, BadgeCheck, FileText, Wrench, Unlock, MessagesSquare, PackageCheck } from 'lucide-react';
+import { useState } from 'react';
+import {
+  Plus,
+  BadgeCheck,
+  FileText,
+  Wrench,
+  Unlock,
+  MessagesSquare,
+  PackageCheck,
+} from 'lucide-react';
 
 const ask = [
   'What should this site actually achieve?',
@@ -75,69 +82,63 @@ const trust = [
 ];
 
 export default function Assurance() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '600px 0px' });
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="assurance" ref={ref} className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink">
+    <section id="assurance" className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="mb-14"
-        >
+        <div className="mb-14">
           <div className="t-label text-verm mb-5">(11) · NO SURPRISES</div>
           <h2 className="t-display text-6xl lg:text-8xl text-ink">
-            Easy to start.<br />
+            Easy to start.
+            <br />
             <span className="text-verm">Easier to stay.</span>
           </h2>
-        </motion.div>
+        </div>
 
         {/* checklists */}
         <div className="grid lg:grid-cols-2 gap-5 mb-20">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="bg-card border-2 border-ink p-8 hard-shadow-sm"
-          >
+          <div className="bg-card border-2 border-ink p-8 hard-shadow-sm">
             <div className="flex items-center gap-3 mb-6">
-              <span className="w-9 h-9 bg-verm text-paper flex items-center justify-center"><MessagesSquare className="w-4 h-4" /></span>
+              <span className="w-9 h-9 bg-verm text-paper flex items-center justify-center">
+                <MessagesSquare className="w-4 h-4" />
+              </span>
               <h3 className="t-display text-2xl text-ink">What we’ll ask on the call</h3>
             </div>
             <ul className="space-y-4">
               {ask.map((a, i) => (
                 <li key={i} className="flex items-start gap-4 text-sm text-ink">
-                  <span className="t-mono text-xs text-verm pt-0.5">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="t-mono text-xs text-verm pt-0.5">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   {a}
                 </li>
               ))}
             </ul>
             <p className="text-xs text-mut mt-6">30 minutes. Free. No obligation, no pressure.</p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-card border-2 border-ink p-8 hard-shadow-sm"
-          >
+          <div className="bg-card border-2 border-ink p-8 hard-shadow-sm">
             <div className="flex items-center gap-3 mb-6">
-              <span className="w-9 h-9 bg-ink text-lime flex items-center justify-center"><PackageCheck className="w-4 h-4" /></span>
+              <span className="w-9 h-9 bg-ink text-lime flex items-center justify-center">
+                <PackageCheck className="w-4 h-4" />
+              </span>
               <h3 className="t-display text-2xl text-ink">Helpful to have ready</h3>
             </div>
             <ul className="space-y-4">
               {bring.map((b, i) => (
                 <li key={i} className="flex items-start gap-4 text-sm text-ink">
-                  <span className="t-mono text-xs text-mut pt-0.5">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="t-mono text-xs text-mut pt-0.5">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   {b}
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-mut mt-6">Missing something? We’ll help you create it. That’s half the job.</p>
-          </motion.div>
+            <p className="text-xs text-mut mt-6">
+              Missing something? We’ll help you create it. That’s half the job.
+            </p>
+          </div>
         </div>
 
         {/* FAQ */}
@@ -150,12 +151,18 @@ export default function Assurance() {
                   onClick={() => setOpen(open === i ? null : i)}
                   className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left group"
                 >
-                  <span className={`font-semibold text-sm lg:text-base transition-colors ${open === i ? 'text-verm' : 'text-ink group-hover:text-verm'}`}>
+                  <span
+                    className={`font-semibold text-sm lg:text-base transition-colors ${open === i ? 'text-verm' : 'text-ink group-hover:text-verm'}`}
+                  >
                     {f.q}
                   </span>
-                  <Plus className={`w-4 h-4 shrink-0 transition-transform duration-300 ${open === i ? 'rotate-45 text-verm' : 'text-mut'}`} />
+                  <Plus
+                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${open === i ? 'rotate-45 text-verm' : 'text-mut'}`}
+                  />
                 </button>
-                <div className={`grid transition-all duration-300 ${open === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                <div
+                  className={`grid transition-all duration-300 ${open === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                >
                   <div className="overflow-hidden">
                     <p className="px-6 pb-6 text-sm text-mut leading-relaxed">{f.a}</p>
                   </div>
@@ -166,19 +173,14 @@ export default function Assurance() {
         </div>
 
         {/* trust strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.3 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4"
-        >
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {trust.map((t) => (
             <div key={t.t} className="flex items-center gap-3 bg-ink text-paper px-5 py-4">
               <t.icon className="w-5 h-5 text-lime shrink-0" />
               <span className="text-xs font-semibold tracking-wide">{t.t}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

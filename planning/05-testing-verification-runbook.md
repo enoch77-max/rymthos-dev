@@ -1,6 +1,7 @@
 # Phase 05: Testing, Verification & Deployment Runbook
 
 ## 1. Local Build & Dependency Verification
+
 1. **Initialize Git Version Control**:
    - Initialize git repository: `git init`.
    - Ensure `.gitignore` correctly ignores `.env`, `node_modules`, `dist`, `.insforge`, etc.
@@ -13,17 +14,17 @@
 
 ## 2. Test Cases & Verification Checklist
 
-| Area | Test Scenario | Expected Outcome |
-| :--- | :--- | :--- |
-| **Audit Gatekeeper** | User enters `google.com`, `facebook.com`, `amazon.com` | Scan rejected instantly with explanation: *"Major tech platforms are excluded. Please test your own site."* |
-| **Audit Gatekeeper** | User enters `http://localhost:3000` or `127.0.0.1` | Blocked immediately (SSRF protection). |
-| **Audit Gatekeeper** | User runs >5 audits within 10 minutes | Friendly rate-limit cooldown notice displayed. |
-| **E-Commerce Detection** | User enters a store with no cart (Facebook ordering) | Audit flags critical alert: *"Customer cart missing — orders forced to social media"*, calculates lost sales %. |
-| **Bilingual Insight** | User enters a Bangladeshi domain (`.bd` or BD IP) | Explanatory note includes crisp Banglish context for fast comprehension. |
-| **Contact Form** | Bot fills hidden `company` field | Submission returns success silently without triggering AI/database/Telegram (Honeypot). |
-| **Contact Form** | Valid human lead submission | Lead persisted to Supabase, Telegram founder push triggered, branded HTML acknowledgment sent to client. |
-| **Accessibility** | User uses keyboard `Tab` key | Skip-to-content anchor appears; focus visible outlines ring every interactive element. |
-| **Motion Safety** | System has `prefers-reduced-motion` enabled | Marquees, float animations, and kinetic tickers pause or switch to instantaneous cuts. |
+| Area                     | Test Scenario                                          | Expected Outcome                                                                                                |
+| :----------------------- | :----------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| **Audit Gatekeeper**     | User enters `google.com`, `facebook.com`, `amazon.com` | Scan rejected instantly with explanation: _"Major tech platforms are excluded. Please test your own site."_     |
+| **Audit Gatekeeper**     | User enters `http://localhost:3000` or `127.0.0.1`     | Blocked immediately (SSRF protection).                                                                          |
+| **Audit Gatekeeper**     | User runs >5 audits within 10 minutes                  | Friendly rate-limit cooldown notice displayed.                                                                  |
+| **E-Commerce Detection** | User enters a store with no cart (Facebook ordering)   | Audit flags critical alert: _"Customer cart missing — orders forced to social media"_, calculates lost sales %. |
+| **Bilingual Insight**    | User enters a Bangladeshi domain (`.bd` or BD IP)      | Explanatory note includes crisp Banglish context for fast comprehension.                                        |
+| **Contact Form**         | Bot fills hidden `company` field                       | Submission returns success silently without triggering AI/database/Telegram (Honeypot).                         |
+| **Contact Form**         | Valid human lead submission                            | Lead persisted to Supabase, Telegram founder push triggered, branded HTML acknowledgment sent to client.        |
+| **Accessibility**        | User uses keyboard `Tab` key                           | Skip-to-content anchor appears; focus visible outlines ring every interactive element.                          |
+| **Motion Safety**        | System has `prefers-reduced-motion` enabled            | Marquees, float animations, and kinetic tickers pause or switch to instantaneous cuts.                          |
 
 ---
 

@@ -51,7 +51,10 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
       <>
         <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#3178C6" />
         <path d="M7 13.2h2.3v5.3h1.5v-5.3h2.3v-1.3H7Z" fill="#fff" />
-        <path d="M16.9 19.7c-.9 0-1.7-.3-2.3-.7l.5-1.2c.5.4 1.1.6 1.8.6.8 0 1.2-.3 1.2-.8 0-.3-.1-.5-.4-.6-.2-.1-.6-.2-1.1-.4-.6-.1-1.1-.3-1.5-.6-.4-.3-.6-.7-.6-1.3 0-.7.3-1.2.8-1.6.5-.4 1.2-.6 2-.6.8 0 1.5.2 2.1.5l-.5 1.2c-.5-.3-1-.4-1.6-.4-.4 0-.7.1-.9.2-.2.2-.3.4-.3.6 0 .2.1.4.3.5.2.1.6.3 1.1.4.6.1 1.1.3 1.5.6.4.3.6.7.6 1.3 0 .7-.3 1.3-.8 1.7-.4.4-1.1.6-1.9.6Z" fill="#fff" />
+        <path
+          d="M16.9 19.7c-.9 0-1.7-.3-2.3-.7l.5-1.2c.5.4 1.1.6 1.8.6.8 0 1.2-.3 1.2-.8 0-.3-.1-.5-.4-.6-.2-.1-.6-.2-1.1-.4-.6-.1-1.1-.3-1.5-.6-.4-.3-.6-.7-.6-1.3 0-.7.3-1.2.8-1.6.5-.4 1.2-.6 2-.6.8 0 1.5.2 2.1.5l-.5 1.2c-.5-.3-1-.4-1.6-.4-.4 0-.7.1-.9.2-.2.2-.3.4-.3.6 0 .2.1.4.3.5.2.1.6.3 1.1.4.6.1 1.1.3 1.5.6.4.3.6.7.6 1.3 0 .7-.3 1.3-.8 1.7-.4.4-1.1.6-1.9.6Z"
+          fill="#fff"
+        />
       </>
     ),
   },
@@ -59,8 +62,14 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
     color: '#3776AB',
     svg: (
       <>
-        <path d="M11.9 2c-2.6 0-4.2 1.1-4.2 3.2v2.1h4.6v.7H5.6C3.4 8 2 9.8 2 12.1c0 2.4 1.4 4.1 3.6 4.1h1.7v-2.4c0-2.1 1.8-3.9 4-3.9h4.5c1.9 0 3.4-1.5 3.4-3.4V5.2C19.2 3.1 17 2 14.4 2Zm-2.5 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#3776AB" />
-        <path d="M12.1 22c2.6 0 4.2-1.1 4.2-3.2v-2.1h-4.6v-.7h6.7c2.2 0 3.6-1.8 3.6-4.1 0-2.4-1.4-4.1-3.6-4.1h-1.7v2.4c0 2.1-1.8 3.9-4 3.9H8.2c-1.9 0-3.4 1.5-3.4 3.4v1.3C4.8 20.9 7 22 9.6 22Zm2.5-2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" fill="#FFD43B" />
+        <path
+          d="M11.9 2c-2.6 0-4.2 1.1-4.2 3.2v2.1h4.6v.7H5.6C3.4 8 2 9.8 2 12.1c0 2.4 1.4 4.1 3.6 4.1h1.7v-2.4c0-2.1 1.8-3.9 4-3.9h4.5c1.9 0 3.4-1.5 3.4-3.4V5.2C19.2 3.1 17 2 14.4 2Zm-2.5 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
+          fill="#3776AB"
+        />
+        <path
+          d="M12.1 22c2.6 0 4.2-1.1 4.2-3.2v-2.1h-4.6v-.7h6.7c2.2 0 3.6-1.8 3.6-4.1 0-2.4-1.4-4.1-3.6-4.1h-1.7v2.4c0 2.1-1.8 3.9-4 3.9H8.2c-1.9 0-3.4 1.5-3.4 3.4v1.3C4.8 20.9 7 22 9.6 22Zm2.5-2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"
+          fill="#FFD43B"
+        />
       </>
     ),
   },
@@ -94,9 +103,32 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
     color: '#FF9900',
     svg: (
       <>
-        <text x="12" y="11.6" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="8.2" fill="#232F3E">aws</text>
-        <path d="M4.5 15c4.8 3 10.2 3 15 0" fill="none" stroke="#FF9900" strokeWidth="1.6" strokeLinecap="round" />
-        <path d="m18.5 14 1.6.8-.9 1.5" fill="none" stroke="#FF9900" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <text
+          x="12"
+          y="11.6"
+          textAnchor="middle"
+          fontFamily="JetBrains Mono, monospace"
+          fontWeight="700"
+          fontSize="8.2"
+          fill="#232F3E"
+        >
+          aws
+        </text>
+        <path
+          d="M4.5 15c4.8 3 10.2 3 15 0"
+          fill="none"
+          stroke="#FF9900"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="m18.5 14 1.6.8-.9 1.5"
+          fill="none"
+          stroke="#FF9900"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </>
     ),
   },
@@ -141,17 +173,17 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
         {/* bold orange swirl, open at the top */}
         <path
           d="M15 7.2 A7 7 0 1 1 9 7.2"
-          fill="none" stroke="#F6921E" strokeWidth="3.4" strokeLinecap="round"
+          fill="none"
+          stroke="#F6921E"
+          strokeWidth="3.4"
+          strokeLinecap="round"
         />
         {/* flag notches sitting in the opening */}
         <polygon points="9.2,5.7 11.5,5.1 11.9,7.1 9.7,7.4" fill="#F6921E" />
         <polygon points="12,5.5 14.5,4.9 14.2,7.1 12.4,7.3" fill="#E31E24" />
         {/* runner */}
         <circle cx="11.8" cy="10.7" r="1.2" fill="#E31E24" />
-        <path
-          d="M10.9 12.1l2.1.8 1.8-.4.4 1-1.8.7.6 1.8-1 .4-.8-1.9-1.6.6-.5-1Z"
-          fill="#E31E24"
-        />
+        <path d="M10.9 12.1l2.1.8 1.8-.4.4 1-1.8.7.6 1.8-1 .4-.8-1.9-1.6.6-.5-1Z" fill="#E31E24" />
       </>
     ),
   },
@@ -160,8 +192,16 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
     svg: (
       <>
         <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#8C2F88" />
-        <path d="M12 5c2 2.2 3 4.4 3 6.6 0 1.8-1.3 3.2-3 3.2s-3-1.4-3-3.2C9 9.4 10 7.2 12 5Z" fill="#fff" />
-        <path d="M10.5 15.5 9 18m4.5-2.5L15 18" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
+        <path
+          d="M12 5c2 2.2 3 4.4 3 6.6 0 1.8-1.3 3.2-3 3.2s-3-1.4-3-3.2C9 9.4 10 7.2 12 5Z"
+          fill="#fff"
+        />
+        <path
+          d="M10.5 15.5 9 18m4.5-2.5L15 18"
+          stroke="#fff"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
       </>
     ),
   },
@@ -171,7 +211,17 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
       <>
         <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#00A9E0" />
         <path d="M12 5.5 15 7v3c0 2.2-1.3 3.8-3 4.5-1.7-.7-3-2.3-3-4.5V7Z" fill="#fff" />
-        <text x="12" y="18.6" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="4.6" fill="#fff">COMMERZ</text>
+        <text
+          x="12"
+          y="18.6"
+          textAnchor="middle"
+          fontFamily="JetBrains Mono, monospace"
+          fontWeight="700"
+          fontSize="4.6"
+          fill="#fff"
+        >
+          COMMERZ
+        </text>
       </>
     ),
   },
@@ -180,8 +230,29 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
     svg: (
       <>
         <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#E31E24" />
-        <text x="12" y="13.4" textAnchor="middle" fontFamily="Instrument Sans, sans-serif" fontWeight="700" fontSize="6.6" fill="#fff">aamar</text>
-        <text x="12" y="18.4" textAnchor="middle" fontFamily="Instrument Sans, sans-serif" fontWeight="500" fontSize="4.6" fill="#fff" letterSpacing="1">PAY</text>
+        <text
+          x="12"
+          y="13.4"
+          textAnchor="middle"
+          fontFamily="Instrument Sans, sans-serif"
+          fontWeight="700"
+          fontSize="6.6"
+          fill="#fff"
+        >
+          aamar
+        </text>
+        <text
+          x="12"
+          y="18.4"
+          textAnchor="middle"
+          fontFamily="Instrument Sans, sans-serif"
+          fontWeight="500"
+          fontSize="4.6"
+          fill="#fff"
+          letterSpacing="1"
+        >
+          PAY
+        </text>
       </>
     ),
   },
@@ -191,11 +262,17 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
       <>
         <path
           d="M3 8.6c3-2.9 6.6-2.9 9 0 2.4 2.9 6 2.9 9 0"
-          fill="none" stroke="#F5A623" strokeWidth="2.6" strokeLinecap="round"
+          fill="none"
+          stroke="#F5A623"
+          strokeWidth="2.6"
+          strokeLinecap="round"
         />
         <path
           d="M3 15.4c3-2.9 6.6-2.9 9 0 2.4 2.9 6 2.9 9 0"
-          fill="none" stroke="#F5A623" strokeWidth="2.6" strokeLinecap="round"
+          fill="none"
+          stroke="#F5A623"
+          strokeWidth="2.6"
+          strokeLinecap="round"
         />
       </>
     ),
@@ -205,7 +282,17 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
     svg: (
       <>
         <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#009FDF" />
-        <text x="12" y="15.6" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="8" fill="#fff">Bt</text>
+        <text
+          x="12"
+          y="15.6"
+          textAnchor="middle"
+          fontFamily="JetBrains Mono, monospace"
+          fontWeight="700"
+          fontSize="8"
+          fill="#fff"
+        >
+          Bt
+        </text>
       </>
     ),
   },
@@ -214,7 +301,14 @@ const CUSTOM: Record<string, { color: string; svg: React.ReactNode }> = {
     svg: (
       <>
         <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#0A2A33" />
-        <path d="M9 8 6 12l3 4M15 8l3 4-3 4" stroke="#00D4FF" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M9 8 6 12l3 4M15 8l3 4-3 4"
+          stroke="#00D4FF"
+          strokeWidth="1.5"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </>
     ),
   },
@@ -259,7 +353,14 @@ export default function BrandIcon({ name, size = 40, className = '', color }: Br
   const custom = CUSTOM[name];
   if (custom) {
     return (
-      <svg viewBox="0 0 24 24" width={size} height={size} className={className} role="img" aria-label={name}>
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        className={className}
+        role="img"
+        aria-label={name}
+      >
         <title>{name}</title>
         {custom.svg}
       </svg>
@@ -269,7 +370,13 @@ export default function BrandIcon({ name, size = 40, className = '', color }: Br
   return (
     <div
       className={`flex items-center justify-center rounded-lg font-mono font-bold ${className}`}
-      style={{ width: size, height: size, backgroundColor: '#eee', color: '#666', fontSize: size * 0.3 }}
+      style={{
+        width: size,
+        height: size,
+        backgroundColor: '#eee',
+        color: '#666',
+        fontSize: size * 0.3,
+      }}
       title={name}
     >
       {name.slice(0, 2)}

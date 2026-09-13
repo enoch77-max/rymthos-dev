@@ -1,7 +1,9 @@
 # Phase 03: The "Beast Machine" Real-Time Web Auditor & Debugger
 
 ## 1. Objectives
+
 Build an interactive, live diagnostic terminal right on the portfolio homepage that:
+
 1. Pings and inspects any prospect's URL in real time (within 3–5 seconds).
 2. Automatically classifies the website sector (E-Commerce, Dental/Clinic, Professional Services, Restaurant, Real Estate, SaaS, etc.).
 3. Detects critical architectural failures:
@@ -20,9 +22,10 @@ Build an interactive, live diagnostic terminal right on the portfolio homepage t
 ## 2. Abuse Prevention & Security Filter (Gatekeeper)
 
 Before any scan starts, the engine passes the domain through a strict security filter:
+
 1. **Domain Blacklist (High-Traffic / Big Tech Platforms)**:
    - Blocks: `google.com`, `facebook.com`, `amazon.com`, `youtube.com`, `apple.com`, `microsoft.com`, `instagram.com`, `tiktok.com`, `twitter.com`, `x.com`, `linkedin.com`, `netflix.com`, `wikipedia.org`, `reddit.com`, `github.com`.
-   - Rejection notice: *"Major tech platforms and search engines are excluded from this audit. Please enter your business or personal site URL."*
+   - Rejection notice: _"Major tech platforms and search engines are excluded from this audit. Please enter your business or personal site URL."_
 2. **SSRF & Private Network Protection**:
    - Rejects `localhost`, `127.0.0.1`, `0.0.0.0`, `*.local`, `10.*.*.*`, `172.16-31.*.*`, `192.168.*.*`.
 3. **Sliding-Window Rate Limiter**:
@@ -80,28 +83,32 @@ Client enters URL (e.g., myshopbd.com)
 ## 4. Real-World Diagnostic Examples
 
 ### Scenario A: Bangladeshi Fashion E-Commerce Site
+
 - **Scraped Reality**: Has pictures of sarees/panjabis with price, but "Buy Now" opens a Facebook page link. No cart, no login.
 - **Diagnostic Result**:
   - **Category Detected**: Fashion & Apparel E-Commerce (`myshopbd.com`).
   - **Health Score**: `38 / 100` (Critical Attention Required).
-  - **Critical Flaw**: *"Facebook Redirect Checkout — Customer cart is non-existent. Shoppers are forced to message on Facebook to place an order."*
-  - **Business Impact**: *"Shoppers drop off by 40–55% when forced to leave your website to order on social media. You are losing instant impulse buyers and have zero automated order tracking."*
-  - **Banglish Translation/Note**: *"Website theke Facebook inbox e pathale instant customer-ra bounce kore. Automatic checkout thakle sales 40%+ barano possible."*
-  - **Fix Proposal**: *"Integrate native single-page checkout with bKash/Nagad/Cards + instant WhatsApp order confirmation."*
+  - **Critical Flaw**: _"Facebook Redirect Checkout — Customer cart is non-existent. Shoppers are forced to message on Facebook to place an order."_
+  - **Business Impact**: _"Shoppers drop off by 40–55% when forced to leave your website to order on social media. You are losing instant impulse buyers and have zero automated order tracking."_
+  - **Banglish Translation/Note**: _"Website theke Facebook inbox e pathale instant customer-ra bounce kore. Automatic checkout thakle sales 40%+ barano possible."_
+  - **Fix Proposal**: _"Integrate native single-page checkout with bKash/Nagad/Cards + instant WhatsApp order confirmation."_
 
 ### Scenario B: Medical / Dental Clinic Site
+
 - **Scraped Reality**: Clinic website without SSL (`http://`), no online booking, 7.8s load time.
 - **Diagnostic Result**:
   - **Category Detected**: Healthcare & Dental Clinic.
   - **Health Score**: `44 / 100`.
-  - **Critical Flaws**: *"No SSL Certificate (Browsers mark site as 'Not Secure' to patients) · 7.8s Mobile Load Time · Missing automated booking calendar."*
-  - **Business Impact**: *"Patients immediately distrust clinics with 'Not Secure' warnings in their browser bar. Over 60% of smartphone users abandon the page before it finishes loading."*
-  - **Fix Proposal**: *"Bank-grade SSL hardening + Next.js speed overhaul + self-serve 24/7 appointment scheduling."*
+  - **Critical Flaws**: _"No SSL Certificate (Browsers mark site as 'Not Secure' to patients) · 7.8s Mobile Load Time · Missing automated booking calendar."_
+  - **Business Impact**: _"Patients immediately distrust clinics with 'Not Secure' warnings in their browser bar. Over 60% of smartphone users abandon the page before it finishes loading."_
+  - **Fix Proposal**: _"Bank-grade SSL hardening + Next.js speed overhaul + self-serve 24/7 appointment scheduling."_
 
 ---
 
 ## 5. Conversion Hook & Lead Handoff
+
 When the client clicks **`[Fix These Issues With Rymthos Dev]`**:
+
 1. The modal opens with their URL, site category, and diagnosed flaws pre-filled into the project brief.
 2. The submission is piped into Supabase `leads` and linked with the `audit_reports` entry.
 3. The founder immediately receives a Telegram notification containing the exact audit breakdown, enabling a fully informed, high-converting consultation.

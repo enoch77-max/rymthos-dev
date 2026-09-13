@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 import { WA_NUMBER } from '../lib/lead';
 
@@ -19,53 +18,41 @@ WHO IT'S FOR:
 WHAT SUCCESS LOOKS LIKE:
 …
 
-Whenever you're ready to talk.`,
+Whenever you're ready to talk.`
 )}`;
 
 export default function CallToAction() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '600px 0px' });
-
-  const goContact = () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+  const goContact = () =>
+    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section ref={ref} className="relative bg-ink text-paper overflow-hidden">
+    <section className="relative bg-ink text-paper overflow-hidden">
       {/* diagonal accent stripes */}
-      <div className="absolute -top-24 -right-24 w-[420px] h-[420px] rotate-12 opacity-[0.07]"
-        style={{ background: 'repeating-linear-gradient(-45deg, #ff4d1c 0 18px, transparent 18px 44px)' }} />
+      <div
+        className="absolute -top-24 -right-24 w-[420px] h-[420px] rotate-12 opacity-[0.07]"
+        style={{
+          background: 'repeating-linear-gradient(-45deg, #ff4d1c 0 18px, transparent 18px 44px)',
+        }}
+      />
       <div className="absolute -bottom-32 -left-20 w-[360px] h-[360px] bg-lime/10 rounded-full blur-[120px]" />
 
       <div className="relative max-w-[1440px] mx-auto px-5 lg:px-10 py-24 lg:py-32">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="flex items-center gap-2.5 t-label text-lime mb-8"
-        >
+        <div className="flex items-center gap-2.5 t-label text-lime mb-8">
           <Sparkles className="w-4 h-4" />
           No package is the final answer
-        </motion.div>
+        </div>
 
         <div className="grid lg:grid-cols-12 gap-10 items-end">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="lg:col-span-8 t-display text-6xl md:text-7xl lg:text-[7rem] leading-[0.92]"
-          >
-            Tell us your vision.<br />
+          <h2 className="lg:col-span-8 t-display text-6xl md:text-7xl lg:text-[7rem] leading-[0.92]">
+            Tell us your vision.
+            <br />
             <span className="text-lime">Watch it get real.</span>
-          </motion.h2>
+          </h2>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="lg:col-span-4 space-y-4"
-          >
+          <div className="lg:col-span-4 space-y-4">
             <p className="text-paper/60 text-sm leading-relaxed">
-              Packages are starting points, not cages. Describe what you're imagining,
-              even roughly, and we'll shape the scope, timeline, and price around it.
+              Packages are starting points, not cages. Describe what you're imagining, even roughly,
+              and we'll shape the scope, timeline, and price around it.
             </p>
             <button
               onClick={goContact}
@@ -83,7 +70,7 @@ export default function CallToAction() {
               <MessageCircle className="w-4 h-4" />
               Or just message us now
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -144,7 +131,12 @@ export function MobileCTA() {
       >
         Get a free quote
       </button>
-      <a href={WA} target="_blank" rel="noopener noreferrer" className="py-4 text-center text-sm font-bold bg-[#25D366] text-paper active:opacity-80">
+      <a
+        href={WA}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="py-4 text-center text-sm font-bold bg-[#25D366] text-paper active:opacity-80"
+      >
         WhatsApp us
       </a>
     </div>

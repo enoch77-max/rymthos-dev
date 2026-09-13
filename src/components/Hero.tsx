@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowDown, Play, MessageCircle } from 'lucide-react';
 import Counter from './Counter';
+import founderPhoto from '../assets/founder.jpg';
 
 const WORDS = ['websites', 'mobile apps', 'e-commerce', 'AI products', 'brands'];
 
@@ -66,11 +67,10 @@ export default function Hero() {
             </motion.div>
 
             <h1 className="t-display text-[14vw] sm:text-7xl md:text-8xl xl:text-[7.4rem] text-ink">
-              <span className="block"><Reveal delay={0.15}>We build</Reveal></span>
-              <span
-                className="relative block h-[1em] overflow-hidden"
-                style={{ perspective: 700 }}
-              >
+              <span className="block">
+                <Reveal delay={0.15}>We build</Reveal>
+              </span>
+              <span className="relative block h-[1em] overflow-hidden" style={{ perspective: 700 }}>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={idx} className="flex leading-[1]">
                     {word.split('').map((ch, i) => (
@@ -86,7 +86,11 @@ export default function Hero() {
                         exit={{
                           rotateY: 95,
                           opacity: 0,
-                          transition: { duration: 0.32, delay: i * 0.018, ease: [0.55, 0, 1, 0.45] },
+                          transition: {
+                            duration: 0.32,
+                            delay: i * 0.018,
+                            ease: [0.55, 0, 1, 0.45],
+                          },
                         }}
                         style={{ display: 'inline-block', backfaceVisibility: 'hidden' }}
                         className="text-verm"
@@ -97,7 +101,9 @@ export default function Hero() {
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="block"><Reveal delay={0.4}>that perform.</Reveal></span>
+              <span className="block">
+                <Reveal delay={0.4}>that perform.</Reveal>
+              </span>
             </h1>
 
             <motion.p
@@ -106,8 +112,9 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.65 }}
               className="mt-8 max-w-lg text-mut text-base lg:text-lg leading-relaxed"
             >
-              Custom web and mobile products. Secure by default, fast by design,
-              built to turn visitors into revenue. <span className="text-ink font-semibold">No templates. No shortcuts.</span>
+              Custom web and mobile products. Secure by default, fast by design, built to turn
+              visitors into revenue.{' '}
+              <span className="text-ink font-semibold">No templates. No shortcuts.</span>
             </motion.p>
 
             <motion.div
@@ -136,7 +143,10 @@ export default function Hero() {
 
             <motion.a
               href="#contact"
-              onClick={(e) => { e.preventDefault(); go('#contact'); }}
+              onClick={(e) => {
+                e.preventDefault();
+                go('#contact');
+              }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1 }}
@@ -171,7 +181,14 @@ export default function Hero() {
               {[
                 { v: <Counter to={15} suffix="+" />, l: 'Projects built' },
                 { v: <Counter to={30} suffix="+" />, l: 'Technologies' },
-                { v: <span>7–10<span className="text-verm">d</span></span>, l: 'Sprint staging' },
+                {
+                  v: (
+                    <span>
+                      7–10<span className="text-verm">d</span>
+                    </span>
+                  ),
+                  l: 'Sprint staging',
+                },
               ].map((s, i) => (
                 <div key={i} className="border-l-2 border-ink pl-4">
                   <div className="t-display text-4xl text-ink">{s.v}</div>
@@ -190,27 +207,44 @@ export default function Hero() {
               className="relative w-full bg-card border-2 border-ink hard-shadow flex flex-col"
             >
               {/* crop marks */}
-              <span className="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-ink" aria-hidden />
-              <span className="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-ink" aria-hidden />
-              <span className="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-ink" aria-hidden />
-              <span className="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-ink" aria-hidden />
+              <span
+                className="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-ink"
+                aria-hidden
+              />
+              <span
+                className="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-ink"
+                aria-hidden
+              />
+              <span
+                className="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-ink"
+                aria-hidden
+              />
+              <span
+                className="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-ink"
+                aria-hidden
+              />
 
               {/* file header */}
               <div className="flex items-center justify-between px-5 py-3 border-b-2 border-ink bg-paper-2">
                 <span className="t-label text-mut">A note from the founder</span>
-                <span className="t-label text-ink">RYMTHOS<span className="text-verm">®</span>DEV</span>
+                <span className="t-label text-ink">
+                  RYMTHOS<span className="text-verm">®</span>DEV
+                </span>
               </div>
 
               {/* identity row: photo left, name right */}
               <div className="flex items-start gap-5 lg:gap-6 p-5 lg:p-6">
                 <div className="relative shrink-0 self-start group">
-                  <span className="absolute inset-0 translate-x-2 translate-y-2 bg-verm" aria-hidden />
+                  <span
+                    className="absolute inset-0 translate-x-2 translate-y-2 bg-verm"
+                    aria-hidden
+                  />
                   <div className="relative w-28 lg:w-36 border-2 border-ink bg-ink overflow-hidden">
                     <img
-                      src="/photo.jpg"
+                      src={founderPhoto}
                       onError={(e) => {
                         const t = e.currentTarget as HTMLImageElement;
-                        if (!t.src.includes('postimg.cc')) t.src = 'https://i.postimg.cc/7LmBHj90/Man-wearing-structured-coat-2K-202608122133-1.jpg';
+                        if (t.src !== '/photo.jpg') t.src = '/photo.jpg';
                       }}
                       alt="Md. Billal Hossain"
                       style={{ objectPosition: '50% 18%' }}
@@ -228,11 +262,13 @@ export default function Hero() {
                     You'll work directly with
                   </div>
                   <h2 className="t-display text-3xl lg:text-[2.6rem] text-ink leading-[0.95] mb-3">
-                    Md. Billal<br />Hossain<span className="text-verm">.</span>
+                    Md. Billal
+                    <br />
+                    Hossain<span className="text-verm">.</span>
                   </h2>
                   <p className="text-sm text-mut leading-relaxed">
-                    Design, code, security, launch. Engineering for founders worldwide,
-                    rooted in Bangladesh. All handled directly with zero middlemen.
+                    Design, code, security, launch. Engineering for founders worldwide, rooted in
+                    Bangladesh. All handled directly with zero middlemen.
                   </p>
                 </div>
               </div>
@@ -245,9 +281,8 @@ export default function Hero() {
                   transition={{ delay: 0.7, duration: 0.6 }}
                   className="text-sm lg:text-[0.95rem] text-mut leading-relaxed"
                 >
-                  What we build isn't a page. It's your front door at 2 a.m.,
-                  the first handshake with every customer who finds you before
-                  they ever meet you. Rented land ends;{' '}
+                  What we build isn't a page. It's your front door at 2 a.m., the first handshake
+                  with every customer who finds you before they ever meet you. Rented land ends;{' '}
                   <span className="text-ink font-semibold underline decoration-verm decoration-2 underline-offset-4">
                     this address is permanently yours.
                   </span>
@@ -289,11 +324,18 @@ export default function Hero() {
                 <div className="text-right">
                   <div className="flex items-center justify-end gap-2 mb-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-lime pulse-dot" />
-                    <span className="t-label text-paper/70">Fastest: WhatsApp · Rapid Response</span>
+                    <span className="t-label text-paper/70">
+                      Fastest: WhatsApp · Rapid Response
+                    </span>
                   </div>
-                  <div className="h-1.5 w-20 ml-auto" style={{
-                    backgroundImage: 'repeating-linear-gradient(90deg, #f4f4f0 0 2px, transparent 2px 4px, #f4f4f0 4px 5px, transparent 5px 9px, #f4f4f0 9px 12px, transparent 12px 14px)',
-                  }} aria-hidden />
+                  <div
+                    className="h-1.5 w-20 ml-auto"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(90deg, #f4f4f0 0 2px, transparent 2px 4px, #f4f4f0 4px 5px, transparent 5px 9px, #f4f4f0 9px 12px, transparent 12px 14px)',
+                    }}
+                    aria-hidden
+                  />
                 </div>
               </div>
             </motion.div>

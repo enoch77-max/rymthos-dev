@@ -9,7 +9,13 @@ interface Props {
   className?: string;
 }
 
-export default function Counter({ to, suffix = '', prefix = '', duration = 1.6, className = '' }: Props) {
+export default function Counter({
+  to,
+  suffix = '',
+  prefix = '',
+  duration = 1.6,
+  className = '',
+}: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '300px 0px' });
   const [val, setVal] = useState(0);
@@ -30,7 +36,9 @@ export default function Counter({ to, suffix = '', prefix = '', duration = 1.6, 
 
   return (
     <span ref={ref} className={`tabular ${className}`}>
-      {prefix}{val}{suffix}
+      {prefix}
+      {val}
+      {suffix}
     </span>
   );
 }
