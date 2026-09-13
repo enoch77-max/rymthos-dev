@@ -22,6 +22,9 @@ backend/supabase/functions/_shared/secrets.ts
 # Internal Planning & PRD Documentation
 planning/
 
+# AI Agent Workspaces & Local Skills
+.agents/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
