@@ -13,13 +13,16 @@ All backend services will be deployed securely on **Supabase** (PostgreSQL with 
 
 ## Strategic Phases
 
-| Phase  | File                                           | Focus                                                                                                                         |
-| :----- | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| **01** | `planning/01-international-positioning.md`     | Strip Saudi-specific markers; establish global USD standard; create relatable Bangladesh bridge.                              |
-| **02** | `planning/02-supabase-backend-architecture.md` | PostgreSQL schema (`leads`, `audit_reports`), Row Level Security, and Edge Functions.                                         |
-| **03** | `planning/03-advanced-web-audit-debugger.md`   | Live site scraping, SSRF/abuse blacklist, e-commerce flaw detection, revenue leakage estimation, bilingual Banglish insights. |
-| **04** | `planning/04-ai-assistant-email-pipeline.md`   | DeepSeek/OpenRouter intelligence, branded portfolio HTML email template, Telegram instant push notifications.                 |
-| **05** | `planning/05-testing-verification-runbook.md`  | Local build verification, dependency resolution, end-to-end audit validation, deployment guide.                               |
+| Phase  | File                                                   | Focus                                                                                                                         |
+| :----- | :----------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| **01** | `planning/01-international-positioning.md`             | Strip Saudi-specific markers; establish global USD standard; create relatable Bangladesh bridge.                              |
+| **02** | `planning/02-supabase-backend-architecture.md`         | PostgreSQL schema (`leads`, `audit_reports`), Row Level Security, and Edge Functions.                                         |
+| **03** | `planning/03-advanced-web-audit-debugger.md`           | Live site scraping, SSRF/abuse blacklist, e-commerce flaw detection, revenue leakage estimation, bilingual Banglish insights. |
+| **04** | `planning/04-ai-assistant-email-pipeline.md`           | DeepSeek/OpenRouter intelligence, branded portfolio HTML email template, Telegram instant push notifications.                 |
+| **05** | `planning/05-testing-verification-runbook.md`          | Local build verification, dependency resolution, end-to-end audit validation, deployment guide.                               |
+| **06** | `planning/06-strategic-projects-plan.md`               | Real-world projects showcase, 100ToolCrate, dynamic interactive previews, and enterprise positioning.                         |
+| **07** | `planning/07-pricing-positioning-and-ios-strategy.md`  | Transparent flat-rate pricing tiers, Apple ecosystem design standards, and iOS app strategy.                                  |
+| **08** | `planning/08-ai-company-chatbot-and-semantic-cache.md` | AI Company Chatbot, Supabase pgvector semantic cache, 5-layer prompt injection firewall, and model fine-tuning specification. |
 
 ---
 

@@ -121,7 +121,9 @@ function sanitizePromptText(text: string, maxLen = 250): string {
     .replace(/\b(ignore\s+(all\s+)?previous\s+instructions?)\b/gi, '[FILTERED]')
     .replace(/\b(system\s+prompt)\b/gi, '[FILTERED]')
     .replace(/\b(you\s+are\s+now\s+dan)\b/gi, '[FILTERED]')
+    .replace(/\b(developer\s+mode|jailbreak|disregard|override|reveal\s+secret)\b/gi, '[FILTERED]')
     .replace(/[<>]/g, '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
     .trim()
     .slice(0, maxLen);
 }
@@ -141,6 +143,21 @@ function escapeHtml(str: string): string {
 async function hashIp(ip: string): Promise<string> {
   const encoder = new TextEncoder();
   const data = encoder.encode(ip + '_rymthos_secure_salt');
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// SHA-256 deterministic technical fingerprint generator for smart cache invalidation
+async function computeTechnicalFingerprint(raw: Record<string, unknown>): Promise<string> {
+  const sortedKeys = Object.keys(raw).sort();
+  const canonical: Record<string, unknown> = {};
+  for (const k of sortedKeys) {
+    canonical[k] = raw[k];
+  }
+  const json = JSON.stringify(canonical);
+  const encoder = new TextEncoder();
+  const data = encoder.encode(json);
   const hashBuffer = await crypto.subtle.digest('SHA-256', data);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -189,12 +206,24 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // 1. URL Normalization & Protocol Validation
-    const targetUrl =
+    // 1. URL Normalization, Prompt Injection Check & Protocol Validation
+    if (
+      /\b(ignore|system|instruction|developer mode|dan|jailbreak|eval|prompt|disregard|override)\b/i.test(
+        rawUrl
+      ) ||
+      /[<>{}\x00-\x1f`|\\]/.test(rawUrl)
+    ) {
+      return new Response(JSON.stringify({ error: 'Malformed or disallowed website address' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const initialUrl =
       rawUrl.startsWith('http://') || rawUrl.startsWith('https://') ? rawUrl : 'https://' + rawUrl;
     let parsed: URL;
     try {
-      parsed = new URL(targetUrl);
+      parsed = new URL(initialUrl);
     } catch {
       return new Response(JSON.stringify({ error: 'Invalid URL format' }), {
         status: 400,
@@ -212,6 +241,10 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // Strip query parameters and hash fragments to prevent prompt injection parameter attacks
+    parsed.search = '';
+    parsed.hash = '';
+    const targetUrl = parsed.toString();
     const host = parsed.hostname.toLowerCase().trim();
 
     // 2. SSRF & Host Blacklist Protection
@@ -408,117 +441,185 @@ Deno.serve(async (req: Request) => {
       /[\u0980-\u09FF]/.test(html) ||
       /bKash|Nagad|Rocket|Taka|Dhaka|Chittagong/i.test(html);
 
-    // 7. Plain-Language AI Synthesis via DeepSeek V4 Flash 0731
-    const analysis = await synthesizeAuditWithAI({
+    // 7. Deterministic Technical State Fingerprint
+    const rawTelemetry = {
       domain: host,
-      targetUrl,
-      pageTitle,
-      pageDescription,
-      latency,
+      status: response.status,
       isHttps,
       hasHsts,
       hasCsp,
       hasXFrame,
       hasNosniff,
-      serverBanner,
       cookieMissingHttpOnly,
       hasDomXssSinks,
       scriptsWithoutSri,
       hasViewport: hasProperViewport,
       hasOgImage,
-      usesGoogleFonts,
       hasFixedLargeWidth,
       hasToolsKeywords,
       hasEcommerceKeywords,
       hasClinicKeywords,
       hasPortfolioKeywords,
       hasSaaSKeywords,
-      visitorCountry,
       isBanglaMarket,
-    });
+      pageTitle: pageTitle.slice(0, 80),
+    };
+    const technicalFingerprint = await computeTechnicalFingerprint(rawTelemetry);
 
-    // 8. Save Record to Supabase
+    // 8. Smart Technical Cache Lookup (7-Day TTL)
+    // If the target website's technical state is unchanged, return cached synthesis (0 tokens, sub-500ms response).
+    // If the website owner resolved an issue or updated their layout, fingerprint changes -> Cache Miss -> Fresh Audit.
+    let analysis: Record<string, unknown> | null = null;
     let auditId: string | null = null;
+    let isCached = false;
+
     if (supabase) {
       try {
-        const { data: dbData } = await supabase
+        const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+        const { data: cachedReport } = await supabase
           .from('audit_reports')
-          .insert([
-            {
-              url: targetUrl,
-              domain: host,
-              site_type: analysis.siteType,
-              health_score: analysis.score,
-              critical_issues:
-                analysis.issues?.filter((i: { severity: string }) => i.severity === 'Critical') ||
-                [],
-              warnings:
-                analysis.issues?.filter((i: { severity: string }) => i.severity === 'Warning') ||
-                [],
-              passed_checks: analysis.passedChecks || [],
-              business_impact: analysis.businessImpact,
-              estimated_recovery: analysis.estimatedRecovery,
-              tech_stack_detected: analysis.techStack || [],
-              ip_hash: ipHash,
-              visitor_token: visitorToken || null,
-            },
-          ])
-          .select('id')
-          .single();
+          .select(
+            'id, site_type, health_score, critical_issues, warnings, passed_checks, business_impact, estimated_recovery, tech_stack_detected'
+          )
+          .eq('domain', host)
+          .eq('technical_fingerprint', technicalFingerprint)
+          .gte('created_at', sevenDaysAgo)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
 
-        if (dbData) auditId = dbData.id;
-      } catch (dbErr) {
-        console.error('DB Save Error:', dbErr);
+        if (cachedReport) {
+          isCached = true;
+          auditId = cachedReport.id;
+          const criticals = Array.isArray(cachedReport.critical_issues)
+            ? cachedReport.critical_issues
+            : [];
+          const warnings = Array.isArray(cachedReport.warnings) ? cachedReport.warnings : [];
+          analysis = {
+            score: cachedReport.health_score,
+            siteType: cachedReport.site_type,
+            issues: [...criticals, ...warnings],
+            passedChecks: cachedReport.passed_checks || [],
+            businessImpact: cachedReport.business_impact || '',
+            banglishNote: isBanglaMarket
+              ? 'Site-er technical health stable ache. Live diagnosis cached result theke instantaneous load holo.'
+              : '',
+            estimatedRecovery: cachedReport.estimated_recovery || '',
+            techStack: cachedReport.tech_stack_detected || [],
+            cached: true,
+          };
+        }
+      } catch (cacheErr) {
+        console.warn('Smart cache query error (proceeding to live AI synthesis):', cacheErr);
       }
     }
 
-    // 9. Send Instant Alert to Founder Telegram with One-Tap Deep Pentest Action
-    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID && analysis.score < 85) {
-      const countryEmoji =
-        visitorCountry === 'BD'
-          ? '\uD83C\uDDE7\uD83C\uDDE9'
-          : visitorCountry === 'SA'
-            ? '\uD83C\uDDF8\uD83C\uDDE6'
-            : '\uD83C\uDF10';
-      const alertText =
-        '🔍 <b>NEW AUDIT RUN: ' +
-        host +
-        '</b> ' +
-        countryEmoji +
-        '\n' +
-        'Type: <b>' +
-        analysis.siteType +
-        '</b> · Score: <b>' +
-        analysis.score +
-        '/100</b>\n' +
-        'Issues: <b>' +
-        (analysis.issues?.length || 0) +
-        '</b> (' +
-        visitorCountry +
-        ')\n\n' +
-        '<i>' +
-        (analysis.businessImpact || '').slice(0, 180) +
-        '...</i>';
+    if (!analysis) {
+      // Fresh Plain-Language AI Synthesis via DeepSeek V4 Flash 0731
+      analysis = await synthesizeAuditWithAI({
+        domain: host,
+        targetUrl,
+        pageTitle,
+        pageDescription,
+        latency,
+        serverBanner,
+        usesGoogleFonts,
+        visitorCountry,
+        ...rawTelemetry,
+      });
 
-      const inlineKeyboard = auditId
-        ? {
-            inline_keyboard: [
-              [{ text: '🔬 Deep Pentest & Pitch', callback_data: 'deep:' + auditId }],
-              [{ text: '💡 Client Outreach Pitch', callback_data: 'pitch:' + auditId }],
-            ],
-          }
-        : undefined;
+      // 9. Save Record to Supabase with technical_fingerprint
+      if (supabase) {
+        try {
+          const { data: dbData } = await supabase
+            .from('audit_reports')
+            .insert([
+              {
+                url: targetUrl,
+                domain: host,
+                site_type: analysis.siteType,
+                health_score: analysis.score,
+                critical_issues:
+                  (analysis.issues as Array<{ severity: string }>)?.filter(
+                    (i) => i.severity === 'Critical'
+                  ) || [],
+                warnings:
+                  (analysis.issues as Array<{ severity: string }>)?.filter(
+                    (i) => i.severity === 'Warning'
+                  ) || [],
+                passed_checks: analysis.passedChecks || [],
+                business_impact: analysis.businessImpact,
+                estimated_recovery: analysis.estimatedRecovery,
+                tech_stack_detected: analysis.techStack || [],
+                ip_hash: ipHash,
+                visitor_token: visitorToken || null,
+                technical_fingerprint: technicalFingerprint,
+              },
+            ])
+            .select('id')
+            .single();
 
-      fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: alertText,
-          parse_mode: 'HTML',
-          reply_markup: inlineKeyboard,
-        }),
-      }).catch(() => {});
+          if (dbData) auditId = dbData.id;
+        } catch (dbErr) {
+          console.error('DB Save Error:', dbErr);
+        }
+      }
+
+      // 10. Send Instant Alert to Founder Telegram with One-Tap Deep Pentest Action (fresh audits only)
+      if (
+        TELEGRAM_BOT_TOKEN &&
+        TELEGRAM_CHAT_ID &&
+        typeof analysis.score === 'number' &&
+        analysis.score < 85
+      ) {
+        const countryEmoji =
+          visitorCountry === 'BD'
+            ? '\uD83C\uDDE7\uD83C\uDDE9'
+            : visitorCountry === 'SA'
+              ? '\uD83C\uDDF8\uD83C\uDDE6'
+              : '\uD83C\uDF10';
+        const alertText =
+          '🔍 <b>NEW AUDIT RUN: ' +
+          host +
+          '</b> ' +
+          countryEmoji +
+          '\n' +
+          'Type: <b>' +
+          analysis.siteType +
+          '</b> · Score: <b>' +
+          analysis.score +
+          '/100</b>\n' +
+          'Issues: <b>' +
+          ((analysis.issues as unknown[])?.length || 0) +
+          '</b> (' +
+          visitorCountry +
+          ')\n\n' +
+          '<i>' +
+          (typeof analysis.businessImpact === 'string'
+            ? analysis.businessImpact.slice(0, 180)
+            : '') +
+          '...</i>';
+
+        const inlineKeyboard = auditId
+          ? {
+              inline_keyboard: [
+                [{ text: '🔬 Deep Pentest & Pitch', callback_data: 'deep:' + auditId }],
+                [{ text: '💡 Client Outreach Pitch', callback_data: 'pitch:' + auditId }],
+              ],
+            }
+          : undefined;
+
+        fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: alertText,
+            parse_mode: 'HTML',
+            reply_markup: inlineKeyboard,
+          }),
+        }).catch(() => {});
+      }
     }
 
     const remaining = Math.max(0, 2 - (usedCount + 1));
@@ -532,6 +633,8 @@ Deno.serve(async (req: Request) => {
         pageTitle,
         visitorCountry,
         remaining,
+        cached: isCached,
+        technicalFingerprint,
         ...analysis,
       }),
       {
