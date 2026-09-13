@@ -19,6 +19,9 @@ backend/supabase/functions/_shared/secrets.ts
 **/.temp/
 .cache/
 
+# Internal Planning & PRD Documentation
+planning/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
