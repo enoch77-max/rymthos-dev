@@ -310,7 +310,7 @@ const getIntegrations = (currency: 'USD' | 'BDT') =>
         {
           name: 'Extra payment gateway',
           fee: '৳8,500',
-          covers: 'bKash, Nagad, Stripe, SSLCommerz',
+          covers: 'bKash, Nagad, Rocket, SSLCommerz',
         },
         {
           name: 'Courier & shipping API',

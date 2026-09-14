@@ -85,6 +85,20 @@ const CARE: { name: string; usd: number; bdt: number; desc: string }[] = [
   { name: 'Growth', usd: 59, bdt: 5990, desc: '+ bug fixes, speed tuning & 2h edits/mo' },
 ];
 
+const getAddonDisplayName = (name: string, curr: 'USD' | 'BDT') => {
+  if (name === 'Extra payment gateway integration') {
+    return curr === 'USD'
+      ? 'Payment gateway (Stripe, PayPal, Apple Pay)'
+      : 'পেমেন্ট গেটওয়ে (bKash, Nagad, Rocket, SSLCommerz)';
+  }
+  if (name === 'Courier & shipping API dispatch') {
+    return curr === 'USD'
+      ? 'Courier & shipping API (ShipStation, DHL, FedEx)'
+      : 'কুরিয়ার এপিআই (Pathao, Steadfast, RedX)';
+  }
+  return name;
+};
+
 interface CalculatorProps {
   onClose: () => void;
   onContact: () => void;
@@ -247,7 +261,9 @@ export default function Calculator({
                     >
                       {on && <Check className="w-3 h-3 text-paper" strokeWidth={3} />}
                     </span>
-                    <span className="flex-1 text-[13px] font-medium leading-snug">{a.name}</span>
+                    <span className="flex-1 text-[13px] font-medium leading-snug">
+                      {getAddonDisplayName(a.name, currency)}
+                    </span>
                     <span
                       className={`t-mono text-[11px] shrink-0 tabular ${on ? 'text-lime' : 'text-mut-2'}`}
                     >

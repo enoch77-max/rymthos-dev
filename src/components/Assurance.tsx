@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: 'How do payments work?',
-    a: '50% to start, 50% when you\u2019re happy at launch. Larger projects split into milestones. Cards, Stripe, bank transfer, or local mobile banking, whatever is easiest for you.',
+    a: '50% to start, 50% when you’re happy at launch. Larger projects split into milestones. Cards (Visa/Mastercard), Stripe/PayPal, direct Bank Wire (SWIFT / BEFTN), Crypto (USDT, BTC, ETH), or local mobile banking (bKash/Nagad), whatever is easiest for you.',
   },
   {
     q: 'Do you work with international clients across different timezones?',

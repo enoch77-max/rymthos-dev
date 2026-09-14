@@ -71,13 +71,27 @@ const services = [
 ];
 
 /* the detail shown for the active service — sticky on desktop, inline on mobile */
-function Detail({ s }: { s: (typeof services)[0] }) {
+function Detail({ s, currency = 'USD' }: { s: (typeof services)[0]; currency?: 'USD' | 'BDT' }) {
+  const stack =
+    s.num === '02'
+      ? currency === 'BDT'
+        ? ['Next.js', 'bKash', 'PostgreSQL', 'Shopify']
+        : ['Next.js', 'Stripe', 'PostgreSQL', 'Shopify']
+      : s.stack;
+
+  const points =
+    s.num === '02'
+      ? currency === 'BDT'
+        ? ['bKash, Nagad & Cards', 'Admin dashboard', 'Conversion-tested flows']
+        : ['Stripe & PayPal', 'Admin dashboard', 'Conversion-tested flows']
+      : s.points;
+
   return (
     <div>
       <p className="text-sm text-mut leading-relaxed mb-5">{s.desc}</p>
       <div className="t-label text-mut-2 mb-3">Stack</div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 mb-5">
-        {s.stack.map((name) => (
+        {stack.map((name) => (
           <span key={name} className="flex items-center gap-2">
             <BrandIcon name={name} size={20} />
             <span className="text-[11px] font-semibold text-ink">{name}</span>
@@ -85,7 +99,7 @@ function Detail({ s }: { s: (typeof services)[0] }) {
         ))}
       </div>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
-        {s.points.map((p) => (
+        {points.map((p) => (
           <span key={p} className="flex items-center gap-1.5 text-xs font-medium text-mut">
             <Check className="w-3.5 h-3.5 text-verm" /> {p}
           </span>
@@ -95,7 +109,13 @@ function Detail({ s }: { s: (typeof services)[0] }) {
   );
 }
 
-export default function Services({ onOpenAllServices }: { onOpenAllServices?: () => void }) {
+export default function Services({
+  currency = 'USD',
+  onOpenAllServices,
+}: {
+  currency?: 'USD' | 'BDT';
+  onOpenAllServices?: () => void;
+}) {
   const [active, setActive] = useState(0);
   const cur = services[Math.max(active, 0)];
 
@@ -150,7 +170,7 @@ export default function Services({ onOpenAllServices }: { onOpenAllServices?: ()
                         {cur.title}
                         <span className="text-verm animate-blink">_</span>
                       </h3>
-                      <Detail s={cur} />
+                      <Detail s={cur} currency={currency} />
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -202,7 +222,7 @@ export default function Services({ onOpenAllServices }: { onOpenAllServices?: ()
                     >
                       <div className="overflow-hidden">
                         <div className="px-5 pb-5 border-t border-line pt-4">
-                          <Detail s={s} />
+                          <Detail s={s} currency={currency} />
                         </div>
                       </div>
                     </div>

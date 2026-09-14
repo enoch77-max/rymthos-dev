@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, X, ArrowRight, Clock, ShieldCheck } from 'lucide-react';
+import { Check, X, ArrowRight, Clock, ShieldCheck, Landmark } from 'lucide-react';
 import { allPaymentLogos } from './PaymentLogo';
 
 interface Plan {
@@ -13,6 +13,29 @@ interface Plan {
   features: string[];
   cut: string[];
   featured?: boolean;
+}
+
+function getPlanFeatures(p: Plan, currency: 'USD' | 'BDT'): string[] {
+  if (p.name === 'E-Commerce') {
+    return currency === 'USD'
+      ? [
+          'Unlimited products & inventory',
+          'Stripe, PayPal, Apple Pay, Google Pay & Cards',
+          'Automated shipping & courier dispatch flow',
+          'Admin sales dashboard',
+          'Discount & coupon engine',
+          'Unlimited revision rounds',
+        ]
+      : [
+          'Unlimited products & inventory',
+          'bKash, Nagad, Rocket, Cards (Visa/MC) & COD',
+          'Steadfast, Pathao & RedX courier API dispatch',
+          'Admin sales dashboard',
+          'Discount & coupon engine',
+          'Unlimited revision rounds',
+        ];
+  }
+  return p.features;
 }
 
 const web: Plan[] = [
@@ -326,7 +349,7 @@ export default function Pricing({
               </div>
 
               <ul className="space-y-2.5 mb-7 flex-1">
-                {p.features.map((f) => (
+                {getPlanFeatures(p, activeCurrency).map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm">
                     <Check className="w-4 h-4 text-verm mt-0.5 shrink-0" />
                     <span className={p.featured ? 'text-paper/90' : 'text-ink'}>{f}</span>
@@ -425,26 +448,137 @@ export default function Pricing({
             </div>
             <div className="text-xs font-mono text-mut flex flex-col md:items-end gap-0.5">
               <span>Zero processor markup · 100% tokenized checkout</span>
-              <span className="text-ink font-semibold">Local (BDT) & International (USD) Invoicing</span>
+              <span className="text-ink font-semibold">
+                {activeCurrency === 'USD'
+                  ? 'International Invoicing (USD, EUR, GBP)'
+                  : 'Bangladeshi Taka (BDT) & Corporate Invoicing'}
+              </span>
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
-            {allPaymentLogos
-              .filter((p) =>
-                ['bKash', 'Nagad', 'Stripe', 'Visa', 'Mastercard', 'PayPal', 'Apple Pay', 'Google Pay'].includes(p.name)
-              )
-              .map((p) => (
+          {/* Primary Online Checkout Rails */}
+          <div className="mt-5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-mut font-semibold mb-3">
+              {activeCurrency === 'USD'
+                ? 'Supported International Payment Gateways & Digital Wallets'
+                : 'বাংলাদেশি পেমেন্ট মেথড ও লোকাল গেটওয়ে (Direct BD Rails)'}
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              {(activeCurrency === 'USD'
+                ? allPaymentLogos.filter((p) =>
+                    [
+                      'Stripe',
+                      'PayPal',
+                      'Apple Pay',
+                      'Google Pay',
+                      'Visa',
+                      'Mastercard',
+                      'Wise',
+                      'American Express',
+                    ].includes(p.name)
+                  )
+                : allPaymentLogos.filter((p) =>
+                    ['bKash', 'Nagad', 'Rocket', 'SSLCommerz', 'Visa', 'Mastercard'].includes(p.name)
+                  )
+              ).map((p) => (
                 <div
                   key={p.name}
-                  className="bg-paper-light border border-ink/20 px-3.5 py-2 flex items-center justify-center transition-all hover:border-ink hover:bg-paper hover:-translate-y-0.5"
+                  className="bg-paper-light border-2 border-ink/20 px-3.5 py-2 flex items-center justify-center transition-all hover:border-ink hover:bg-paper hover:-translate-y-0.5"
                   title={p.name}
                 >
                   {p.node}
                 </div>
               ))}
-            <div className="flex items-center gap-2 text-xs font-mono text-mut px-3.5 py-2 border border-dashed border-ink/30 bg-paper-light/50">
-              <span>+ Bank Wire (SWIFT / BEFTN / NPSB) · Crypto on request</span>
+            </div>
+          </div>
+
+          {/* High-Visibility Graphical Settlement Cards: Bank Wire & Crypto */}
+          <div className="mt-6 pt-5 border-t border-ink/15">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-mut font-semibold mb-3">
+              Direct Universal Settlement (Zero Gateway Surcharge)
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {/* Bank Wire Card */}
+              <div className="bg-card border-2 border-ink p-4 flex items-start gap-3.5 hard-shadow-sm transition-all hover:-translate-y-0.5">
+                <div className="w-10 h-10 bg-ink text-paper flex items-center justify-center shrink-0 mt-0.5 border border-ink">
+                  <Landmark className="w-5 h-5 text-lime" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-extrabold text-sm text-ink tracking-tight">
+                      Bank Wire Transfer
+                    </span>
+                    <span className="bg-ink text-lime text-[10px] font-mono font-bold px-1.5 py-0.5 uppercase tracking-wide">
+                      Invoice
+                    </span>
+                  </div>
+                  <p className="text-xs text-mut leading-relaxed">
+                    {activeCurrency === 'USD'
+                      ? 'SWIFT wire transfer for USD, EUR, GBP. Direct account settlement with legal corporate invoice.'
+                      : 'BEFTN, NPSB ও RTGS এর মাধ্যমে সরাসরি ব্যাংক ট্রান্সফার। প্রোপরাইটরশিপ ও কর্পোরেট ইনভয়েস অন্তর্ভুক্ত।'}
+                  </p>
+                  <div className="mt-2 text-[10px] font-mono font-semibold text-ink/70">
+                    SWIFT · BEFTN · NPSB · RTGS
+                  </div>
+                </div>
+              </div>
+
+              {/* Crypto Payments Card */}
+              <div className="bg-card border-2 border-ink p-4 flex items-start gap-3.5 hard-shadow-sm transition-all hover:-translate-y-0.5">
+                <div className="flex -space-x-2 items-center shrink-0 mt-1">
+                  <div
+                    className="w-8 h-8 rounded-full border border-ink overflow-hidden bg-[#26A17B] flex items-center justify-center shadow-sm z-30"
+                    title="Tether USDT"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" aria-label="Tether USDT">
+                      <path
+                        fill="#fff"
+                        d="M13.2 8.7h3.1V7H7.7v1.7h3.1c-2.3.1-4.1.8-4.1 1.7 0 .8 1.4 1.5 3.5 1.7v5.3h1.6v-5.3c2.1-.2 3.5-.9 3.5-1.7 0-.9-1.8-1.6-4.1-1.7zm0 2.8c-1.8-.1-3.1-.6-3.1-1.1 0-.6 1.3-1 3.1-1.1v2.2z"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="w-8 h-8 rounded-full border border-ink overflow-hidden bg-[#F7931A] flex items-center justify-center shadow-sm z-20"
+                    title="Bitcoin BTC"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" aria-label="Bitcoin BTC">
+                      <path
+                        fill="#fff"
+                        d="M15.4 10.3c.3-1.8-.9-2.8-2.6-3.4l.5-2.1-1.3-.3-.5 2.1c-.3-.1-.7-.2-1.1-.3l.5-2.1-1.3-.3-.5 2.1c-.3-.1-.6-.1-.9-.2l-1.8-.4-.4 1.4s1 .2 1 .2c.5.1.7.5.7.8l-.7 2.9c0 .1.1.1.1.2l-.1-.1-1 4.1c-.1.2-.3.4-.6.3 0 0-1-.2-1-.2l-.7 1.6 1.7.4c.3.1.6.2.9.2l-.5 2.2 1.3.3.5-2.1c.4.1.7.2 1.1.3l-.5 2.1 1.3.3.5-2.1c2.4.5 4.1.3 4.8-1.9.6-1.8 0-2.8-1.2-3.5 1-.2 1.6-.9 1.8-2.3zm-3.2 5.1c-.4 1.8-3.4.8-4.3.6l.8-3.1c1 .2 4.1.7 3.5 2.5zm.4-5.2c-.4 1.6-2.9.8-3.7.6l.7-2.9c.8.2 3.4.6 3 2.3z"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    className="w-8 h-8 rounded-full border border-ink overflow-hidden bg-[#627EEA] flex items-center justify-center shadow-sm z-10"
+                    title="Ethereum ETH"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" aria-label="Ethereum ETH">
+                      <path fill="#fff" fillOpacity=".6" d="M12 4.5v5.8l4.9 2.2L12 4.5z" />
+                      <path fill="#fff" d="M12 4.5 7.1 12.5l4.9-2.2V4.5z" />
+                      <path fill="#fff" fillOpacity=".6" d="M12 15.3v4.2l4.9-6.8L12 15.3z" />
+                      <path fill="#fff" d="M12 19.5v-4.2L7.1 12.7 12 19.5z" />
+                    </svg>
+                  </div>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-extrabold text-sm text-ink tracking-tight">
+                      Crypto Payments Accepted
+                    </span>
+                    <span className="bg-[#26A17B] text-white text-[10px] font-mono font-bold px-1.5 py-0.5 uppercase tracking-wide">
+                      0% Fees
+                    </span>
+                  </div>
+                  <p className="text-xs text-mut leading-relaxed">
+                    {activeCurrency === 'USD'
+                      ? 'Instant settlement in USDT (TRC-20 / ERC-20), Bitcoin, and Ethereum. Zero processor holdbacks & immutable on-chain receipt.'
+                      : 'USDT (TRC-20 / BEP-20 / ERC-20), Bitcoin এবং Ethereum ক্রিপ্টো পেমেন্ট গ্রহণ করা হয়। কোনো গেটওয়ে ফি নেই।'}
+                  </p>
+                  <div className="mt-2 text-[10px] font-mono font-semibold text-ink/70">
+                    USDT · BTC · ETH · TRC20 · ERC20
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

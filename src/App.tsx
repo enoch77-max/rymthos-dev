@@ -156,7 +156,7 @@ export default function App() {
           <main className="relative z-10">
             <Hero />
             <Marquee />
-            <Services onOpenAllServices={navigateToServices} />
+            <Services currency={currency} onOpenAllServices={navigateToServices} />
             <Outcomes />
             <WhyUs />
             <Process />

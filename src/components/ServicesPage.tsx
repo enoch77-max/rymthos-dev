@@ -33,6 +33,24 @@ interface ServicesPageProps {
   onContact: (inquiryContext?: string) => void;
 }
 
+const getServiceFullDesc = (svc: typeof allServices[0], curr: 'USD' | 'BDT') => {
+  if (svc.id === 'ecommerce') {
+    return curr === 'USD'
+      ? 'High-velocity commerce engines combining Next.js with PostgreSQL, Stripe, and PayPal. Supports credit cards, Apple Pay, Google Pay, and international checkout with zero third-party platform percentage cuts.'
+      : 'High-velocity commerce engines combining Next.js with PostgreSQL and local Bangladeshi payment rails. Supports bKash, Nagad, Rocket, Cards (Visa/Mastercard), and Cash on Delivery with automated courier dispatch and zero platform cuts.';
+  }
+  return svc.fullDesc;
+};
+
+const getServiceStack = (svc: typeof allServices[0], curr: 'USD' | 'BDT') => {
+  if (svc.id === 'ecommerce') {
+    return curr === 'BDT'
+      ? ['Next.js', 'bKash', 'PostgreSQL', 'Tailwind', 'Redis']
+      : ['Next.js', 'Stripe', 'PostgreSQL', 'Tailwind', 'Redis'];
+  }
+  return svc.stack;
+};
+
 export default function ServicesPage({
   currency,
   onToggleCurrency,
@@ -467,7 +485,7 @@ export default function ServicesPage({
                         </h3>
 
                         <p className="text-sm text-mut leading-relaxed max-w-3xl mb-5">
-                          {service.fullDesc}
+                          {getServiceFullDesc(service, currency)}
                         </p>
 
                         {/* Deliverables checklist */}
@@ -483,7 +501,7 @@ export default function ServicesPage({
                         {/* Tech stack badges */}
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="t-label text-mut-2 text-[10px] mr-1">STACK:</span>
-                          {service.stack.map((item) => (
+                          {getServiceStack(service, currency).map((item) => (
                             <span
                               key={item}
                               className="inline-flex items-center gap-1.5 bg-paper-2 border border-line px-2.5 py-1 text-[11px] font-semibold text-ink"

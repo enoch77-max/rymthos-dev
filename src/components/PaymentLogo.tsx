@@ -315,11 +315,52 @@ export function BankTransferLogo({ className = 'h-7 w-auto' }: { className?: str
         <rect x="17" y="9.8" width="2.7" height="7.4" />
         <rect x="2.8" y="18.6" width="18.4" height="2.6" />
       </svg>
-      <span className="font-bold text-xs tracking-wider uppercase text-ink leading-tight">
-        Bank Wire
-        <br />
-        <span className="text-[10px] text-mut font-normal">SWIFT / BEFTN / NPSB</span>
-      </span>
+      <div className="flex flex-col text-left leading-tight">
+        <span className="font-extrabold text-xs tracking-wider uppercase text-ink">
+          Bank Wire
+        </span>
+        <span className="text-[10px] text-mut font-mono font-semibold">
+          SWIFT / BEFTN / NPSB
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function CryptoPaymentsLogo({ className = 'h-7 w-auto' }: { className?: string }) {
+  return (
+    <div className={`flex items-center gap-2.5 ${className}`} title="Crypto Accepted: USDT, Bitcoin, Ethereum">
+      <div className="flex -space-x-1.5 items-center shrink-0">
+        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 drop-shadow-sm" aria-label="Tether USDT">
+          <circle cx="12" cy="12" r="11" fill="#26A17B" />
+          <path
+            fill="#fff"
+            d="M13.2 8.7h3.1V7H7.7v1.7h3.1c-2.3.1-4.1.8-4.1 1.7 0 .8 1.4 1.5 3.5 1.7v5.3h1.6v-5.3c2.1-.2 3.5-.9 3.5-1.7 0-.9-1.8-1.6-4.1-1.7zm0 2.8c-1.8-.1-3.1-.6-3.1-1.1 0-.6 1.3-1 3.1-1.1v2.2z"
+          />
+        </svg>
+        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 drop-shadow-sm" aria-label="Bitcoin BTC">
+          <circle cx="12" cy="12" r="11" fill="#F7931A" />
+          <path
+            fill="#fff"
+            d="M15.4 10.3c.3-1.8-.9-2.8-2.6-3.4l.5-2.1-1.3-.3-.5 2.1c-.3-.1-.7-.2-1.1-.3l.5-2.1-1.3-.3-.5 2.1c-.3-.1-.6-.1-.9-.2l-1.8-.4-.4 1.4s1 .2 1 .2c.5.1.7.5.7.8l-.7 2.9c0 .1.1.1.1.2l-.1-.1-1 4.1c-.1.2-.3.4-.6.3 0 0-1-.2-1-.2l-.7 1.6 1.7.4c.3.1.6.2.9.2l-.5 2.2 1.3.3.5-2.1c.4.1.7.2 1.1.3l-.5 2.1 1.3.3.5-2.1c2.4.5 4.1.3 4.8-1.9.6-1.8 0-2.8-1.2-3.5 1-.2 1.6-.9 1.8-2.3zm-3.2 5.1c-.4 1.8-3.4.8-4.3.6l.8-3.1c1 .2 4.1.7 3.5 2.5zm.4-5.2c-.4 1.6-2.9.8-3.7.6l.7-2.9c.8.2 3.4.6 3 2.3z"
+          />
+        </svg>
+        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 drop-shadow-sm" aria-label="Ethereum ETH">
+          <circle cx="12" cy="12" r="11" fill="#627EEA" />
+          <path fill="#fff" fillOpacity=".6" d="M12 4.5v5.8l4.9 2.2L12 4.5z" />
+          <path fill="#fff" d="M12 4.5 7.1 12.5l4.9-2.2V4.5z" />
+          <path fill="#fff" fillOpacity=".6" d="M12 15.3v4.2l4.9-6.8L12 15.3z" />
+          <path fill="#fff" d="M12 19.5v-4.2L7.1 12.7 12 19.5z" />
+        </svg>
+      </div>
+      <div className="flex flex-col text-left leading-tight">
+        <span className="font-extrabold text-xs text-ink tracking-tight uppercase">
+          Crypto Accepted
+        </span>
+        <span className="text-[10px] text-mut font-mono font-semibold">
+          USDT · BTC · ETH
+        </span>
+      </div>
     </div>
   );
 }
@@ -370,6 +411,14 @@ export const localLogos: PaymentLogo[] = [
     node: (
       <span className={wrap} title="Direct Bank Transfer">
         <BankTransferLogo className="h-7 w-auto" />
+      </span>
+    ),
+  },
+  {
+    name: 'Crypto',
+    node: (
+      <span className={wrap} title="Crypto Accepted (USDT, BTC, ETH)">
+        <CryptoPaymentsLogo className="h-7 w-auto" />
       </span>
     ),
   },
@@ -440,7 +489,25 @@ export const globalLogos: PaymentLogo[] = [
       </span>
     ),
   },
+  {
+    name: 'Bank Transfer',
+    node: (
+      <span className={wrap} title="Direct Bank Wire (SWIFT / Fedwire / SEPA)">
+        <BankTransferLogo className="h-7 w-auto" />
+      </span>
+    ),
+  },
+  {
+    name: 'Crypto',
+    node: (
+      <span className={wrap} title="Crypto Accepted (USDT, BTC, ETH)">
+        <CryptoPaymentsLogo className="h-7 w-auto" />
+      </span>
+    ),
+  },
 ];
 
-export const allPaymentLogos = [...localLogos, ...globalLogos];
+export const allPaymentLogos = Array.from(
+  new Map([...localLogos, ...globalLogos].map((item) => [item.name, item])).values()
+);
 
