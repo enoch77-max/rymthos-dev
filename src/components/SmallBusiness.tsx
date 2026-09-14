@@ -50,7 +50,7 @@ const websiteAdvantages = [
     desc: 'ওয়েবসাইট থেকেই ১ ক্লিকে কুরিয়ারে পার্সেল বুকিং হবে এবং কাস্টমার এসএমএসে ট্র্যাকিং লিংক পেয়ে যাবে।',
   },
   {
-    benefit: '২৪ ঘণ্টা স্বয়ংক্রিয় বিক্রি (আপনি ঘুমালেও)',
+    benefit: '২৪ ঘণ্টা স্বয়ংক্রিয় অর্ডার (আপনি ঘুমালেও)',
     desc: 'রাত ৩টা বাজেও যদি কাস্টমার সাইটে আসে, ওয়েবসাইট নিজে নিজেই অর্ডার নিয়ে স্টক ম্যানেজ করে রাখবে।',
   },
 ];
@@ -129,7 +129,7 @@ export default function SmallBusiness({
               <span className="text-verm">নিজের ব্র্যান্ডের ই-কমার্স ওয়েবসাইটে</span>
               <br />
               <span className="bg-lime px-3 inline-block -rotate-1 text-ink mt-2">
-                অর্ডার ও বিক্রি বাড়ান।
+                অর্ডার বাড়ান।
               </span>
             </h2>
 
@@ -170,7 +170,7 @@ export default function SmallBusiness({
                   <div className="border-2 border-ink bg-card p-5 sm:p-6 hard-shadow-sm">
                     <div className="flex items-center gap-2 text-verm font-bold text-xs uppercase mb-4 pb-2 border-b border-line">
                       <XCircle className="w-4 h-4 text-verm shrink-0" />
-                      <span>ফেসবুক পেইজে বিক্রির যন্ত্রণা</span>
+                      <span>ফেসবুক পেইজে অর্ডার নেওয়ার ঝামেলা</span>
                     </div>
                     <ul className="space-y-4">
                       {drawbacks.map((d) => (
