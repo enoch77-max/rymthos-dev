@@ -318,7 +318,7 @@ const getIntegrations = (currency: 'USD' | 'BDT') =>
           covers: 'Pathao, Steadfast, RedX, Paperfly',
         },
         {
-          name: 'Email / SMS provider',
+          name: 'Email & SMS provider',
           fee: '৳6,500',
           covers: 'Greenweb, Elitbuzz, SendGrid, Twilio',
         },
@@ -328,14 +328,14 @@ const getIntegrations = (currency: 'USD' | 'BDT') =>
           covers: 'GA4, Meta Pixel, TikTok Pixel',
         },
         {
-          name: 'CRM / ERP connection',
+          name: 'CRM & ERP integration',
           fee: '৳11,000',
           covers: 'HubSpot, Zoho, custom inventory systems',
         },
         {
           name: 'Custom third-party API',
           fee: 'কাস্টম',
-          covers: 'কলের মাধ্যমে আলোচনা করে নির্ধারণ',
+          covers: 'সরাসরি আলোচনার মাধ্যমে রিকোয়ারমেন্ট নির্ধারণ',
         },
       ];
 

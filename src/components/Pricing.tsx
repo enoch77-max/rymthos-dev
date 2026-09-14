@@ -572,7 +572,7 @@ export default function Pricing({
                   <p className="text-xs text-mut leading-relaxed">
                     {activeCurrency === 'USD'
                       ? 'Instant settlement in USDT (TRC-20 / ERC-20), Bitcoin, and Ethereum. Zero processor holdbacks & immutable on-chain receipt.'
-                      : 'USDT (TRC-20 / BEP-20 / ERC-20), Bitcoin এবং Ethereum ক্রিপ্টো পেমেন্ট গ্রহণ করা হয়। কোনো গেটওয়ে ফি নেই।'}
+                      : 'USDT, Bitcoin এবং Ethereum ক্রিপ্টো পেমেন্ট গ্রহণ করা হয়। কোনো অতিরিক্ত গেটওয়ে ফি নেই।'}
                   </p>
                   <div className="mt-2 text-[10px] font-mono font-semibold text-ink/70">
                     USDT · BTC · ETH · TRC20 · ERC20
