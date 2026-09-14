@@ -410,20 +410,43 @@ export default function Pricing({
         </p>
 
         {/* pay your way */}
-        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <span className="t-label text-mut">Pay your way. 50% to start:</span>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+        <div className="mt-10 bg-paper border-2 border-ink p-5 sm:p-6 lg:p-7 hard-shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-ink/15">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-2 h-2 rounded-full bg-lime border border-ink" />
+                <span className="t-label text-ink font-bold tracking-wider text-xs uppercase">
+                  Transparent Milestone Payment
+                </span>
+              </div>
+              <h4 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
+                Pay your way. 50% to start, 50% upon final delivery.
+              </h4>
+            </div>
+            <div className="text-xs font-mono text-mut flex flex-col md:items-end gap-0.5">
+              <span>Zero processor markup · 100% tokenized checkout</span>
+              <span className="text-ink font-semibold">Local (BDT) & International (USD) Invoicing</span>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
             {allPaymentLogos
               .filter((p) =>
-                ['Visa', 'Mastercard', 'Stripe', 'PayPal', 'bKash', 'Nagad'].includes(p.name)
+                ['bKash', 'Nagad', 'Stripe', 'Visa', 'Mastercard', 'PayPal', 'Apple Pay', 'Google Pay'].includes(p.name)
               )
               .map((p) => (
-                <span key={p.name} className="opacity-60 hover:opacity-100 transition-opacity">
+                <div
+                  key={p.name}
+                  className="bg-paper-light border border-ink/20 px-3.5 py-2 flex items-center justify-center transition-all hover:border-ink hover:bg-paper hover:-translate-y-0.5"
+                  title={p.name}
+                >
                   {p.node}
-                </span>
+                </div>
               ))}
+            <div className="flex items-center gap-2 text-xs font-mono text-mut px-3.5 py-2 border border-dashed border-ink/30 bg-paper-light/50">
+              <span>+ Bank Wire (SWIFT / BEFTN / NPSB) · Crypto on request</span>
+            </div>
           </div>
-          <span className="t-label text-mut">bank transfer · crypto on request</span>
         </div>
 
         {/* the guarantee */}
