@@ -71,8 +71,8 @@ export default function SmallBusiness({ currency = 'USD' }: { currency?: 'USD' |
               </div>
               <div className="text-xs text-paper/60 mb-2">
                 {currency === 'USD'
-                  ? 'or ৳16,990 BDT for local businesses'
-                  : 'or $149 USD for international founders'}
+                  ? 'Limited-capacity launch slot · 100% bespoke code'
+                  : 'লোকাল বিজনেস বিশেষ লঞ্চ টিকেট · ১০০% কাস্টম কোড'}
               </div>
               <div className="t-label text-verm mb-8">SAVE 62% · THIS MONTH</div>
 

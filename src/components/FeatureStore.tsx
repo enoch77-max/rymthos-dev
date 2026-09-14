@@ -48,38 +48,68 @@ interface AddonItem {
   badge?: string;
 }
 
-const POWER_PACKS: AddonItem[] = [
-  {
-    icon: Truck,
-    name: 'BD Courier & WhatsApp Commerce Stack',
-    desc: 'Automated Pathao / Steadfast courier API dispatch + instant WhatsApp order alerts + fake COD order deterrent.',
-    price: 99,
-    bdtPrice: 11000,
-    cat: 'Power Packs',
-    badge: 'POPULAR IN BD',
-  },
-  {
-    icon: Sparkles,
-    name: 'Sub-Second Speed & Edge CDN Stack',
-    desc: 'Edge CDN distribution, automated WebP compression, browser caching, and Google PageSpeed 95+ score tuning.',
-    price: 119,
-    bdtPrice: 13000,
-    cat: 'Power Packs',
-    badge: 'MAX PERFORMANCE',
-  },
-  {
-    icon: Bot,
-    name: 'AI Sales Co-Pilot & Assistant',
-    desc: 'Custom chatbot trained on your product catalog and FAQs in English & Bangla + AI product description generator.',
-    price: 169,
-    bdtPrice: 18500,
-    cat: 'Power Packs',
-    badge: 'AI ADVANTAGE',
-  },
-];
+const getPowerPacks = (currency: 'USD' | 'BDT'): AddonItem[] =>
+  currency === 'USD'
+    ? [
+        {
+          icon: Boxes,
+          name: 'Global E-Com & Webhook Pipeline',
+          desc: 'Stripe & PayPal automated checkout webhooks, tax-compliant invoicing, and ShipStation/Shopify inventory sync.',
+          price: 119,
+          bdtPrice: 13000,
+          cat: 'Power Packs',
+          badge: 'GLOBAL COMMERCE',
+        },
+        {
+          icon: Sparkles,
+          name: 'Sub-Second Speed & Global Edge CDN',
+          desc: 'Global Edge CDN distribution, automated WebP compression, browser caching, and Google PageSpeed 95+ score tuning.',
+          price: 119,
+          bdtPrice: 13000,
+          cat: 'Power Packs',
+          badge: 'MAX PERFORMANCE',
+        },
+        {
+          icon: Bot,
+          name: 'Custom AI Knowledge Copilot',
+          desc: 'Custom chatbot trained on your product catalog and internal documentation with cost-governance guardrails.',
+          price: 169,
+          bdtPrice: 18500,
+          cat: 'Power Packs',
+          badge: 'AI ADVANTAGE',
+        },
+      ]
+    : [
+        {
+          icon: Truck,
+          name: 'BD Courier & WhatsApp Commerce Stack',
+          desc: 'Automated Pathao / Steadfast courier API dispatch + instant WhatsApp order alerts + fake COD order deterrent.',
+          price: 99,
+          bdtPrice: 11000,
+          cat: 'Power Packs',
+          badge: 'POPULAR IN BD',
+        },
+        {
+          icon: Sparkles,
+          name: 'Sub-Second Speed & Edge CDN Stack',
+          desc: 'Edge CDN distribution, automated WebP compression, browser caching, and Google PageSpeed 95+ score tuning.',
+          price: 119,
+          bdtPrice: 13000,
+          cat: 'Power Packs',
+          badge: 'MAX PERFORMANCE',
+        },
+        {
+          icon: Bot,
+          name: 'AI Sales Co-Pilot & Assistant',
+          desc: 'Custom chatbot trained on your product catalog and FAQs in English & Bangla + AI product description generator.',
+          price: 169,
+          bdtPrice: 18500,
+          cat: 'Power Packs',
+          badge: 'AI ADVANTAGE',
+        },
+      ];
 
-const ADDONS: AddonItem[] = [
-  ...POWER_PACKS,
+const BASE_ADDONS: AddonItem[] = [
   {
     icon: Minimize2,
     name: 'Auto image compression',
@@ -242,44 +272,72 @@ const ADDONS: AddonItem[] = [
   },
 ];
 
-const INTEGRATIONS: { name: string; usd: string; bdt: string; covers: string }[] = [
-  {
-    name: 'Extra payment gateway',
-    usd: '$79',
-    bdt: '৳8,500',
-    covers: 'bKash, Nagad, Stripe, PayPal, any one',
-  },
-  {
-    name: 'Courier & shipping API',
-    usd: '$69',
-    bdt: '৳7,500',
-    covers: 'Pathao, Steadfast, DHL, FedEx',
-  },
-  {
-    name: 'Email / SMS provider',
-    usd: '$59',
-    bdt: '৳6,500',
-    covers: 'Greenweb, Elitbuzz, SendGrid, Twilio',
-  },
-  {
-    name: 'Analytics & pixels',
-    usd: '$49',
-    bdt: '৳5,000',
-    covers: 'GA4, Meta Pixel, TikTok Pixel',
-  },
-  {
-    name: 'CRM / ERP connection',
-    usd: '$99',
-    bdt: '৳11,000',
-    covers: 'HubSpot, Zoho, custom inventory systems',
-  },
-  {
-    name: 'Custom third-party API',
-    usd: 'Quoted',
-    bdt: 'কাস্টম',
-    covers: 'Scoped together on the strategy call',
-  },
-];
+const getIntegrations = (currency: 'USD' | 'BDT') =>
+  currency === 'USD'
+    ? [
+        {
+          name: 'Payment gateway integration',
+          fee: '$79',
+          covers: 'Stripe, PayPal, Apple Pay, Square',
+        },
+        {
+          name: 'Shipping & fulfillment API',
+          fee: '$69',
+          covers: 'ShipStation, EasyPost, DHL, FedEx',
+        },
+        {
+          name: 'Email & SMS automation',
+          fee: '$59',
+          covers: 'Resend, SendGrid, Postmark, Twilio',
+        },
+        {
+          name: 'Analytics & telemetry',
+          fee: '$49',
+          covers: 'GA4, PostHog, Plausible, Meta Pixel',
+        },
+        {
+          name: 'CRM & webhook sync',
+          fee: '$99',
+          covers: 'HubSpot, Salesforce, Zoho, Webhooks',
+        },
+        {
+          name: 'Custom third-party API',
+          fee: 'Quoted',
+          covers: 'Scoped together on the strategy call',
+        },
+      ]
+    : [
+        {
+          name: 'Extra payment gateway',
+          fee: '৳8,500',
+          covers: 'bKash, Nagad, Stripe, SSLCommerz',
+        },
+        {
+          name: 'Courier & shipping API',
+          fee: '৳7,500',
+          covers: 'Pathao, Steadfast, RedX, Paperfly',
+        },
+        {
+          name: 'Email / SMS provider',
+          fee: '৳6,500',
+          covers: 'Greenweb, Elitbuzz, SendGrid, Twilio',
+        },
+        {
+          name: 'Analytics & pixels',
+          fee: '৳5,000',
+          covers: 'GA4, Meta Pixel, TikTok Pixel',
+        },
+        {
+          name: 'CRM / ERP connection',
+          fee: '৳11,000',
+          covers: 'HubSpot, Zoho, custom inventory systems',
+        },
+        {
+          name: 'Custom third-party API',
+          fee: 'কাস্টম',
+          covers: 'কলের মাধ্যমে আলোচনা করে নির্ধারণ',
+        },
+      ];
 
 const CATS: Cat[] = [
   'All',
@@ -302,7 +360,9 @@ export default function FeatureStore({
 }) {
   const [cat, setCat] = useState<Cat>('All');
 
-  const shown = cat === 'All' ? ADDONS : ADDONS.filter((a) => a.cat === cat);
+  const addons = [...getPowerPacks(currency), ...BASE_ADDONS];
+  const shown = cat === 'All' ? addons : addons.filter((a) => a.cat === cat);
+  const integrations = getIntegrations(currency);
 
   return (
     <section id="addons" className="relative py-28 lg:py-36 bg-ink text-paper overflow-hidden">
@@ -434,15 +494,13 @@ export default function FeatureStore({
                 <span>Our setup fee</span>
                 <span className="text-right">Covers</span>
               </div>
-              {INTEGRATIONS.map((item) => (
+              {integrations.map((item) => (
                 <div
                   key={item.name}
                   className="grid grid-cols-3 px-6 py-4 items-center text-sm hover:bg-paper/5 transition-colors"
                 >
                   <span className="text-paper font-medium">{item.name}</span>
-                  <span className="t-mono text-lime">
-                    {currency === 'USD' ? item.usd : item.bdt}
-                  </span>
+                  <span className="t-mono text-lime font-semibold">{item.fee}</span>
                   <span className="text-right text-paper/50 text-xs">{item.covers}</span>
                 </div>
               ))}

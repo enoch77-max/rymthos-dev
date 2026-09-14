@@ -80,13 +80,14 @@ const mobile: Plan[] = [
     market: '$3,000+',
     bdtMarket: '৳350,000+',
     days: '7–10 days',
-    desc: 'Single-platform Android app engineered for reach and rapid Play Store deployment.',
+    desc: 'Single-platform Android app engineered for reach in Native Kotlin or Flutter with rapid Play Store deployment.',
     features: [
       'Android (Google Play)',
+      'Native Kotlin or Flutter',
       'Up to 10 screens',
       'Push notifications',
       'Auth + cloud database',
-      'Offline mode',
+      'Offline mode (SQLite)',
       'Play Store submission support',
       '3 revisions',
     ],
@@ -99,9 +100,10 @@ const mobile: Plan[] = [
     market: '$4,500+',
     bdtMarket: '৳500,000+',
     days: '10–14 days',
-    desc: 'Bespoke iOS app built to strict Apple Human Interface Guidelines and store compliance.',
+    desc: 'Bespoke iOS app built to strict Apple Human Interface Guidelines in Flutter or React Native.',
     features: [
       'Apple iOS App Store',
+      'Flutter or React Native',
       'Up to 10 screens',
       'Apple HIG compliance',
       'TestFlight staging build',
@@ -119,9 +121,10 @@ const mobile: Plan[] = [
     bdtMarket: '৳900,000+',
     days: '14–21 days',
     featured: true,
-    desc: 'Both platforms, every feature users expect, published end-to-end with unified Flutter engine.',
+    desc: 'Both platforms, every feature users expect, published end-to-end with unified Flutter or React Native engine.',
     features: [
       'Both iOS + Android',
+      'Unified Flutter or React Native',
       'Unlimited screens',
       'Push notifications on both',
       'Auth + realtime database',
@@ -218,7 +221,7 @@ export default function Pricing({
           </div>
         </div>
 
-        {/* why we don't charge $10k — the efficiency arbitrage */}
+        {/* why our rates are fair — senior craft without agency waste */}
         <div className="mb-10 border-2 border-ink bg-card p-6 lg:p-8 hard-shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-ink pb-4 mb-6">
             <div>
@@ -228,7 +231,7 @@ export default function Pricing({
               </h3>
             </div>
             <span className="t-mono text-xs bg-lime text-ink px-3 py-1 font-semibold self-start md:self-auto border border-ink">
-              AI-ACCELERATED ENGINEERING
+              HIGH-VELOCITY MODERN ARCHITECTURE
             </span>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -236,26 +239,26 @@ export default function Pricing({
               <div className="font-semibold text-ink text-sm mb-1">Old-School Agency</div>
               <div className="text-xs text-verm font-mono mb-2">40-person payroll · $6k–$15k</div>
               <p className="text-xs text-mut leading-relaxed">
-                You pay for 6 weeks of Zoom meetings, junior developer salaries, and manual
-                boilerplate typing.
+                You pay for 6 weeks of Zoom meetings, bloated middle-management salaries, and
+                unnecessary billing delays.
               </p>
             </div>
             <div className="border-l-2 border-line pl-4">
-              <div className="font-semibold text-ink text-sm mb-1">Freelance Marketplaces</div>
-              <div className="text-xs text-mut font-mono mb-2">Unpredictable · $500–$2,000</div>
+              <div className="font-semibold text-ink text-sm mb-1">Template Resellers &amp; Fake Firms</div>
+              <div className="text-xs text-mut font-mono mb-2">Recycled Themes · $300–$1,500</div>
               <p className="text-xs text-mut leading-relaxed">
-                Swapped templates, bloated plugins, uncommunicative contractors, and zero security
-                hardening.
+                Pirated WordPress themes, bloated plugins, zero security hardening, slow mobile loading,
+                and zero actual sales.
               </p>
             </div>
             <div className="border-l-2 border-verm pl-4 bg-ink text-paper p-4">
               <div className="font-semibold text-paper text-sm mb-1">Rymthos Dev</div>
               <div className="text-xs text-lime font-mono mb-2">
-                AI-Augmented Core · From $179 / ৳19,990
+                Bespoke Hand-Crafted Code · From {activeCurrency === 'USD' ? '$179' : '৳19,990'}
               </div>
               <p className="text-xs text-paper/70 leading-relaxed">
-                Senior engineering standards powered by AI architecture generation. Bespoke code,
-                7–14 day delivery, 75% savings passed to you.
+                Senior engineering craft with zero agency overhead. Hand-built from scratch with
+                modern architecture tooling. 7–14 day delivery and 100% code ownership.
               </p>
             </div>
           </div>

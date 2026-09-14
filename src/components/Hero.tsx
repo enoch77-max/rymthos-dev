@@ -4,7 +4,7 @@ import { ArrowRight, ArrowDown, Play, MessageCircle } from 'lucide-react';
 import Counter from './Counter';
 import founderPhoto from '../assets/founder.jpg';
 
-const WORDS = ['websites', 'mobile apps', 'e-commerce', 'AI products', 'brands'];
+const WORDS = ['websites', 'mobile apps', 'e-commerce stores', 'AI products', 'brands'];
 
 // the promises we rotate through the dossier, in our own words
 const TICKS = [
@@ -60,10 +60,10 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8"
             >
               <span className="bg-ink text-paper t-label px-2.5 py-1.5">RYMTHOS DEV</span>
-              <span className="t-label text-mut">Web · Mobile · Commerce · AI</span>
+              <span className="t-label text-mut">Web · Mobile (Flutter/RN/Kotlin) · Full-Stack Backend</span>
             </motion.div>
 
             <h1 className="t-display text-[14vw] sm:text-7xl md:text-8xl xl:text-[7.4rem] text-ink">
@@ -112,9 +112,9 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.65 }}
               className="mt-8 max-w-lg text-mut text-base lg:text-lg leading-relaxed"
             >
-              Custom web and mobile products. Secure by default, fast by design, built to turn
-              visitors into revenue.{' '}
-              <span className="text-ink font-semibold">No templates. No shortcuts.</span>
+              Custom web, mobile, and full-stack products engineered from scratch for your brand.
+              Fast, secure, and built to turn visitors into revenue.{' '}
+              <span className="text-ink font-semibold">No recycled templates. No shortcuts.</span>
             </motion.p>
 
             <motion.div

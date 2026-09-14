@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: 'How do payments work?',
-    a: '50% to start, 50% when you\u2019re happy at launch. Larger projects split into milestones. Bank transfer, cards, bKash, whatever is easiest for you.',
+    a: '50% to start, 50% when you\u2019re happy at launch. Larger projects split into milestones. Cards, Stripe, bank transfer, or local mobile banking, whatever is easiest for you.',
   },
   {
     q: 'Do you work with international clients across different timezones?',

@@ -8,7 +8,6 @@ import Outcomes from './components/Outcomes';
 import WhyUs from './components/WhyUs';
 import Process from './components/Process';
 import Projects from './components/Projects';
-import DemoShowcase from './components/DemoShowcase';
 import Payments from './components/Payments';
 import Pricing from './components/Pricing';
 import FeatureStore from './components/FeatureStore';
@@ -67,7 +66,6 @@ export default function App() {
           <WhyUs />
           <Process />
           <Projects />
-          <DemoShowcase />
           <AuditBand />
           <Payments />
           <Pricing

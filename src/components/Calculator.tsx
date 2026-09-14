@@ -47,7 +47,7 @@ const TYPES: Record<
   mobile: {
     label: 'Mobile App',
     icon: Smartphone,
-    blurb: 'Android, iOS, or Dual-Platform',
+    blurb: 'Flutter, React Native, or Kotlin',
     plans: [
       { name: 'Android Only', usd: 349, bdt: 39990 },
       { name: 'iOS Only', usd: 499, bdt: 54990 },
@@ -57,7 +57,7 @@ const TYPES: Record<
   webapp: {
     label: 'Web App',
     icon: Code2,
-    blurb: 'Dashboard / SaaS / internal tool',
+    blurb: 'Full-Stack / SaaS / DB Setup',
     plans: [
       { name: 'Lean MVP', usd: 899, bdt: 99990 },
       { name: 'Scale Platform', usd: 1599, bdt: 179990 },
@@ -67,13 +67,13 @@ const TYPES: Record<
 
 const ADDONS: { name: string; usd: number; bdt: number }[] = [
   { name: 'Auto image compression', usd: 49, bdt: 5000 },
-  { name: 'WhatsApp order alerts', usd: 69, bdt: 7500 },
-  { name: 'Courier API (Pathao / Steadfast)', usd: 69, bdt: 7500 },
+  { name: 'WhatsApp & SMS order alerts', usd: 69, bdt: 7500 },
+  { name: 'Courier & shipping API dispatch', usd: 69, bdt: 7500 },
   { name: 'Abandoned cart recovery', usd: 99, bdt: 11000 },
-  { name: 'Multi-language (Bangla + English)', usd: 99, bdt: 11000 },
+  { name: 'Multi-language translation setup', usd: 99, bdt: 11000 },
   { name: 'Live chat widget', usd: 49, bdt: 5000 },
   { name: 'Booking & appointment system', usd: 129, bdt: 14000 },
-  { name: 'Extra payment gateway (bKash/Stripe)', usd: 79, bdt: 8500 },
+  { name: 'Extra payment gateway integration', usd: 79, bdt: 8500 },
   { name: 'AI site chatbot assistant', usd: 149, bdt: 16000 },
   { name: 'AI product description writer', usd: 99, bdt: 11000 },
   { name: 'Branding & logo kit', usd: 99, bdt: 11000 },

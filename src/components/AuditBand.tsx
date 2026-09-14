@@ -450,22 +450,7 @@ export default function AuditBand() {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="t-label text-paper/40">Try testing:</span>
-                {['100toolcrate.com', 'mystorebd.com', 'urbanclinic.com'].map((sample) => (
-                  <button
-                    key={sample}
-                    type="button"
-                    onClick={() => {
-                      setUrl(sample);
-                      if (err) setErr('');
-                    }}
-                    className="t-mono text-xs text-paper/70 border border-paper/20 px-3 py-2 min-h-[36px] flex items-center hover:border-lime hover:text-lime transition-colors"
-                  >
-                    {sample}
-                  </button>
-                ))}
-              </div>
+
 
               <div className="grid sm:grid-cols-3 gap-4 pt-6 border-t border-paper/10 text-xs text-paper/50">
                 <div className="flex items-center gap-2">

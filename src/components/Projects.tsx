@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   ExternalLink,
   Code2,
-  Clock,
   Globe,
   ChevronDown,
   Target,
@@ -14,6 +13,8 @@ import {
   Minimize2,
   Braces,
   Compass,
+  Terminal,
+  Layers,
 } from 'lucide-react';
 import BrandIcon from './BrandIcon';
 
@@ -190,90 +191,88 @@ function SalahCompanionPreview() {
   );
 }
 
-function CommerceEnginePreview() {
+function FullStackArchitecturePreview() {
   return (
-    <div className="h-[210px] bg-[#0c1017] text-white p-4 flex flex-col justify-between font-sans select-none overflow-hidden">
+    <div className="h-[210px] bg-[#0c1017] text-white p-4 flex flex-col justify-between font-mono select-none overflow-hidden text-xs">
       <div className="flex items-center justify-between border-b border-white/10 pb-2">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-lime" />
-          <span className="text-xs font-bold tracking-tight text-white">Commerce Engine</span>
-          <span className="text-[9px] bg-lime/20 text-lime border border-lime/30 px-1.5 py-0.5 rounded font-mono">
-            HEADLESS
+          <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <span className="text-xs font-bold tracking-tight text-white font-sans">
+            Full-Stack Database &amp; API Engine
+          </span>
+          <span className="text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono">
+            MCP SETUP
           </span>
         </div>
-        <span className="text-[10px] text-white/50 font-mono">3-Step Checkout · 1.2s</span>
+        <span className="text-[10px] text-white/50 font-sans">PostgreSQL · Supabase · Node</span>
       </div>
 
-      <div className="grid grid-cols-12 gap-3 items-center my-auto">
-        <div className="col-span-8 space-y-2 bg-white/[0.03] border border-white/10 p-3 rounded-lg">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-white/70">Cart Subtotal (2 items)</span>
-            <span className="font-mono font-bold text-white">$189.00</span>
-          </div>
-          <div className="flex items-center gap-1.5 pt-1 border-t border-white/10 text-[9px]">
-            <span className="px-1.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">
-              1. Address
-            </span>
-            <span className="px-1.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">
-              2. Ship
-            </span>
-            <span className="px-1.5 py-0.5 bg-verm text-white font-bold rounded">3. Pay</span>
-          </div>
+      <div className="bg-black/50 border border-white/10 p-2.5 rounded text-[10px] leading-relaxed text-emerald-300/90 overflow-hidden font-mono space-y-1 my-auto">
+        <div className="text-white/40">// Zero leaked keys · 100% Row-Level Security</div>
+        <div>
+          <span className="text-purple-400">ALTER TABLE</span> public.orders{' '}
+          <span className="text-purple-400">ENABLE ROW LEVEL SECURITY</span>;
         </div>
-
-        <div className="col-span-4 bg-white/[0.03] border border-white/10 p-2.5 rounded-lg text-center">
-          <div className="text-[8px] text-white/40 uppercase font-mono mb-1">Abandonment</div>
-          <div className="text-base font-black text-lime">-42%</div>
-          <div className="text-[8px] text-white/50">vs Shopify default</div>
+        <div>
+          <span className="text-purple-400">CREATE POLICY</span> &quot;owner_isolation&quot;{' '}
+          <span className="text-purple-400">ON</span> orders
+        </div>
+        <div className="pl-3 text-cyan-300">
+          <span className="text-purple-400">FOR ALL USING</span> (auth.uid() = customer_id);
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[9px] text-white/60 font-mono">
-        <span>Payment Rails: Stripe · bKash · Apple Pay</span>
-        <span className="text-emerald-400 font-semibold">Zero-redirect</span>
+      <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[9px] text-white/60">
+        <span className="flex items-center gap-1 text-emerald-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          Zero Leaked Secrets · Strict RLS
+        </span>
+        <span className="text-white/40">Zod-Validated Server Actions</span>
       </div>
     </div>
   );
 }
 
-function PulseAnalyticsPreview() {
+function MobileArchitecturePreview() {
   return (
-    <div className="h-[210px] bg-[#090d14] text-white p-4 flex flex-col justify-between font-sans select-none overflow-hidden">
+    <div className="h-[210px] bg-[#070e17] text-white p-4 flex flex-col justify-between font-sans select-none overflow-hidden">
       <div className="flex items-center justify-between border-b border-white/10 pb-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-          <span className="text-xs font-bold tracking-tight text-white">Pulse Analytics</span>
+          <span className="text-xs font-bold tracking-tight text-white">
+            Multi-Platform Mobile Pipeline
+          </span>
           <span className="text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-1.5 py-0.5 rounded font-mono">
-            REALTIME BI
+            FLUTTER · RN · KOTLIN
           </span>
         </div>
-        <span className="text-[10px] text-cyan-400/80 font-mono">Live WebSocket Sync</span>
+        <span className="text-[10px] text-cyan-400/80 font-mono">60 FPS Hardware Accelerated</span>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 my-auto">
-        <div className="bg-white/[0.04] border border-white/10 p-2.5 rounded-lg">
-          <div className="text-[8px] text-white/50 uppercase font-mono">Monthly Revenue</div>
-          <div className="text-sm lg:text-base font-black text-white mt-0.5">$42,850</div>
-          <div className="text-[9px] text-emerald-400 font-mono mt-0.5">&uarr; +18.4%</div>
+      <div className="grid grid-cols-3 gap-2 my-auto font-mono">
+        <div className="bg-white/[0.04] border border-white/10 p-2 rounded-lg text-center">
+          <div className="text-[8px] text-cyan-400 uppercase font-bold">Flutter</div>
+          <div className="text-[11px] font-bold text-white mt-1">Cross-Platform</div>
+          <div className="text-[8px] text-white/50 mt-0.5">iOS + Android</div>
         </div>
-        <div className="bg-white/[0.04] border border-white/10 p-2.5 rounded-lg">
-          <div className="text-[8px] text-white/50 uppercase font-mono">Active Users</div>
-          <div className="text-sm lg:text-base font-black text-white mt-0.5">12,410</div>
-          <div className="text-[9px] text-cyan-400 font-mono mt-0.5">&uarr; +240 live</div>
+        <div className="bg-white/[0.04] border border-white/10 p-2 rounded-lg text-center">
+          <div className="text-[8px] text-purple-400 uppercase font-bold">React Native</div>
+          <div className="text-[11px] font-bold text-white mt-1">Unified TS</div>
+          <div className="text-[8px] text-white/50 mt-0.5">Expo / Bare CLI</div>
         </div>
-        <div className="bg-white/[0.04] border border-white/10 p-2.5 rounded-lg">
-          <div className="text-[8px] text-white/50 uppercase font-mono">Net Retention</div>
-          <div className="text-sm lg:text-base font-black text-white mt-0.5">114%</div>
-          <div className="text-[9px] text-emerald-400 font-mono mt-0.5">Top decile</div>
+        <div className="bg-white/[0.04] border border-white/10 p-2 rounded-lg text-center">
+          <div className="text-[8px] text-lime uppercase font-bold">Kotlin</div>
+          <div className="text-[11px] font-bold text-white mt-1">Android Native</div>
+          <div className="text-[8px] text-white/50 mt-0.5">Pure Jetpack</div>
         </div>
       </div>
 
       <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[9px] text-white/50 font-mono">
         <div className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="text-white/70">1,824 queries/sec processed</span>
+          <span className="text-white/70">Offline SQLite · Push · Biometrics</span>
         </div>
-        <span className="text-cyan-400">PostgreSQL · GraphQL</span>
+        <span className="text-lime">Store Submission Ready</span>
       </div>
     </div>
   );
@@ -287,7 +286,7 @@ const projects = [
     type: 'Tooling Platform',
     status: 'Live' as const,
     span: 'lg:col-span-7',
-    desc: '100+ browser tools like converters, generators, and calculators, all built for speed, search, and zero friction. A living product, not a portfolio piece.',
+    desc: '100+ browser tools like converters, generators, and calculators, all built for speed, search, and zero friction. Hand-built client-side architecture with zero bloated dependencies.',
     stack: ['React', 'TypeScript', 'Tailwind'],
     url: 'https://100toolcrate.com',
     repo: false,
@@ -295,8 +294,8 @@ const projects = [
     live: true,
     mobile: false,
     cs: {
-      problem: 'Tool sites are usually slow, ad-riddled, and impossible to search.',
-      solution: 'One fast codebase, 100+ utilities, instant client-side search, zero clutter.',
+      problem: 'Tool sites are usually slow, ad-riddled, and filled with tracking scripts.',
+      solution: 'One fast, custom-engineered codebase with 100+ utilities, instant client-side execution, and zero clutter.',
       result: 'Sub-second loads, strong organic search footprint, tools people bookmark.',
     },
   },
@@ -307,7 +306,7 @@ const projects = [
     type: 'Mobile App',
     status: 'Open Source' as const,
     span: 'lg:col-span-5',
-    desc: 'Prayer times, Qibla, Quran reader, and dhikr counter in one clean Flutter app. No backend, no database, no accounts. It collects nothing, shows no ads, makes no money. Your worship stays on your phone.',
+    desc: 'Prayer times, Qibla, Quran reader, and dhikr counter in one clean Flutter app. No backend, no trackers, zero data collection. Every line of code is open source and auditable.',
     stack: ['Flutter'],
     url: 'https://github.com/enoch77-max/Salah_Companion',
     repo: true,
@@ -315,50 +314,49 @@ const projects = [
     mobile: true,
     live: false,
     cs: {
-      problem: 'Most prayer apps phone home: trackers, accounts, ads, paywalls around worship.',
-      solution:
-        'A fully open-source Flutter app with zero backend and zero data collection. Every line is public and auditable.',
-      result: 'Private by architecture, free forever, cross-platform from one codebase.',
+      problem: 'Most mobile utility apps track users, collect location history, and force intrusive ads.',
+      solution: 'A private, 100% offline Flutter app with zero backend and zero external data transmission.',
+      result: 'Auditable codebase, 60fps fluid UI, and total user privacy by architecture.',
     },
   },
   {
     num: '03',
-    title: 'Commerce Engine',
+    title: 'Full-Stack & DB Setup',
     year: '2026',
-    type: 'E-Commerce',
-    status: 'Building' as const,
-    span: 'lg:col-span-5',
-    desc: 'Headless storefront with Stripe checkout, inventory, orders, and an admin tuned for conversion.',
-    stack: ['Next.js', 'Stripe', 'PostgreSQL'],
+    type: 'Backend & Database Systems',
+    status: 'Production Core' as const,
+    span: 'lg:col-span-6',
+    desc: 'Bespoke backend and database setups using Model Context Protocol (MCP) server tooling. Strict Row-Level Security (RLS), custom REST & GraphQL APIs, and bulletproof payment webhooks with zero client secret exposure.',
+    stack: ['PostgreSQL', 'Node.js', 'Express', 'GraphQL'],
     url: null,
     repo: false,
     accent: 'bg-lime',
     live: false,
     mobile: false,
     cs: {
-      problem: 'Off-the-shelf stores feel generic and leak revenue at checkout.',
-      solution: 'Headless build: custom storefront, 3-step checkout, real inventory.',
-      result: 'Faster pages, fewer abandoned carts, full ownership of the stack.',
+      problem: 'Cheap developers leave databases unprotected, hardcode API secrets in client bundles, and crash under concurrent traffic.',
+      solution: '100% Row-Level Security on every table, Zod-validated server inputs, automated migrations via MCP, and transactional payment integrity.',
+      result: 'Bank-grade data isolation, zero client key leaks, and seamless scalability without rewriting your backend.',
     },
   },
   {
     num: '04',
-    title: 'Pulse Analytics',
+    title: 'Native & Hybrid Mobile',
     year: '2026',
-    type: 'Web Application',
-    status: 'Building' as const,
-    span: 'lg:col-span-7',
-    desc: 'Realtime BI dashboard with custom visualizations, role-based access, and automated reporting. Enterprise plumbing, startup speed.',
-    stack: ['React', 'GraphQL', 'Node.js', 'AWS'],
+    type: 'Mobile Engineering',
+    status: 'Core Discipline' as const,
+    span: 'lg:col-span-6',
+    desc: 'Production-ready mobile applications built with Flutter, React Native, and Android Native (Kotlin). Native 60fps performance, offline-first local storage, background push notifications, and end-to-end store publishing.',
+    stack: ['Flutter', 'React Native', 'Kotlin'],
     url: null,
     repo: false,
     accent: 'bg-ink',
     live: false,
-    mobile: false,
+    mobile: true,
     cs: {
-      problem: 'Business data scattered across five tools, none of it realtime.',
-      solution: 'One dashboard, live data, role-based views, scheduled reports.',
-      result: 'Decisions from live numbers instead of last month\u2019s export.',
+      problem: 'Sluggish hybrid webview wrappers that feel clunky, lag on Android, and get rejected by Apple and Google store reviewers.',
+      solution: 'Native-compiled UI in Flutter, React Native, or Native Kotlin with platform-specific touch ergonomics and offline persistence.',
+      result: 'Buttery 60fps feel, instant store compliance, and reliable push/offline workflows.',
     },
   },
 ];
@@ -366,7 +364,8 @@ const projects = [
 const statusStyle: Record<string, string> = {
   Live: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/40',
   'Open Source': 'bg-cobalt/10 text-cobalt border-cobalt/40',
-  Building: 'bg-amber-500/10 text-amber-600 border-amber-500/40',
+  'Production Core': 'bg-lime/20 text-ink border-lime font-bold',
+  'Core Discipline': 'bg-cobalt/10 text-cobalt border-cobalt/40',
 };
 
 export default function Projects() {
@@ -409,8 +408,9 @@ export default function Projects() {
                     className={`flex items-center gap-1.5 t-label border px-2.5 py-1 ${statusStyle[p.status]}`}
                   >
                     {p.status === 'Live' && <Globe className="w-3 h-3" />}
-                    {p.status === 'Building' && <Clock className="w-3 h-3" />}
                     {p.status === 'Open Source' && <Code2 className="w-3 h-3" />}
+                    {p.status === 'Production Core' && <Terminal className="w-3 h-3" />}
+                    {p.status === 'Core Discipline' && <Layers className="w-3 h-3" />}
                     {p.status}
                   </span>
                 </div>
@@ -440,11 +440,11 @@ export default function Projects() {
                     </div>
                   ) : p.num === '03' ? (
                     <div className="relative h-[210px] overflow-hidden">
-                      <CommerceEnginePreview />
+                      <FullStackArchitecturePreview />
                     </div>
                   ) : p.num === '04' ? (
                     <div className="relative h-[210px] overflow-hidden">
-                      <PulseAnalyticsPreview />
+                      <MobileArchitecturePreview />
                     </div>
                   ) : (
                     <div className="relative h-20 p-3.5 overflow-hidden">
