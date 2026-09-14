@@ -95,7 +95,7 @@ function Detail({ s }: { s: (typeof services)[0] }) {
   );
 }
 
-export default function Services() {
+export default function Services({ onOpenAllServices }: { onOpenAllServices?: () => void }) {
   const [active, setActive] = useState(0);
   const cur = services[Math.max(active, 0)];
 
@@ -113,10 +113,22 @@ export default function Services() {
                   <br />
                   <span className="text-verm">convert.</span>
                 </h2>
-                <p className="text-mut leading-relaxed max-w-md mb-8">
-                  Eight disciplines, one standard: software that pays for itself. Pick a capability
-                  to see what's under the hood.
+                <p className="text-mut leading-relaxed max-w-md mb-6">
+                  Eight core disciplines, one standard: software that pays for itself. Pick a capability
+                  to see what's under the hood, or explore our dedicated modular catalog.
                 </p>
+
+                {onOpenAllServices && (
+                  <div className="mb-8">
+                    <button
+                      onClick={onOpenAllServices}
+                      className="group inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 text-xs font-bold hover:bg-verm transition-colors"
+                    >
+                      <span>Explore Dedicated Services &amp; Add-Ons Showcase</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
+                  </div>
+                )}
 
                 {/* desktop live detail */}
                 <div className="hidden lg:block border-2 border-ink bg-card p-6 hard-shadow-sm">
@@ -199,13 +211,35 @@ export default function Services() {
               );
             })}
 
+            {onOpenAllServices && (
+              <button
+                onClick={onOpenAllServices}
+                className="group mt-4 w-full flex items-center justify-between border-2 border-ink bg-card p-5 hover:bg-ink hover:text-paper transition-all hard-shadow-sm text-left"
+              >
+                <div>
+                  <span className="t-label text-verm block mb-1">
+                    FULL DIRECTORY · 10 DISCIPLINES &amp; ADD-ONS
+                  </span>
+                  <span className="t-display text-xl lg:text-2xl block text-ink group-hover:text-paper transition-colors">
+                    View All Services &amp; Modular Add-Ons
+                  </span>
+                  <span className="text-xs text-mut group-hover:text-paper/70 transition-colors">
+                    Filter by category, toggle strictly related add-ons, and configure custom specs
+                  </span>
+                </div>
+                <span className="w-11 h-11 bg-ink text-paper group-hover:bg-verm flex items-center justify-center transition-colors shrink-0 ml-4">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </button>
+            )}
+
             <a
               href="#pricing"
               onClick={(e) => {
                 e.preventDefault();
                 document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="group mt-4 flex items-center justify-between border-2 border-dashed border-line-2 p-5 hover:border-ink hover:bg-card transition-all"
+              className="group mt-3 flex items-center justify-between border-2 border-dashed border-line-2 p-5 hover:border-ink hover:bg-card transition-all"
             >
               <span className="t-display text-xl lg:text-2xl text-ink">
                 See transparent pricing

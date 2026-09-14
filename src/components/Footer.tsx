@@ -4,7 +4,28 @@ import { SA_PHONE_NUMBER, SA_PHONE_RAW, BD_PHONE_DISPLAY, WA_NUMBER, EMAIL } fro
 
 type LegalDoc = 'terms' | 'privacy';
 
-export default function Footer({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) => void }) {
+export default function Footer({
+  onOpenLegal,
+  onNavigateServices,
+  onNavigateHome,
+}: {
+  onOpenLegal: (d: LegalDoc) => void;
+  onNavigateServices?: () => void;
+  onNavigateHome?: (anchor?: string) => void;
+}) {
+  const handleNav = (e: React.MouseEvent, href: string) => {
+    e.preventDefault();
+    if (href === '#services' && onNavigateServices) {
+      onNavigateServices();
+      return;
+    }
+    if (onNavigateHome) {
+      onNavigateHome(href);
+      return;
+    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <footer className="bg-ink text-paper border-t-2 border-ink relative overflow-hidden">
       {/* giant wordmark */}
@@ -34,10 +55,13 @@ export default function Footer({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) => 
       <div className="border-t border-paper/10">
         <div className="max-w-[1440px] mx-auto px-5 lg:px-10 py-12 grid md:grid-cols-4 gap-10">
           <div className="md:col-span-2">
-            <div className="flex items-baseline gap-1 mb-4">
+            <button
+              onClick={() => (onNavigateHome ? onNavigateHome('#home') : undefined)}
+              className="flex items-baseline gap-1 mb-4 text-left"
+            >
               <span className="t-display text-2xl">RYMTHOS</span>
               <span className="t-mono text-[10px] text-verm">®DEV</span>
-            </div>
+            </button>
             <p className="text-sm text-paper/50 max-w-sm leading-relaxed">
               Web, mobile, and commerce. Built to convert, hardened to last. Founded and run by Md.
               Billal Hossain.
@@ -47,14 +71,18 @@ export default function Footer({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) => 
             <div className="t-label text-paper/40 mb-4">Sitemap</div>
             <ul className="space-y-2 text-sm text-paper/60">
               {[
-                ['Services', '#services'],
+                ['Services & Add-ons', '#services'],
                 ['Payments', '#payments'],
                 ['Work', '#projects'],
                 ['Pricing', '#pricing'],
                 ['Contact', '#contact'],
               ].map(([l, h]) => (
                 <li key={h}>
-                  <a href={h} className="hover:text-verm transition-colors">
+                  <a
+                    href={h}
+                    onClick={(e) => handleNav(e, h)}
+                    className="hover:text-verm transition-colors"
+                  >
                     {l}
                   </a>
                 </li>

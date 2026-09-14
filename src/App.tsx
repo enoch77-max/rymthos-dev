@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import Services from './components/Services';
+import ServicesPage from './components/ServicesPage';
 import Outcomes from './components/Outcomes';
 import WhyUs from './components/WhyUs';
 import Process from './components/Process';
@@ -24,9 +25,26 @@ import AuditBand from './components/AuditBand';
 type LegalDoc = 'terms' | 'privacy';
 
 export default function App() {
+  const [view, setView] = useState<'home' | 'services'>('home');
   const [calc, setCalc] = useState(false);
   const [legal, setLegal] = useState<LegalDoc | null>(null);
   const [currency, setCurrency] = useState<'USD' | 'BDT'>('USD');
+
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash;
+      if (hash === '#/services' || hash.startsWith('#/services')) {
+        setView('services');
+        window.scrollTo(0, 0);
+      } else {
+        setView('home');
+      }
+    };
+
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = calc || legal ? 'hidden' : '';
@@ -35,13 +53,38 @@ export default function App() {
     };
   }, [calc, legal]);
 
-  const toContact = () => {
+  const navigateToServices = () => {
+    window.location.hash = '#/services';
+    setView('services');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToHome = (anchor?: string) => {
+    setView('home');
+    if (anchor && anchor !== '#home') {
+      window.location.hash = anchor;
+      setTimeout(() => {
+        document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.location.hash = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const toContact = (inquiryContext?: string) => {
     setCalc(false);
     setLegal(null);
-    setTimeout(
-      () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }),
-      80
-    );
+    navigateToHome('#contact');
+    if (inquiryContext) {
+      setTimeout(() => {
+        const textarea = document.querySelector<HTMLTextAreaElement>('#contact textarea');
+        if (textarea) {
+          textarea.value = inquiryContext;
+          textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }, 150);
+    }
   };
 
   return (
@@ -57,41 +100,62 @@ export default function App() {
           currency={currency}
           onToggleCurrency={setCurrency}
           onOpenCalc={() => setCalc(true)}
+          onNavigateServices={navigateToServices}
+          onNavigateHome={navigateToHome}
+          isServicesPage={view === 'services'}
         />
-        <main className="relative z-10">
-          <Hero />
-          <Marquee />
-          <Services />
-          <Outcomes />
-          <WhyUs />
-          <Process />
-          <Projects />
-          <AuditBand />
-          <Payments />
-          <Pricing
-            currency={currency}
-            onCurrencyChange={setCurrency}
-            onEstimate={() => setCalc(true)}
-          />
-          <SmallBusiness currency={currency} />
-          <FeatureStore
-            currency={currency}
-            onContact={() =>
-              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-            }
-          />
-          <Care
-            currency={currency}
-            onEstimate={() => setCalc(true)}
-            onContact={() =>
-              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-            }
-          />
-          <Assurance />
-          <CallToAction />
-          <Contact onOpenLegal={setLegal} />
-        </main>
-        <Footer onOpenLegal={setLegal} />
+
+        {view === 'services' ? (
+          <main className="relative z-10 pt-8">
+            <ServicesPage
+              currency={currency}
+              onToggleCurrency={setCurrency}
+              onBackHome={() => navigateToHome('#home')}
+              onOpenCalc={() => setCalc(true)}
+              onContact={toContact}
+            />
+          </main>
+        ) : (
+          <main className="relative z-10">
+            <Hero />
+            <Marquee />
+            <Services onOpenAllServices={navigateToServices} />
+            <Outcomes />
+            <WhyUs />
+            <Process />
+            <Projects />
+            <AuditBand />
+            <Payments />
+            <Pricing
+              currency={currency}
+              onCurrencyChange={setCurrency}
+              onEstimate={() => setCalc(true)}
+            />
+            <SmallBusiness currency={currency} />
+            <FeatureStore
+              currency={currency}
+              onContact={() =>
+                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+              }
+            />
+            <Care
+              currency={currency}
+              onEstimate={() => setCalc(true)}
+              onContact={() =>
+                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+              }
+            />
+            <Assurance />
+            <CallToAction />
+            <Contact onOpenLegal={setLegal} />
+          </main>
+        )}
+
+        <Footer
+          onOpenLegal={setLegal}
+          onNavigateServices={navigateToServices}
+          onNavigateHome={navigateToHome}
+        />
         <FloatingTalk />
         <MobileCTA />
         {calc && (
@@ -99,7 +163,7 @@ export default function App() {
             currency={currency}
             onCurrencyChange={setCurrency}
             onClose={() => setCalc(false)}
-            onContact={toContact}
+            onContact={() => toContact()}
           />
         )}
         {legal && <Legal doc={legal} onClose={() => setLegal(null)} />}

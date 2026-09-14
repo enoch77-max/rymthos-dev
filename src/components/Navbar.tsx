@@ -31,10 +31,16 @@ export default function Navbar({
   currency = 'USD',
   onToggleCurrency,
   onOpenCalc,
+  onNavigateServices,
+  onNavigateHome,
+  isServicesPage = false,
 }: {
   currency?: 'USD' | 'BDT';
   onToggleCurrency?: (c: 'USD' | 'BDT') => void;
   onOpenCalc: () => void;
+  onNavigateServices?: () => void;
+  onNavigateHome?: (anchor?: string) => void;
+  isServicesPage?: boolean;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -86,6 +92,16 @@ export default function Navbar({
 
   const go = (h: string) => {
     setOpen(false);
+    if (h === '#services') {
+      if (onNavigateServices) {
+        onNavigateServices();
+        return;
+      }
+    }
+    if (isServicesPage && onNavigateHome) {
+      onNavigateHome(h);
+      return;
+    }
     setTimeout(() => document.querySelector(h)?.scrollIntoView({ behavior: 'smooth' }), 50);
   };
 
@@ -121,7 +137,11 @@ export default function Navbar({
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
-                go('#home');
+                if (isServicesPage && onNavigateHome) {
+                  onNavigateHome('#home');
+                } else {
+                  go('#home');
+                }
               }}
               className="flex items-baseline gap-1"
             >
@@ -131,7 +151,9 @@ export default function Navbar({
 
             <div className="hidden md:flex items-center gap-7">
               {links.map((l) => {
-                const isActive = active === l.href.slice(1);
+                const isActive = isServicesPage
+                  ? l.href === '#services'
+                  : active === l.href.slice(1);
                 return (
                   <a
                     key={l.href}
@@ -198,9 +220,19 @@ export default function Navbar({
             className="fixed inset-0 z-[90] bg-ink text-paper flex flex-col"
           >
             <div className="max-w-[1440px] mx-auto px-5 lg:px-10 w-full h-24 flex items-center justify-between">
-              <span className="t-display text-xl">
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  if (isServicesPage && onNavigateHome) {
+                    onNavigateHome('#home');
+                  } else {
+                    go('#home');
+                  }
+                }}
+                className="t-display text-xl text-left"
+              >
                 RYMTHOS<span className="t-mono text-[10px] text-verm ml-1">®DEV</span>
-              </span>
+              </button>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"

@@ -169,7 +169,7 @@ export default function Pricing({
       activeCurrency === 'USD' ? '$200–$600' : '৳25,000–৳70,000',
       'Generic output',
     ],
-    ['Rymthos Dev', activeCurrency === 'USD' ? 'From $179' : 'From ৳19,990', '7–14 days'],
+    ['Rymthos Dev', activeCurrency === 'USD' ? 'Starts with $179' : 'Starts with ৳19,990', '7–14 days'],
   ];
 
   const go = () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -254,7 +254,7 @@ export default function Pricing({
             <div className="border-l-2 border-verm pl-4 bg-ink text-paper p-4">
               <div className="font-semibold text-paper text-sm mb-1">Rymthos Dev</div>
               <div className="text-xs text-lime font-mono mb-2">
-                Bespoke Hand-Crafted Code · From {activeCurrency === 'USD' ? '$179' : '৳19,990'}
+                Bespoke Hand-Crafted Code · Starts with {activeCurrency === 'USD' ? '$179' : '৳19,990'}
               </div>
               <p className="text-xs text-paper/70 leading-relaxed">
                 Senior engineering craft with zero agency overhead. Hand-built from scratch with
