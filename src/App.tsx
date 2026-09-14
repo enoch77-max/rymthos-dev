@@ -22,13 +22,50 @@ import Legal from './components/Legal';
 import CallToAction, { FloatingTalk, MobileCTA } from './components/CallToAction';
 import AuditBand from './components/AuditBand';
 
+import { detectIsBangladesh, checkRemoteIsBangladesh } from './lib/geo';
+
 type LegalDoc = 'terms' | 'privacy';
 
 export default function App() {
   const [view, setView] = useState<'home' | 'services'>('home');
   const [calc, setCalc] = useState(false);
   const [legal, setLegal] = useState<LegalDoc | null>(null);
-  const [currency, setCurrency] = useState<'USD' | 'BDT'>('USD');
+  const [currency, setCurrencyState] = useState<'USD' | 'BDT'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('rymthos_currency');
+        if (saved === 'USD' || saved === 'BDT') return saved;
+      } catch {
+        // ignore
+      }
+      return detectIsBangladesh() ? 'BDT' : 'USD';
+    }
+    return 'USD';
+  });
+
+  const setCurrency = (c: 'USD' | 'BDT') => {
+    setCurrencyState(c);
+    try {
+      localStorage.setItem('rymthos_currency', c);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('rymthos_currency');
+      if (!saved && currency !== 'BDT') {
+        checkRemoteIsBangladesh().then((isBD) => {
+          if (isBD) {
+            setCurrencyState('BDT');
+          }
+        });
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     const handleHash = () => {
@@ -131,7 +168,7 @@ export default function App() {
               onCurrencyChange={setCurrency}
               onEstimate={() => setCalc(true)}
             />
-            <SmallBusiness currency={currency} />
+            <SmallBusiness currency={currency} onContact={toContact} />
             <FeatureStore
               currency={currency}
               onContact={() =>

@@ -20,13 +20,6 @@ const links = [
   { label: 'FAQ', href: '#assurance' },
 ];
 
-const menuExtra = [
-  { label: 'Outcomes', href: '#outcomes' },
-  { label: 'Payment rails', href: '#payments' },
-  { label: 'Small business offer', href: '#offer' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export default function Navbar({
   currency = 'USD',
   onToggleCurrency,
@@ -246,7 +239,16 @@ export default function Navbar({
               <div className="lg:col-span-7">
                 <div className="t-label text-paper/40 mb-6">Navigate</div>
                 <nav className="space-y-1">
-                  {[{ label: 'Home', href: '#home' }, ...links, ...menuExtra].map((l, i) => (
+                  {[
+                    { label: 'Home', href: '#home' },
+                    ...links,
+                    { label: 'Outcomes', href: '#outcomes' },
+                    { label: 'Payment rails', href: '#payments' },
+                    ...(currency === 'BDT'
+                      ? [{ label: 'F-Commerce অফার (৳5,000)', href: '#offer' }]
+                      : []),
+                    { label: 'Contact', href: '#contact' },
+                  ].map((l, i) => (
                     <motion.a
                       key={l.href}
                       href={l.href}

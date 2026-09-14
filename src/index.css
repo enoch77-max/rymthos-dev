@@ -4,6 +4,8 @@
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-bangla: 'Anek Bangla', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-bangla-body: 'Hind Siliguri', 'Anek Bangla', ui-sans-serif, system-ui, sans-serif;
 
   --color-paper: #f4f4f0;
   --color-paper-2: #ecece6;
@@ -103,6 +105,16 @@ body {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 0.92;
+}
+.t-bangla-display {
+  font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.t-bangla-body {
+  font-family: 'Hind Siliguri', 'Anek Bangla', sans-serif;
+  line-height: 1.6;
 }
 .t-mono {
   font-family: 'JetBrains Mono', monospace;
