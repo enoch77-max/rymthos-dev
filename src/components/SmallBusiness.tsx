@@ -111,7 +111,7 @@ export default function SmallBusiness({
               (08) · BANGLADESH F-COMMERCE TRANSFORMATION SPECIAL
             </span>
           </div>
-          <span className="t-mono text-xs bg-lime text-ink px-3 py-1 font-bold border border-ink">
+          <span className="t-bangla-display text-xs bg-lime text-ink px-3 py-1 font-bold border border-ink">
             সীমিত সময়ের বিশেষ অফার · এই মাসে মাত্র ৫টি স্লট
           </span>
         </div>
@@ -119,7 +119,7 @@ export default function SmallBusiness({
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-14">
           {/* Left Column: The Problem & Pitch */}
           <div className="lg:col-span-7">
-            <div className="t-mono text-xs text-mut font-semibold mb-3 uppercase tracking-wider">
+            <div className="t-bangla-display text-xs text-mut font-semibold mb-3 tracking-normal">
               ফেসবুক পেইজ নির্ভর ব্যবসা আর নয় · ডিজিটাল রূপান্তর
             </div>
 
@@ -170,7 +170,7 @@ export default function SmallBusiness({
                   <div className="border-2 border-ink bg-card p-5 sm:p-6 hard-shadow-sm">
                     <div className="flex items-center gap-2 text-verm font-bold text-xs uppercase mb-4 pb-2 border-b border-line">
                       <XCircle className="w-4 h-4 text-verm shrink-0" />
-                      <span>ফেসবুক পেইজে অর্ডার নেওয়ার ঝামেলা</span>
+                      <span className="t-bangla-display">ফেসবুক পেইজে অর্ডার নেওয়ার ঝামেলা</span>
                     </div>
                     <ul className="space-y-4">
                       {drawbacks.map((d) => (
@@ -190,7 +190,7 @@ export default function SmallBusiness({
                   <div className="border-2 border-ink bg-card p-5 sm:p-6 hard-shadow-sm">
                     <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase mb-4 pb-2 border-b border-line">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>লাইভ ওয়েবসাইটের সুপার পাওয়ার</span>
+                      <span className="t-bangla-display">লাইভ ওয়েবসাইটের সুপার পাওয়ার</span>
                     </div>
                     <ul className="space-y-4">
                       {websiteAdvantages.map((a) => (
@@ -212,7 +212,7 @@ export default function SmallBusiness({
             {/* TAB 2: Included Features Checklist */}
             {activeTab === 'features' && (
               <div className="border-2 border-ink bg-card p-6 hard-shadow-sm mb-8">
-                <div className="t-mono text-xs text-verm font-bold mb-3 uppercase">সবকিছু এক প্যাকেজে সাজানো</div>
+                <div className="t-bangla-display text-xs text-verm font-bold mb-3">সবকিছু এক প্যাকেজে সাজানো</div>
                 <div className="grid sm:grid-cols-2 gap-3.5">
                   {includedFeatures.map((f) => (
                     <div key={f} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-ink">
@@ -232,7 +232,7 @@ export default function SmallBusiness({
                 onClick={handleClaim}
                 className="group flex items-center gap-3 bg-verm text-paper pl-7 pr-2 py-3 text-sm font-bold tracking-wide hover:bg-ink transition-colors hard-shadow-sm"
               >
-                <span>অফারটি বুক করুন</span>
+                <span className="t-bangla-display font-bold">অফারটি বুক করুন</span>
                 <span className="w-9 h-9 bg-paper text-ink flex items-center justify-center group-hover:rotate-45 transition-transform">
                   <ArrowRight className="w-4 h-4" />
                 </span>
@@ -245,7 +245,7 @@ export default function SmallBusiness({
                 className="group flex items-center gap-2 border-2 border-ink bg-card px-5 py-3 text-sm font-bold text-ink hover:bg-ink hover:text-paper transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-500" />
-                <span>হোয়াটসঅ্যাপে কথা বলুন ({BD_PHONE_DISPLAY})</span>
+                <span className="t-bangla-display font-bold">হোয়াটসঅ্যাপে কথা বলুন ({BD_PHONE_DISPLAY})</span>
               </a>
             </div>
           </div>
@@ -266,7 +266,7 @@ export default function SmallBusiness({
 
               {/* Price Banner */}
               <div className="mb-4">
-                <div className="t-mono text-xs text-paper/60 uppercase mb-1">
+                <div className="t-bangla-display text-xs text-paper/70 font-semibold mb-1">
                   ওয়েবসাইট ডেভেলপমেন্ট ফি
                 </div>
                 <div className="flex items-baseline gap-3">
@@ -333,7 +333,7 @@ export default function SmallBusiness({
                   onClick={handleClaim}
                   className="w-full py-3 bg-lime text-ink font-bold text-xs uppercase tracking-wider hover:bg-verm hover:text-paper transition-colors flex items-center justify-center gap-2"
                 >
-                  <span>এখনই অফারটি বুক করুন</span>
+                  <span className="t-bangla-display font-bold">এখনই অফারটি বুক করুন</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <div className="t-mono text-[10px] text-paper/40 text-center tracking-widest mt-1">
