@@ -4,8 +4,8 @@
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-bangla: 'Anek Bangla', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
-  --font-bangla-body: 'Hind Siliguri', 'Anek Bangla', ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: 'Hind Siliguri', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+  --font-bangla-body: 'Hind Siliguri', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
 
   --color-paper: #f4f4f0;
   --color-paper-2: #ecece6;
@@ -34,10 +34,11 @@ body {
 }
 
 body {
-  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Instrument Sans', 'Hind Siliguri', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
   background: #f4f4f0;
   color: #101013;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
@@ -100,6 +101,7 @@ body {
   background: #ff4d1c;
 }
 
+/* Typographic utility classes */
 .t-display {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
@@ -107,14 +109,15 @@ body {
   line-height: 0.92;
 }
 .t-bangla-display {
-  font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 .t-bangla-body {
-  font-family: 'Hind Siliguri', 'Anek Bangla', sans-serif;
-  line-height: 1.6;
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  letter-spacing: 0;
+  line-height: 1.65;
 }
 .t-mono {
   font-family: 'JetBrains Mono', monospace;
