@@ -15,6 +15,7 @@
  */
 
 import http from 'node:http';
+import fs from 'node:fs';
 import nodemailer from 'nodemailer';
 
 const {
@@ -313,6 +314,71 @@ http
       }
 
       return json(res, 200, { ok: true, id });
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/testers') {
+      return json(res, 200, {
+        app_name: 'Salah Companion',
+        internal_test_link: 'https://play.google.com/apps/internaltest/4701323272964099692',
+        closed_test_link: 'https://play.google.com/apps/testing/com.rymthos.salahcompanion',
+        playstore_link: 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion',
+        testers: [
+          { email: 'aporichit786@gmail.com', name: 'Aporichit' },
+          { email: 'julekhaakterdolna3112@gmail.com', name: 'Julekha Akter' },
+          { email: 'billalmohammad087@gmail.com', name: 'Md. Billal Hossain', role: 'founder' },
+          { email: 'taraakter7@gmail.com', name: 'Tara Akter' },
+          { email: 'mnimr.b@gmail.com', name: 'Nimr' },
+        ],
+      });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/testers/send') {
+      const b = await reqBody(req);
+      const targetEmails = b?.emails || (b?.email ? [b.email] : [
+        'aporichit786@gmail.com',
+        'julekhaakterdolna3112@gmail.com',
+        'billalmohammad087@gmail.com',
+        'taraakter7@gmail.com',
+        'mnimr.b@gmail.com',
+      ]);
+      const templatePath = new URL('../email-templates/tester-invite.html', import.meta.url);
+      let rawHtml = '';
+      try {
+        rawHtml = fs.readFileSync(templatePath, 'utf8');
+      } catch {
+        rawHtml = '<p>Salah Companion Testing Invite</p>';
+      }
+
+      const results = [];
+      for (const recipient of targetEmails) {
+        const emailAddr = typeof recipient === 'string' ? recipient : recipient.email;
+        const name = typeof recipient === 'string' ? recipient.split('@')[0] : (recipient.name || recipient.email.split('@')[0]);
+        const personalizedHtml = rawHtml
+          .replace(/\{\{TESTER_NAME\}\}/g, escapeHtml(name))
+          .replace(/\{\{TESTER_EMAIL\}\}/g, escapeHtml(emailAddr))
+          .replace(/\{\{PERSONALIZED_NOTE\}\}/g, escapeHtml(b?.note || 'You have been selected as an exclusive early tester for Salah Companion.'))
+          .replace(/\{\{INTERNAL_TEST_LINK\}\}/g, b?.internal_test_link || 'https://play.google.com/apps/internaltest/4701323272964099692')
+          .replace(/\{\{CLOSED_TEST_LINK\}\}/g, b?.closed_test_link || 'https://play.google.com/apps/testing/com.rymthos.salahcompanion')
+          .replace(/\{\{PLAYSTORE_LINK\}\}/g, b?.playstore_link || 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion');
+
+        if (GMAIL_APP_PASSWORD) {
+          try {
+            await mail().sendMail({
+              from: '"Md. Billal Hossain — Rymthos Dev" <rymthos.dev@gmail.com>',
+              to: emailAddr,
+              subject: b?.subject || 'Exclusive Access: Test the new Salah Companion on Android',
+              html: personalizedHtml,
+            });
+            results.push({ email: emailAddr, status: 'sent' });
+          } catch (e) {
+            results.push({ email: emailAddr, status: 'failed', error: String(e) });
+          }
+        } else {
+          results.push({ email: emailAddr, status: 'simulated_no_credentials' });
+        }
+      }
+
+      return json(res, 200, { ok: true, results });
     }
 
     json(res, 404, { error: 'not found' });

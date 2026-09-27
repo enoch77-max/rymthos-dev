@@ -6,15 +6,13 @@ This document tracks all upcoming milestones, architectural enhancements, and do
 
 ## Priority 1: Domain & Production Deployment (Upcoming this month)
 
-- [ ] **Domain Acquisition**:
-  - Purchase `rymthos.dev` (Google Domains/Squarespace/Namecheap/Cloudflare Registrar).
-- [ ] **Cloudflare Pages Production Deployment**:
-  - Connect GitHub repository `enoch77-max/rymthos-dev` to Cloudflare Pages.
-  - Build command: `npm run build`
-  - Output directory: `dist`
-  - Bind custom domain `rymthos.dev` and `www.rymthos.dev` with automatic SSL/TLS.
+- [x] **Domain Acquisition**:
+  - `rymthos.dev` acquired and owned.
+- [ ] **Custom Domain Binding & SSL**:
+  - Bind `rymthos.dev` and `www.rymthos.dev` to Cloudflare Pages (or hosting provider) with automatic SSL/TLS.
+  - Set DNS CNAME/A records.
 - [ ] **Branded Email Routing**:
-  - Configure Cloudflare Email Routing or Google Workspace for `contact@rymthos.dev` and `billal@rymthos.dev`.
+  - Configure Cloudflare Email Routing or Google Workspace for `contact@rymthos.dev` / `billal@rymthos.dev`.
   - Add SPF, DKIM, and DMARC DNS records for 100% email deliverability.
 
 ---

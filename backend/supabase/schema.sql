@@ -91,3 +91,57 @@ CREATE POLICY "Allow service role full access on audit_reports"
   TO service_role
   USING (true)
   WITH CHECK (true);
+
+-- ============================================================
+-- 5. App Beta Testers & Multi-Track Release Distribution
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.app_testers (
+  id             UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at     TIMESTAMPTZ DEFAULT NOW(),
+  email          TEXT UNIQUE NOT NULL,
+  name           TEXT,
+  status         TEXT DEFAULT 'active', -- 'active' | 'inactive' | 'unsubscribed'
+  role           TEXT DEFAULT 'external_tester', -- 'founder' | 'internal_tester' | 'external_tester'
+  last_invited_at TIMESTAMPTZ,
+  notes          TEXT
+);
+
+CREATE TABLE IF NOT EXISTS public.app_release_tracks (
+  id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at         TIMESTAMPTZ DEFAULT NOW(),
+  updated_at         TIMESTAMPTZ DEFAULT NOW(),
+  app_name           TEXT NOT NULL DEFAULT 'Salah Companion',
+  package_name       TEXT DEFAULT 'com.rymthos.salahcompanion',
+  internal_test_link TEXT NOT NULL DEFAULT 'https://play.google.com/apps/internaltest/4701323272964099692',
+  closed_test_link   TEXT DEFAULT 'https://play.google.com/apps/testing/com.rymthos.salahcompanion',
+  playstore_link     TEXT DEFAULT 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion',
+  description        TEXT DEFAULT 'High-precision offline prayer calculations, timely adhan alarms, and battery efficiency.',
+  is_active          BOOLEAN DEFAULT true,
+  metadata           JSONB DEFAULT '{}'::jsonb
+);
+
+CREATE TABLE IF NOT EXISTS public.tester_email_logs (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at      TIMESTAMPTZ DEFAULT NOW(),
+  recipient_email TEXT NOT NULL,
+  subject         TEXT NOT NULL,
+  track_included  TEXT DEFAULT 'all_3_tracks',
+  status          TEXT DEFAULT 'pending', -- 'sent' | 'failed'
+  message_id      TEXT,
+  error_details   TEXT,
+  sent_by         TEXT DEFAULT 'telegram_bot'
+);
+
+ALTER TABLE public.app_testers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.app_release_tracks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.tester_email_logs ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Deny public select on app_testers" ON public.app_testers FOR SELECT TO anon USING (false);
+CREATE POLICY "Deny public select on app_release_tracks" ON public.app_release_tracks FOR SELECT TO anon USING (false);
+CREATE POLICY "Deny public select on tester_email_logs" ON public.tester_email_logs FOR SELECT TO anon USING (false);
+
+CREATE POLICY "Allow service role full access on app_testers" ON public.app_testers FOR ALL TO service_role USING (true) WITH CHECK (true);
+CREATE POLICY "Allow service role full access on app_release_tracks" ON public.app_release_tracks FOR ALL TO service_role USING (true) WITH CHECK (true);
+CREATE POLICY "Allow service role full access on tester_email_logs" ON public.tester_email_logs FOR ALL TO service_role USING (true) WITH CHECK (true);
+

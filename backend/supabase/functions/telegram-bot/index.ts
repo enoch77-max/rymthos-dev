@@ -1,6 +1,8 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SECRETS } from '../_shared/secrets.ts';
+import { generateTesterEmailHtml } from '../_shared/tester-email-template.ts';
+import { sendEmail } from '../_shared/mailer.ts';
 
 const TELEGRAM_BOT_TOKEN = SECRETS.TELEGRAM_BOT_TOKEN;
 const FOUNDER_CHAT_ID = String(SECRETS.TELEGRAM_CHAT_ID || '1352655812');
@@ -21,6 +23,7 @@ const MAX_HISTORY_TURNS = 4;
 
 const MAIN_KEYBOARD = {
   keyboard: [
+    [{ text: '📱 Tester Invites' }, { text: '✉️ Draft Tester Email' }],
     [{ text: '📋 Recent Leads' }, { text: '🔍 Recent Audits' }],
     [{ text: '🔬 Run Deep Pentest' }, { text: '📊 Live Stats' }],
     [{ text: '⚙️ System Health' }, { text: '🧹 Clear Memory' }],
@@ -91,9 +94,77 @@ serve(async (req) => {
 
     const text = message.text.trim();
 
+    // 4.5. Check Active Interactive Wizard Session (App Details & Links)
+    const session = await getBotSession(chatId);
+    if (session && session.step && session.step !== 'IDLE') {
+      if (text === '/cancel' || text.toLowerCase() === 'cancel') {
+        await clearBotSession(chatId);
+        await sendTelegram(
+          chatId,
+          '❌ <b>Setup wizard cancelled.</b> Returning to main menu.',
+          { reply_markup: MAIN_KEYBOARD }
+        );
+        return new Response('OK', { status: 200 });
+      }
+
+      const handled = await handleWizardStep(chatId, session, text);
+      if (handled) {
+        return new Response('OK', { status: 200 });
+      }
+    }
+
     // 5. Zero-Token Command Handlers
+    if (text === '/setup_app' || text === '/new_app') {
+      await startAppSetupWizard(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text.startsWith('/set_app')) {
+      await handleQuickSetApp(chatId, text);
+      return new Response('OK', { status: 200 });
+    }
+
     if (text === '/start' || text === '/menu' || text === '❓ Help & Commands') {
       await handleHelp(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text === '/testers' || text === '📱 Tester Invites' || text === '/testers_menu') {
+      await handleTestersMenu(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (
+      text === '/draft_email' ||
+      text === '/draft_tester_email' ||
+      text === '✉️ Draft Tester Email'
+    ) {
+      await handleDraftTesterEmail(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text === '/preview_email') {
+      await handlePreviewTesterEmail(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text === '/send_testers' || text === '/send_testers_all') {
+      await handleSendTesters(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text === '/send_founder') {
+      await handleSendFounder(chatId);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text.startsWith('/set_link')) {
+      await handleSetLink(chatId, text);
+      return new Response('OK', { status: 200 });
+    }
+
+    if (text.startsWith('/add_tester')) {
+      await handleAddTester(chatId, text);
       return new Response('OK', { status: 200 });
     }
 
@@ -168,6 +239,8 @@ async function handleHelp(chatId: number | string) {
     '👋 <b>Welcome back, Billal.</b>\n' +
     'I am your <b>Rymthos Executive Assistant</b>.\n\n' +
     '⚡ <b>Quick Actions (0 AI Tokens):</b>\n' +
+    '• <b>📱 Tester Invites</b> — Manage Salah Companion beta testers & links\n' +
+    '• <b>✉️ Draft Tester Email</b> — AI-drafted HTML invite with 3 options\n' +
     '• <b>📋 Recent Leads</b> — Inbound client inquiries\n' +
     '• <b>🔍 Recent Audits</b> — Websites tested on portfolio\n' +
     '• <b>📊 Live Stats</b> — Portfolio conversion & pipeline\n' +
@@ -333,7 +406,7 @@ async function handleStats(chatId: number | string) {
     '🔍 <b>Websites Audited:</b> ' +
     totalAudits +
     '\n\n' +
-    '🌐 <b>Production Site:</b> rymthos-dev.billalmohammad087.workers.dev\n' +
+    '🌐 <b>Production Site:</b> https://rymthos.dev\n' +
     '⚡ <b>Edge Backend:</b> Healthy (Singapore ap-southeast-1)\n' +
     '🤖 <b>AI Engines:</b> DeepSeek V4 Flash + Vision EXP';
 
@@ -760,6 +833,97 @@ async function handleCallbackQuery(cq: CallbackQuery) {
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
+  if (data.startsWith('tester:')) {
+    const action = data.replace('tester:', '');
+    if (action === 'keep_current_app') {
+      await answerCallback(cq.id, 'Keeping current app');
+      const session = await getBotSession(chatId);
+      if (session) {
+        await handleWizardStep(chatId, session, 'current');
+      }
+      return;
+    }
+    if (action === 'keep_current_links') {
+      await answerCallback(cq.id, 'Keeping current links');
+      const session = await getBotSession(chatId);
+      if (session) {
+        await handleWizardStep(chatId, session, 'current');
+      }
+      return;
+    }
+    if (action === 'cancel_wizard') {
+      await answerCallback(cq.id, 'Cancelled');
+      await clearBotSession(chatId);
+      await sendTelegram(chatId, '❌ <b>Setup wizard cancelled.</b>', { reply_markup: MAIN_KEYBOARD });
+      return;
+    }
+    if (action === 'menu' || action === 'list') {
+      await answerCallback(cq.id, 'Loading testers...');
+      await handleTestersMenu(chatId);
+      return;
+    }
+    if (action === 'wizard_start') {
+      await answerCallback(cq.id, 'Starting wizard...');
+      await startAppSetupWizard(chatId);
+      return;
+    }
+    if (action === 'draft_current') {
+      await answerCallback(cq.id, 'Drafting email...');
+      await generateDraftAndReply(chatId);
+      return;
+    }
+    if (action === 'draft') {
+      await answerCallback(cq.id, 'Opening drafting options...');
+      await handleDraftTesterEmail(chatId);
+      return;
+    }
+    if (action === 'preview') {
+      await answerCallback(cq.id, 'Rendering preview...');
+      await handlePreviewTesterEmail(chatId);
+      return;
+    }
+    if (action === 'send_all') {
+      await answerCallback(cq.id, 'Starting dispatch...');
+      await handleSendTesters(chatId);
+      return;
+    }
+    if (action === 'send_founder') {
+      await answerCallback(cq.id, 'Sending to founder...');
+      await handleSendFounder(chatId);
+      return;
+    }
+    if (action === 'manage_links') {
+      await answerCallback(cq.id, 'Link settings');
+      const track = await getActiveTrack();
+      const info =
+        '⚙️ <b>APP LINKS CONFIGURATION:</b>\n\n' +
+        '1. ⚡ <b>Internal Test:</b>\n<code>' + track.internal_test_link + '</code>\n\n' +
+        '2. 🛡️ <b>Closed Beta:</b>\n<code>' + track.closed_test_link + '</code>\n\n' +
+        '3. 🛍️ <b>Google Play Store:</b>\n<code>' + track.playstore_link + '</code>\n\n' +
+        'To change any link, send command:\n' +
+        '• <code>/set_link internal &lt;new_url&gt;</code>\n' +
+        '• <code>/set_link closed &lt;new_url&gt;</code>\n' +
+        '• <code>/set_link playstore &lt;new_url&gt;</code>';
+      await sendTelegram(chatId, info, {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: '📝 Draft Email', callback_data: 'tester:draft' },
+              { text: '📱 Tester Hub', callback_data: 'tester:menu' },
+            ],
+          ],
+        },
+      });
+      return;
+    }
+    if (action.startsWith('send_single:')) {
+      const email = action.replace('send_single:', '');
+      await answerCallback(cq.id, 'Sending to ' + email + '...');
+      await handleSendTesters(chatId, email);
+      return;
+    }
+  }
+
   if (data.startsWith('reply:')) {
     const leadId = data.replace('reply:', '');
     const { data: lead } = await supabase
@@ -888,6 +1052,18 @@ async function handleCallbackQuery(cq: CallbackQuery) {
 }
 
 async function handleAIAssistant(chatId: number | string, userPrompt: string) {
+  const lower = userPrompt.toLowerCase();
+  if (
+    lower.includes('ask for app link') ||
+    lower.includes('ask for link') ||
+    lower.includes('app details') ||
+    lower.includes('setup app') ||
+    lower.includes('new app') ||
+    lower.includes('configure app')
+  ) {
+    await startAppSetupWizard(chatId);
+    return;
+  }
   chatHistory.push({ role: 'user', content: userPrompt });
   if (chatHistory.length > MAX_HISTORY_TURNS * 2) {
     chatHistory.splice(0, chatHistory.length - MAX_HISTORY_TURNS * 2);
@@ -1018,4 +1194,761 @@ function formatTimeAgo(date: Date): string {
   if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
   if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
   return Math.floor(diffSec / 86400) + 'd ago';
+}
+
+
+// =========================================================================
+// Beta Testers & Multi-Track HTML Email Distribution Engine
+// =========================================================================
+
+interface TesterRecord {
+  id?: string;
+  email: string;
+  name?: string;
+  role?: string;
+  status?: string;
+}
+
+interface ReleaseTrackRecord {
+  app_name: string;
+  package_name?: string;
+  internal_test_link: string;
+  closed_test_link: string;
+  playstore_link: string;
+}
+
+const DEFAULT_TRACK: ReleaseTrackRecord = {
+  app_name: 'Salah Companion',
+  package_name: 'com.rymthos.salahcompanion',
+  internal_test_link: 'https://play.google.com/apps/internaltest/4701323272964099692',
+  closed_test_link: 'https://play.google.com/apps/testing/com.rymthos.salahcompanion',
+  playstore_link: 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion',
+};
+
+const DEFAULT_TESTERS: TesterRecord[] = [
+  { email: 'aporichit786@gmail.com', name: 'Aporichit' },
+  { email: 'julekhaakterdolna3112@gmail.com', name: 'Julekha Akter' },
+  { email: 'billalmohammad087@gmail.com', name: 'Md. Billal Hossain', role: 'founder' },
+  { email: 'taraakter7@gmail.com', name: 'Tara Akter' },
+  { email: 'mnimr.b@gmail.com', name: 'Nimr' },
+];
+
+let lastGeneratedDraftNote =
+  'You have been selected as an exclusive early tester for Salah Companion. Your direct feedback on prayer calculation precision, timely adhan notifications, and UI fluidity directly shapes our upcoming production release.';
+let lastGeneratedSubject = 'Exclusive Access: Test the new Salah Companion on Android';
+
+async function getActiveTrack(): Promise<ReleaseTrackRecord> {
+  try {
+    if (SUPABASE_SERVICE_ROLE_KEY) {
+      const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const { data } = await supabase
+        .from('app_release_tracks')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single();
+      if (data && data.internal_test_link) {
+        return {
+          app_name: data.app_name || DEFAULT_TRACK.app_name,
+          package_name: data.package_name || DEFAULT_TRACK.package_name,
+          internal_test_link: data.internal_test_link || DEFAULT_TRACK.internal_test_link,
+          closed_test_link: data.closed_test_link || DEFAULT_TRACK.closed_test_link,
+          playstore_link: data.playstore_link || DEFAULT_TRACK.playstore_link,
+        };
+      }
+    }
+  } catch (e) {
+    console.warn('getActiveTrack warning:', e);
+  }
+  return DEFAULT_TRACK;
+}
+
+async function getActiveTesters(): Promise<TesterRecord[]> {
+  try {
+    if (SUPABASE_SERVICE_ROLE_KEY) {
+      const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const { data } = await supabase
+        .from('app_testers')
+        .select('id, email, name, role, status')
+        .eq('status', 'active');
+      if (data && data.length > 0) {
+        return data;
+      }
+    }
+  } catch (e) {
+    console.warn('getActiveTesters warning:', e);
+  }
+  return DEFAULT_TESTERS;
+}
+
+async function handleTestersMenu(chatId: number | string) {
+  const [track, testers] = await Promise.all([getActiveTrack(), getActiveTesters()]);
+
+  const testerLines = testers
+    .map(
+      (t, idx) => (idx + 1) + '. <b>' + (t.name || 'Tester') + '</b> (<code>' + t.email + '</code>)' + (t.role === 'founder' || t.email === 'billalmohammad087@gmail.com' ? ' 👑 <i>Founder</i>' : '')
+    )
+    .join('\n');
+
+  const text =
+    '📱 <b>' + track.app_name.toUpperCase() + ' &mdash; TESTER HUB</b>\n\n' +
+    '🔗 <b>Testing Tracks Configured:</b>\n' +
+    '• ⚡ <b>Internal Test:</b> <a href="' + track.internal_test_link + '">Google Play Direct Link</a>\n' +
+    '• 🛡️ <b>Closed Beta:</b> <a href="' + track.closed_test_link + '">Opt-In Track</a>\n' +
+    '• 🛍️ <b>Play Store:</b> <a href="' + track.playstore_link + '">Storefront Listing</a>\n\n' +
+    '👥 <b>Enrolled Beta Testers (' + testers.length + '):</b>\n' + testerLines + '\n\n' +
+    '⚡ <i>Email theme matches portfolio with Neo-Brutalist cards, badges & 3 track options.</i>';
+
+  const inlineKeyboard = {
+    inline_keyboard: [
+      [
+        { text: '📝 Draft Invite Email', callback_data: 'tester:draft' },
+        { text: '👁️ Preview HTML Email', callback_data: 'tester:preview' },
+      ],
+      [
+        { text: '🚀 Send to All Testers (' + testers.length + ')', callback_data: 'tester:send_all' },
+        { text: '🧪 Send Test to Founder', callback_data: 'tester:send_founder' },
+      ],
+      [{ text: '⚙️ Configure App Links', callback_data: 'tester:manage_links' }],
+    ],
+  };
+
+  await sendTelegram(chatId, text, { reply_markup: inlineKeyboard });
+}
+
+async function handleDraftTesterEmail(chatId: number | string) {
+  const track = await getActiveTrack();
+
+  const text =
+    '📱 <b>DRAFT TESTER EMAIL & APP SETUP</b>\n\n' +
+    '• <b>App Name:</b> <b>' + track.app_name + '</b>\n' +
+    '• <b>Details:</b> <i>' + (track.description || 'High-precision prayer times and alerts') + '</i>\n' +
+    '• ⚡ <b>Internal Link:</b> <code>' + track.internal_test_link + '</code>\n' +
+    '• 🛡️ <b>Closed Link:</b> <code>' + track.closed_test_link + '</code>\n' +
+    '• 🛍️ <b>Play Store:</b> <code>' + track.playstore_link + '</code>\n\n' +
+    'Would you like to input new app details and links, or draft with current settings?';
+
+  const inlineKeyboard = {
+    inline_keyboard: [
+      [
+        { text: '📝 Enter App Details & Links', callback_data: 'tester:wizard_start' },
+        { text: '⚡ Quick Draft (Current App)', callback_data: 'tester:draft_current' },
+      ],
+      [
+        { text: '👁️ Preview HTML Layout', callback_data: 'tester:preview' },
+        { text: '⚙️ Configure Links', callback_data: 'tester:manage_links' },
+      ],
+    ],
+  };
+
+  await sendTelegram(chatId, text, { reply_markup: inlineKeyboard });
+  return;
+}
+
+async function oldUnusedDraftFn(chatId: number | string) {
+  const track = await getActiveTrack();
+  await sendTelegram(chatId, '🤖 <b>Synthesizing high-converting tester invitation draft...</b>');
+
+  const prompt =
+    'You are the executive co-founder and copywriter at Rymthos Dev. ' +
+    'Draft a warm, humble, crystal-clear, non-technical email invitation for early testers of our new Android app "' + track.app_name + '" (صلاح - Prayer & Adhan Companion). ' +
+    'CRITICAL REQUIREMENT: Google Play requires at least 12 people to install the app and keep it on their phones for 14 continuous days before it can be approved for public release. ' +
+    'Explain in very simple, everyday language that they just need to tap the big button to install on Google Play and keep it installed for 14 days to help us pass Google Play closed testing. ' +
+    'Reply with JSON strictly in this format: ' +
+    '{"subject": "...", "personalized_note": "..."}. Keep the personalized note between 50 and 80 words in plain, friendly language.';
+
+  try {
+    const rawReply = await callDeepSeekAI(prompt);
+    const cleaned = rawReply.split('```json').join('').split('```').join('').trim();
+    const parsed = JSON.parse(cleaned);
+    if (parsed.subject) lastGeneratedSubject = parsed.subject;
+    if (parsed.personalized_note) lastGeneratedDraftNote = parsed.personalized_note;
+  } catch (err) {
+    console.warn('AI draft parse warning:', err);
+    lastGeneratedSubject = 'Assalamu Alaikum: Help us test ' + track.app_name + ' on Google Play (14-Day Test)';
+    lastGeneratedDraftNote =
+      'We need your help! Google Play requires at least 12 people to install ' + track.app_name + ' and keep it on their phones for 14 continuous days so we can officially launch to the public. ' +
+      'You have been specially invited to help us pass this milestone! Please tap the install button below on your Android phone and keep the app installed for 14 days.';
+  }
+
+  const msg =
+    '📝 <b>AI-DRAFTED TESTER INVITATION (14-DAY CLOSED TESTING FOCUS)</b>\n\n' +
+    '📌 <b>Subject:</b>\n<code>' + lastGeneratedSubject + '</code>\n\n' +
+    '💬 <b>Personalized Note:</b>\n<i>"' + lastGeneratedDraftNote + '"</i>\n\n' +
+    '🎯 <b>Layout Architecture:</b>\n' +
+    '• 🚀 <b>Primary Hero Action:</b> Giant Google Play button for Closed Testing track\n' +
+    '• ⏳ <b>Critical Rule:</b> Keep installed on phone for 14 continuous days\n' +
+    '• 📱 <b>Non-Tech 3 Steps:</b> Tap button &rarr; Become tester &rarr; Install from Google Play\n' +
+    '• 🔄 <b>Backup Links:</b> Internal Test link & Play Store public listing\n\n' +
+    '🎨 <i>Theme: Rymthos Obsidian (#101013), Cyber Lime (#b8e62e) & Flame Orange (#ff4d1c).</i>';
+
+  const inlineKeyboard = {
+    inline_keyboard: [
+      [
+        { text: '🚀 Send to All Testers (5)', callback_data: 'tester:send_all' },
+        { text: '🧪 Test Send to Founder', callback_data: 'tester:send_founder' },
+      ],
+      [
+        { text: '👁️ View Full Preview', callback_data: 'tester:preview' },
+        { text: '🔄 Regenerate AI Draft', callback_data: 'tester:draft' },
+      ],
+      [{ text: '📱 Back to Tester Hub', callback_data: 'tester:menu' }],
+    ],
+  };
+
+  await sendTelegram(chatId, msg, { reply_markup: inlineKeyboard });
+}
+
+async function handlePreviewTesterEmail(chatId: number | string) {
+  const track = await getActiveTrack();
+  const previewText =
+    '👁️ <b>EMAIL TEMPLATE ARCHITECTURE PREVIEW</b>\n\n' +
+    '<b>Subject:</b> ' + lastGeneratedSubject + '\n' +
+    '<b>Theme:</b> Rymthos Dev Neo-Brutalist Stone Canvas\n\n' +
+    '<b>Sections included in HTML:</b>\n' +
+    '• <b>Header:</b> RYMTHOS ®DEV obsidian banner with orange mark\n' +
+    '• <b>Badge:</b> ACTION REQUIRED · ' + track.app_name.toUpperCase() + ' · 14-DAY TESTING SQUAD\n' +
+    '• <b>Headline:</b> Assalamu Alaikum {{TESTER_NAME}}, please help us test ' + track.app_name + '\n' +
+    '• <b>HERO ACTION:</b> 🚀 <b>Giant Button &rarr; Join Closed Testing on Google Play</b>\n' +
+    '• <b>14-DAY NOTICE:</b> ⏳ <b>Must keep installed for 14 continuous days rule</b>\n' +
+    '• <b>Non-Tech Guide:</b> 3 Simple Steps (Tap button &rarr; Become tester &rarr; Download)\n' +
+    '• <b>App Snapshot:</b> 100% Free, zero ads, zero tracking, battery efficient\n' +
+    '• <b>Backup Links:</b> Secondary internal test & public store links\n' +
+    '• <b>Founder Support:</b> Direct WhatsApp chat link (+880 1400 788738)\n\n' +
+    '<i>Tap below to send a live rendered email to your inbox for full visual verification.</i>';
+
+  const inlineKeyboard = {
+    inline_keyboard: [
+      [
+        { text: '🧪 Send Live Test to My Inbox', callback_data: 'tester:send_founder' },
+        { text: '🚀 Send to All 5 Testers', callback_data: 'tester:send_all' },
+      ],
+      [{ text: '📱 Back to Tester Hub', callback_data: 'tester:menu' }],
+    ],
+  };
+
+  await sendTelegram(chatId, previewText, { reply_markup: inlineKeyboard });
+}
+
+async function handleSendTesters(chatId: number | string, singleRecipientEmail?: string) {
+  const [track, allTesters] = await Promise.all([getActiveTrack(), getActiveTesters()]);
+  let targetTesters = singleRecipientEmail
+    ? allTesters.filter((t) => t.email.toLowerCase() === singleRecipientEmail.toLowerCase())
+    : allTesters;
+
+  if (targetTesters.length === 0 && singleRecipientEmail) {
+    targetTesters = [{ email: singleRecipientEmail, name: 'Lead Tester' }];
+  }
+
+  await sendTelegram(chatId, '⏳ <b>Dispatching ' + targetTesters.length + ' branded HTML invite(s)...</b>');
+  const supabase = SUPABASE_SERVICE_ROLE_KEY ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) : null;
+  const results: { email: string; success: boolean; error?: string; provider: string }[] = [];
+
+  for (const tester of targetTesters) {
+    const html = generateTesterEmailHtml({
+      testerName: tester.name || 'Tester',
+      testerEmail: tester.email,
+      appName: track.app_name,
+      internalTestLink: track.internal_test_link,
+      closedTestLink: track.closed_test_link,
+      playstoreLink: track.playstore_link,
+      personalizedNote: lastGeneratedDraftNote,
+    });
+
+    const res = await sendEmail({
+      to: tester.email,
+      toName: tester.name,
+      subject: lastGeneratedSubject,
+      html,
+    });
+
+    results.push({
+      email: tester.email,
+      success: res.success,
+      error: res.error,
+      provider: res.provider,
+    });
+
+    if (supabase) {
+      try {
+        await supabase.from('tester_email_logs').insert([
+          {
+            recipient_email: tester.email,
+            subject: lastGeneratedSubject,
+            track_included: 'internal,closed,playstore',
+            status: res.success ? 'sent' : 'failed',
+            message_id: res.messageId || null,
+            error_details: res.error || null,
+            sent_by: 'telegram_bot',
+          },
+        ]);
+        if (res.success) {
+          await supabase
+            .from('app_testers')
+            .update({ last_invited_at: new Date().toISOString() })
+            .eq('email', tester.email);
+        }
+      } catch (logErr) {
+        console.warn('Logging error:', logErr);
+      }
+    }
+  }
+
+  const successCount = results.filter((r) => r.success).length;
+  const failCount = results.length - successCount;
+  const providerUsed = results[0]?.provider || 'none';
+
+  let reportText =
+    '📬 <b>TESTER EMAIL DISPATCH REPORT</b>\n\n' +
+    '• <b>Total Recipients:</b> ' + results.length + '\n' +
+    '• <b>Delivered:</b> ' + successCount + '\n' +
+    '• <b>Failed:</b> ' + failCount + '\n' +
+    '• <b>Mail Provider:</b> <code>' + providerUsed + '</code>\n\n' +
+    '<b>Recipient Statuses:</b>\n';
+
+  for (const r of results) {
+    const icon = r.success ? '✅' : '❌';
+    const detail = r.error ? ' — <i>' + r.error.slice(0, 60) + '</i>' : '';
+    reportText += '• ' + icon + ' <code>' + r.email + '</code>' + detail + '\n';
+  }
+
+  if (providerUsed === 'none' || failCount > 0) {
+    reportText +=
+      '\n💡 <b>Configuration Tip:</b>\n' +
+      'Ensure either <code>RESEND_API_KEY</code> or <code>GMAIL_APP_PASSWORD</code> is set in Supabase Secrets.\n' +
+      'Command: <code>npx supabase secrets set RESEND_API_KEY=re_...</code>';
+  }
+
+  await sendTelegram(chatId, reportText, {
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: '🔄 Resend / Send More', callback_data: 'tester:draft' },
+          { text: '📱 Tester Hub', callback_data: 'tester:menu' },
+        ],
+      ],
+    },
+  });
+}
+
+async function handleSendFounder(chatId: number | string) {
+  await handleSendTesters(chatId, 'billalmohammad087@gmail.com');
+}
+
+async function handleSetLink(chatId: number | string, text: string) {
+  const parts = text.split(/\s+/);
+  if (parts.length < 3) {
+    await sendTelegram(
+      chatId,
+      '⚙️ <b>Usage:</b>\n<code>/set_link &lt;internal|closed|playstore&gt; &lt;url&gt;</code>\n\n' +
+        'Example:\n<code>/set_link internal https://play.google.com/apps/internaltest/4701323272964099692</code>'
+    );
+    return;
+  }
+
+  const trackType = parts[1].toLowerCase();
+  const url = parts[2].trim();
+  let fieldToUpdate = '';
+  if (trackType.includes('internal')) fieldToUpdate = 'internal_test_link';
+  else if (trackType.includes('close')) fieldToUpdate = 'closed_test_link';
+  else if (trackType.includes('play') || trackType.includes('store')) fieldToUpdate = 'playstore_link';
+
+  if (!fieldToUpdate) {
+    await sendTelegram(
+      chatId,
+      '⚠️ Unknown link type. Specify <code>internal</code>, <code>closed</code>, or <code>playstore</code>.'
+    );
+    return;
+  }
+
+  if (SUPABASE_SERVICE_ROLE_KEY) {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { data: existing } = await supabase
+      .from('app_release_tracks')
+      .select('id')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single();
+
+    if (existing?.id) {
+      await supabase
+        .from('app_release_tracks')
+        .update({ [fieldToUpdate]: url, updated_at: new Date().toISOString() })
+        .eq('id', existing.id);
+    } else {
+      await supabase.from('app_release_tracks').insert([
+        {
+          app_name: 'Salah Companion',
+          [fieldToUpdate]: url,
+        },
+      ]);
+    }
+  }
+
+  await sendTelegram(
+    chatId,
+    '✅ <b>Updated ' + fieldToUpdate + '!</b>\nNew link: <code>' + url + '</code>',
+    {
+      reply_markup: {
+        inline_keyboard: [[{ text: '📱 Return to Tester Hub', callback_data: 'tester:menu' }]],
+      },
+    }
+  );
+}
+
+async function handleAddTester(chatId: number | string, text: string) {
+  const parts = text.split(/\s+/);
+  if (parts.length < 2) {
+    await sendTelegram(
+      chatId,
+      '👤 <b>Usage:</b>\n<code>/add_tester email@example.com [Name]</code>'
+    );
+    return;
+  }
+
+  const email = parts[1].trim();
+  const name = parts.slice(2).join(' ').trim() || 'Beta Tester';
+
+  if (!email.includes('@')) {
+    await sendTelegram(chatId, '⚠️ Invalid email format.');
+    return;
+  }
+
+  if (SUPABASE_SERVICE_ROLE_KEY) {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    await supabase.from('app_testers').upsert(
+      {
+        email,
+        name,
+        status: 'active',
+        role: 'external_tester',
+        notes: 'Added via Telegram Bot',
+      },
+      { onConflict: 'email' }
+    );
+  }
+
+  await sendTelegram(
+    chatId,
+    '✅ <b>Tester Enrolled:</b>\n👤 <b>' + name + '</b> (<code>' + email + '</code>)',
+    {
+      reply_markup: {
+        inline_keyboard: [
+          [
+            { text: '📝 Draft Invite Now', callback_data: 'tester:draft' },
+            { text: '📱 View Testers', callback_data: 'tester:menu' },
+          ],
+        ],
+      },
+    }
+  );
+}
+
+// =========================================================================
+// Interactive App Details & Link Wizard State Engine
+// =========================================================================
+
+interface BotSession {
+  chat_id: string;
+  step: string;
+  data: {
+    app_name?: string;
+    app_details?: string;
+    internal_test_link?: string;
+    closed_test_link?: string;
+    playstore_link?: string;
+  };
+}
+
+async function getBotSession(chatId: string | number): Promise<BotSession | null> {
+  if (!SUPABASE_SERVICE_ROLE_KEY) return null;
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { data } = await supabase
+      .from('bot_sessions')
+      .select('*')
+      .eq('chat_id', String(chatId))
+      .single();
+    return data || null;
+  } catch {
+    return null;
+  }
+}
+
+async function setBotSession(chatId: string | number, step: string, data: Record<string, unknown> = {}) {
+  if (!SUPABASE_SERVICE_ROLE_KEY) return;
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    await supabase.from('bot_sessions').upsert({
+      chat_id: String(chatId),
+      step,
+      data,
+      updated_at: new Date().toISOString(),
+    });
+  } catch (e) {
+    console.warn('setBotSession error:', e);
+  }
+}
+
+async function clearBotSession(chatId: string | number) {
+  if (!SUPABASE_SERVICE_ROLE_KEY) return;
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    await supabase.from('bot_sessions').delete().eq('chat_id', String(chatId));
+  } catch (e) {
+    console.warn('clearBotSession error:', e);
+  }
+}
+
+async function startAppSetupWizard(chatId: number | string) {
+  const track = await getActiveTrack();
+  await setBotSession(chatId, 'AWAITING_APP_DETAILS', {
+    app_name: track.app_name,
+    internal_test_link: track.internal_test_link,
+    closed_test_link: track.closed_test_link,
+    playstore_link: track.playstore_link,
+  });
+
+  const text =
+    '📱 <b>STEP 1 OF 2: APP NAME & DETAILS</b>\n\n' +
+    'Please reply with your <b>App Name</b> and <b>Key Features / Details</b>.\n' +
+    '<i>What does this app do? What specific features or flows should testers verify?</i>\n\n' +
+    '💡 <b>Example:</b>\n' +
+    '<code>Salah Companion — High-precision prayer calculation, Qibla compass, offline calculation, and battery-efficient adhan alarms.</code>\n\n' +
+    '<i>(Reply <code>current</code> to keep <b>' + track.app_name + '</b>, or <code>/cancel</code> to abort)</i>';
+
+  await sendTelegram(chatId, text, {
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: '⏩ Keep Current (' + track.app_name + ')', callback_data: 'tester:keep_current_app' }],
+        [{ text: '❌ Cancel Setup', callback_data: 'tester:cancel_wizard' }],
+      ],
+    },
+  });
+}
+
+async function handleWizardStep(chatId: number | string, session: BotSession, userInput: string): Promise<boolean> {
+  const text = userInput.trim();
+  const track = await getActiveTrack();
+
+  if (session.step === 'AWAITING_APP_DETAILS') {
+    let appName = track.app_name;
+    let appDetails = track.description || "";
+
+    if (text.toLowerCase() !== 'current' && text.toLowerCase() !== 'skip') {
+      if (text.includes('—') || text.includes(' - ')) {
+        const parts = text.split(/—| - /);
+        appName = parts[0].trim();
+        appDetails = parts.slice(1).join(' - ').trim();
+      } else if (text.includes('\n')) {
+        const lines = text.split('\n');
+        appName = lines[0].trim();
+        appDetails = lines.slice(1).join(' ').trim();
+      } else {
+        appName = text;
+        appDetails = 'Exclusive beta build testing for ' + text;
+      }
+    }
+
+    await setBotSession(chatId, 'AWAITING_APP_LINKS', {
+      ...session.data,
+      app_name: appName,
+      app_details: appDetails,
+    });
+
+    const promptLinks =
+      '🔗 <b>STEP 2 OF 2: APP TESTING LINKS</b>\n\n' +
+      'App: <b>' + appName + '</b>\n' +
+      'Details: <i>' + (appDetails || 'General beta release') + '</i>\n\n' +
+      'Please reply with your Google Play link(s). You can send:\n' +
+      '1. ⚡ <b>Internal Testing URL</b> (Direct install link)\n' +
+      '2. 🛡️ <b>Closed Beta URL</b> (Optional)\n' +
+      '3. 🛍️ <b>Play Store URL</b> (Optional)\n\n' +
+      '💡 <b>Example:</b>\n' +
+      '<code>https://play.google.com/apps/internaltest/4701323272964099692</code>\n\n' +
+      '<i>(Send your link now, or reply <code>current</code> to keep existing links)</i>';
+
+    await sendTelegram(chatId, promptLinks, {
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: '⏩ Keep Current Links', callback_data: 'tester:keep_current_links' }],
+          [{ text: '❌ Cancel Setup', callback_data: 'tester:cancel_wizard' }],
+        ],
+      },
+    });
+    return true;
+  }
+
+  if (session.step === 'AWAITING_APP_LINKS') {
+    let internalLink = session.data?.internal_test_link || track.internal_test_link;
+    let closedLink = session.data?.closed_test_link || track.closed_test_link;
+    let playstoreLink = session.data?.playstore_link || track.playstore_link;
+
+    if (text.toLowerCase() !== 'current' && text.toLowerCase() !== 'skip') {
+      const urls = text.match(/https?:\/\/[^\s]+/g) || [];
+      if (urls.length > 0) {
+        for (const u of urls) {
+          if (u.includes('internaltest')) {
+            internalLink = u;
+          } else if (u.includes('testing/') || u.includes('closed')) {
+            closedLink = u;
+          } else if (u.includes('details?id=') || u.includes('store/apps')) {
+            playstoreLink = u;
+          } else {
+            internalLink = u;
+          }
+        }
+      } else {
+        await sendTelegram(chatId, "⚠️ No valid URL detected. Please reply with a valid link starting with <code>https://</code> or type <code>current</code> to keep existing.");
+        return true;
+      }
+    }
+
+    const finalAppName = session.data?.app_name || track.app_name;
+    const finalDetails = session.data?.app_details || track.description;
+
+    if (SUPABASE_SERVICE_ROLE_KEY) {
+      const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const { data: existing } = await supabase
+        .from('app_release_tracks')
+        .select('id')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single();
+
+      if (existing?.id) {
+        await supabase.from('app_release_tracks').update({
+          app_name: finalAppName,
+          description: finalDetails,
+          internal_test_link: internalLink,
+          closed_test_link: closedLink,
+          playstore_link: playstoreLink,
+          updated_at: new Date().toISOString(),
+        }).eq("id", existing.id);
+      } else {
+        await supabase.from('app_release_tracks').insert([{
+          app_name: finalAppName,
+          description: finalDetails,
+          internal_test_link: internalLink,
+          closed_test_link: closedLink,
+          playstore_link: playstoreLink,
+        }]);
+      }
+    }
+
+    await clearBotSession(chatId);
+
+    await sendTelegram(
+      chatId,
+      '✅ <b>APP & LINKS SUCCESSFULLY SAVED!</b>\n\n' +
+      '• <b>App Name:</b> <b>' + finalAppName + '</b>\n' +
+      '• <b>Details:</b> <i>' + (finalDetails || 'Custom beta features') + '</i>\n' +
+      '• ⚡ <b>Internal Test:</b> <code>' + internalLink + '</code>\n' +
+      '• 🛡️ <b>Closed Beta:</b> <code>' + closedLink + '</code>\n' +
+      '• 🛍️ <b>Play Store:</b> <code>' + playstoreLink + '</code>\n\n' +
+      '🤖 <i>Synthesizing tailored invitation draft with these exact details...</i>'
+    );
+
+    await generateDraftAndReply(chatId, finalAppName, finalDetails);
+    return true;
+  }
+
+  return false;
+}
+
+async function handleQuickSetApp(chatId: number | string, text: string) {
+  const raw = text.replace('/set_app', '').trim();
+  const parts = raw.split('|').map((p) => p.trim());
+  if (parts.length < 2) {
+    await sendTelegram(
+      chatId,
+      '⚙️ <b>Usage:</b>\n' +
+      '<code>/set_app App Name | Features / Description | https://internal-link</code>\n\n' +
+      'Example:\n' +
+      '<code>/set_app Salah Companion | Accurate prayer times & adhan alerts | https://play.google.com/apps/internaltest/4701323272964099692</code>'
+    );
+    return;
+  }
+
+  const appName = parts[0];
+  const appDetails = parts[1];
+  const link = parts[2] || "https://play.google.com/apps/internaltest/4701323272964099692";
+
+  if (SUPABASE_SERVICE_ROLE_KEY) {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { data: existing } = await supabase
+      .from('app_release_tracks')
+      .select('id')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single();
+
+    if (existing?.id) {
+      await supabase.from('app_release_tracks').update({
+        app_name: appName,
+        description: appDetails,
+        internal_test_link: link,
+        updated_at: new Date().toISOString(),
+      }).eq("id", existing.id);
+    }
+  }
+
+  await sendTelegram(chatId, "✅ <b>App details updated to:</b> <b>" + appName + "</b>");
+  await generateDraftAndReply(chatId, appName, appDetails);
+}
+
+async function generateDraftAndReply(chatId: number | string, customAppName?: string, customDetails?: string) {
+  const track = await getActiveTrack();
+  const appName = customAppName || track.app_name;
+  const appDetails = customDetails || track.description || "prayer calculations, timely adhan alerts, and battery efficiency";
+
+  await sendTelegram(chatId, '🤖 <b>Generating tailored invitation copy for ' + appName + '...</b>');
+
+  const prompt =
+    'You are the executive co-founder at Rymthos Dev. ' +
+    'Draft a very short, minimal, 1-2 sentence invitation for testers of our Android app "' + appName + '". ' +
+    'Keep it concise, humble, and mention the 14-day continuous testing requirement. ' +
+    'Reply with JSON strictly in this format: ' +
+    '{"subject": "...", "personalized_note": "..."}. Keep the personalized note under 35 words.';
+
+  try {
+    const rawReply = await callDeepSeekAI(prompt);
+    const cleaned = rawReply.split('```json').join('').split('```').join('').trim();
+    const parsed = JSON.parse(cleaned);
+    if (parsed.subject) lastGeneratedSubject = parsed.subject;
+    if (parsed.personalized_note) lastGeneratedDraftNote = parsed.personalized_note;
+  } catch (err) {
+    console.warn('AI draft parse warning:', err);
+    lastGeneratedSubject = 'Assalamu Alaikum: Help us test ' + appName + ' on Google Play (14-Day Test)';
+    lastGeneratedDraftNote =
+      'Please help us test ' + appName + ' on Android. Google Play requires 12 testers to keep the app installed for 14 continuous days to approve our release.';
+  }
+
+  const msg =
+    '📝 <b>AI-DRAFTED TESTER INVITATION</b>\n\n' +
+    '📱 <b>App:</b> <b>' + appName + '</b>\n' +
+    '📌 <b>Subject:</b>\n<code>' + lastGeneratedSubject + '</code>\n\n' +
+    '💬 <b>Personalized Note:</b>\n<i>"' + lastGeneratedDraftNote + '"</i>\n\n' +
+    '🎯 <b>Included Testing Tracks (3 Options):</b>\n' +
+    '1. ⚡ <b>Internal Test Track:</b> <code>' + track.internal_test_link + '</code>\n' +
+    '2. 🛡️ <b>Closed Beta Track:</b> <code>' + track.closed_test_link + '</code>\n' +
+    '3. 🛍️ <b>Production Store:</b> <code>' + track.playstore_link + '</code>\n\n' +
+    '🎨 <i>Theme: Portfolio Neo-Brutalist (Obsidian Ink, Warm Cream, Flame Orange & Cyber Lime).</i>';
+
+  const inlineKeyboard = {
+    inline_keyboard: [
+      [
+        { text: '🚀 Send to All Testers (5)', callback_data: 'tester:send_all' },
+        { text: '🧪 Test Send to Founder', callback_data: 'tester:send_founder' },
+      ],
+      [
+        { text: '👁️ View Full Preview', callback_data: 'tester:preview' },
+        { text: '📝 Change App & Links', callback_data: 'tester:wizard_start' },
+      ],
+      [{ text: '📱 Back to Tester Hub', callback_data: 'tester:menu' }],
+    ],
+  };
+
+  await sendTelegram(chatId, msg, { reply_markup: inlineKeyboard });
 }
