@@ -1,0 +1,30 @@
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Vary: Accept
+  Link: </api/openapi.json>; rel="service-desc"; type="application/json", </docs/api>; rel="service-doc"; type="text/html", <https://www.rfc-editor.org/info/rfc9727>; rel="profile"
+
+/.well-known/api-catalog.json
+  Content-Type: application/linkset+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/api/*
+  Access-Control-Allow-Origin: *
+
+/api/*.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/api/health
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/api/lead-pipeline/health
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/api/web-audit/health
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *

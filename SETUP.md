@@ -117,3 +117,37 @@ This produces a single standalone file at `dist/index.html` (via `vite-plugin-si
    - Fill out the inquiry form.
    - Check your Telegram for the instant instant alert with AI score and summary.
    - Check the `leads` table in Supabase to confirm the record was safely stored.
+
+---
+
+## Step 6 — Markdown Content Negotiation for AI Agents (Agent-Ready)
+
+Rymthos Dev implements the official **Markdown for Agents** specification and **llmstxt.org** standards:
+
+1. **How It Works**:
+   - **Browsers**: Receive the rich, interactive 60fps singlefile HTML application.
+   - **AI Agents & Crawlers**: When sending `Accept: text/markdown`, the server returns a clean, structured Markdown representation with YAML frontmatter, token metrics (`x-markdown-tokens`), and JSON-LD structured data.
+   - **Cache Safety**: Edge responses include `Vary: Accept` ensuring CDN caches never cross-serve HTML and Markdown.
+
+2. **Cloudflare Deployment (Zero-Config)**:
+   - When deploying to **Cloudflare Pages**, the included `functions/_middleware.ts` runs at the Cloudflare Edge automatically on every request — no paid plan or dashboard configuration required!
+   - **Optional (Cloudflare Pro/Business Zones)**: If your domain is proxied through a Cloudflare Pro/Business plan, you can also toggle "Markdown for Agents" directly under **AI Crawl Control** in your Cloudflare dashboard.
+
+3. **Machine-Readable Endpoints**:
+   - `https://rymthos.dev/llms.txt`: Standard LLM site index and capabilities directory.
+   - `https://rymthos.dev/llms-full.txt`: Consolidated complete context document.
+   - `https://rymthos.dev/index.md`: Pure Markdown representation of the home page.
+   - `https://rymthos.dev/services.md`: Complete engineering services directory in Markdown.
+
+4. **Validation**:
+   - **Local / CLI Test**:
+     ```bash
+     curl -i -H "Accept: text/markdown" https://rymthos.dev/
+     ```
+   - **Agent Scanner Check**:
+     ```bash
+     curl -X POST https://isitagentready.com/api/scan \
+       -H "Content-Type: application/json" \
+       -d '{"url": "https://rymthos.dev"}'
+     ```
+     Confirm `checks.contentAccessibility.markdownNegotiation.status` is `"pass"`.

@@ -1,0 +1,35 @@
+# Rymthos Dev
+> Bespoke web applications, full-stack backends, and mobile apps in Flutter, React Native, and Android Kotlin. Engineered from scratch to convert.
+
+Founded by Md. Billal Hossain. Zero bloated templates, zero generic AI-slop, and production-grade security with strict PostgreSQL Row-Level Security.
+
+## Documentation & Machine-Readable Resources
+
+- [Home Page Overview](https://rymthos.dev/index.md): Complete summary of Rymthos Dev positioning, services, transparent flat-rate pricing, guarantees, and contact channels.
+- [Services Catalog](https://rymthos.dev/services.md): Full breakdown of all 10 engineering services, starting prices in USD and BDT, tech stacks, deliverables, and available add-ons.
+- [Full Context Document](https://rymthos.dev/llms-full.txt): Comprehensive consolidated text documentation for LLMs requiring total site context.
+
+## Core Capabilities
+
+- **Custom Web & SaaS**: React 19, Next.js, TypeScript, Tailwind CSS, Vite (<1.2s FCP, 95+ PageSpeed)
+- **Mobile Apps**: Flutter, React Native, Kotlin (60fps, offline-first SQLite cache, App Store & Google Play publishing)
+- **Headless E-Commerce**: Next.js, Stripe, bKash, Nagad, courier API integration, tokenized checkout
+- **Cloud Restaurant POS**: Turnkey waiter web app, thermal ESC/POS wireless printing, 5-min self setup
+- **Backend & Cloud**: Supabase PostgreSQL, strict Row-Level Security, PgBouncer pooling, Redis caching
+- **AI Systems & Agents**: Voice AI receptionists, private RAG knowledge hubs with page citations, multimodal vision document OCR, and self-hosted n8n workflows
+- **Security & Audits**: 100% local adversarial red-team audits (Strix CLI), secret leak patching, legacy WordPress rescue
+
+## Pricing Overview
+
+- **Starter Plan**: $179 USD / ৳19,990 BDT (Portfolio / Landing Page, 7-10 days)
+- **Business Plan**: $449 USD / ৳49,990 BDT (Company site, CMS, SEO, leads integration, 14-18 days)
+- **Scale Plan**: $999 USD / ৳109,990 BDT (Full-Stack Web App, SaaS, or Mobile App, 21-30 days)
+- **E-Commerce Engine**: $749 USD / ৳79,990 BDT (Full online store with payment rails & admin panel)
+
+## Contact Information
+
+- **Founder**: Md. Billal Hossain
+- **Email**: rymthos.dev@gmail.com
+- **Primary WhatsApp (Bangladesh)**: +880 1400 788 738
+- **Phone / WhatsApp (Direct Call / Saudi Arabia)**: +966 57 187 6846
+- **Website**: https://rymthos.dev

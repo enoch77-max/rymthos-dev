@@ -212,6 +212,26 @@ http
     if (req.method === 'OPTIONS') return json(res, 204, {});
     if (url.pathname === '/health') return json(res, 200, { ok: true });
 
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/markdown')) {
+      const accept = req.headers['accept'] || '';
+      if (accept.includes('text/markdown') || url.pathname === '/markdown') {
+        const markdownPath = new URL('../../public/index.md', import.meta.url);
+        try {
+          const content = fs.readFileSync(markdownPath, 'utf8');
+          res.writeHead(200, {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            Vary: 'Accept',
+            'x-markdown-tokens': String(Math.ceil(content.length / 4)),
+            'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+            'Access-Control-Allow-Origin': '*',
+          });
+          return res.end(content);
+        } catch {
+          // fall through
+        }
+      }
+    }
+
     if (req.method === 'GET' && url.pathname === '/digest') {
       const auth = req.headers['authorization'] || '';
       const token = url.searchParams.get('token') || '';
@@ -334,13 +354,17 @@ http
 
     if (req.method === 'POST' && url.pathname === '/api/testers/send') {
       const b = await reqBody(req);
-      const targetEmails = b?.emails || (b?.email ? [b.email] : [
-        'aporichit786@gmail.com',
-        'julekhaakterdolna3112@gmail.com',
-        'billalmohammad087@gmail.com',
-        'taraakter7@gmail.com',
-        'mnimr.b@gmail.com',
-      ]);
+      const targetEmails =
+        b?.emails ||
+        (b?.email
+          ? [b.email]
+          : [
+              'aporichit786@gmail.com',
+              'julekhaakterdolna3112@gmail.com',
+              'billalmohammad087@gmail.com',
+              'taraakter7@gmail.com',
+              'mnimr.b@gmail.com',
+            ]);
       const templatePath = new URL('../email-templates/tester-invite.html', import.meta.url);
       let rawHtml = '';
       try {
@@ -352,14 +376,32 @@ http
       const results = [];
       for (const recipient of targetEmails) {
         const emailAddr = typeof recipient === 'string' ? recipient : recipient.email;
-        const name = typeof recipient === 'string' ? recipient.split('@')[0] : (recipient.name || recipient.email.split('@')[0]);
+        const name =
+          typeof recipient === 'string'
+            ? recipient.split('@')[0]
+            : recipient.name || recipient.email.split('@')[0];
         const personalizedHtml = rawHtml
           .replace(/\{\{TESTER_NAME\}\}/g, escapeHtml(name))
           .replace(/\{\{TESTER_EMAIL\}\}/g, escapeHtml(emailAddr))
-          .replace(/\{\{PERSONALIZED_NOTE\}\}/g, escapeHtml(b?.note || 'You have been selected as an exclusive early tester for Salah Companion.'))
-          .replace(/\{\{INTERNAL_TEST_LINK\}\}/g, b?.internal_test_link || 'https://play.google.com/apps/internaltest/4701323272964099692')
-          .replace(/\{\{CLOSED_TEST_LINK\}\}/g, b?.closed_test_link || 'https://play.google.com/apps/testing/com.rymthos.salahcompanion')
-          .replace(/\{\{PLAYSTORE_LINK\}\}/g, b?.playstore_link || 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion');
+          .replace(
+            /\{\{PERSONALIZED_NOTE\}\}/g,
+            escapeHtml(
+              b?.note || 'You have been selected as an exclusive early tester for Salah Companion.'
+            )
+          )
+          .replace(
+            /\{\{INTERNAL_TEST_LINK\}\}/g,
+            b?.internal_test_link || 'https://play.google.com/apps/internaltest/4701323272964099692'
+          )
+          .replace(
+            /\{\{CLOSED_TEST_LINK\}\}/g,
+            b?.closed_test_link || 'https://play.google.com/apps/testing/com.rymthos.salahcompanion'
+          )
+          .replace(
+            /\{\{PLAYSTORE_LINK\}\}/g,
+            b?.playstore_link ||
+              'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion'
+          );
 
         if (GMAIL_APP_PASSWORD) {
           try {

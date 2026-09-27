@@ -2,15 +2,212 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import {
+  getMarkdownRepresentation,
+  ESTIMATED_ORIGINAL_HTML_TOKENS,
+} from './src/content/siteMarkdown';
+import {
+  API_CATALOG,
+  OPENAPI_SPEC_MAIN,
+  OPENAPI_SPEC_LEAD,
+  OPENAPI_SPEC_AUDIT,
+  API_DOCS_HTML,
+  API_DOCS_MARKDOWN,
+} from './src/content/apiCatalog';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+function apiDiscoveryAndNegotiationPlugin(): Plugin {
+  const handleNegotiation = (req: any, res: any, next: any) => {
+    const accept = (req.headers && req.headers['accept']) || '';
+    const rawUrl = req.url || '/';
+    const [pathname] = rawUrl.split('?');
+    const method = (req.method || 'GET').toUpperCase();
+
+    // CORS headers for API and well-known paths
+    if (pathname.startsWith('/api') || pathname.startsWith('/.well-known')) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, HEAD, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, x-visitor-token');
+
+      if (method === 'OPTIONS') {
+        res.statusCode = 204;
+        res.end();
+        return;
+      }
+    }
+
+    // 1. RFC 9727 API Catalog
+    if (pathname === '/.well-known/api-catalog' || pathname === '/.well-known/api-catalog.json') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/linkset+json');
+      res.setHeader('Vary', 'Accept');
+      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+      res.setHeader(
+        'Link',
+        '</api/openapi.json>; rel="service-desc"; type="application/json", </docs/api>; rel="service-doc"; type="text/html", <https://www.rfc-editor.org/info/rfc9727>; rel="profile"'
+      );
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify(API_CATALOG, null, 2));
+      return;
+    }
+
+    // 2. Health & Status Probes
+    if (pathname === '/api/health') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(
+        JSON.stringify(
+          {
+            status: 'ok',
+            healthy: true,
+            service: 'rymthos-dev',
+            version: '1.0.0',
+            timestamp: new Date().toISOString(),
+            services: {
+              leadPipeline: 'operational',
+              webAudit: 'operational',
+            },
+          },
+          null,
+          2
+        )
+      );
+      return;
+    }
+
+    if (pathname === '/api/lead-pipeline/health' || pathname === '/api/lead/health') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify({ status: 'ok', healthy: true, service: 'lead-pipeline' }));
+      return;
+    }
+
+    if (pathname === '/api/web-audit/health' || pathname === '/api/audit/health') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify({ status: 'ok', healthy: true, service: 'web-audit' }));
+      return;
+    }
+
+    // 3. OpenAPI Specifications
+    if (pathname === '/api/openapi.json') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify(OPENAPI_SPEC_MAIN, null, 2));
+      return;
+    }
+
+    if (pathname === '/api/openapi-lead.json') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify(OPENAPI_SPEC_LEAD, null, 2));
+      return;
+    }
+
+    if (pathname === '/api/openapi-audit.json') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      res.end(JSON.stringify(OPENAPI_SPEC_AUDIT, null, 2));
+      return;
+    }
+
+    // 4. API Documentation
+    if (
+      pathname === '/docs/api' ||
+      pathname === '/docs/api.html' ||
+      pathname === '/docs/lead-pipeline' ||
+      pathname === '/docs/web-audit'
+    ) {
+      if (accept.includes('text/markdown') || pathname.endsWith('.md')) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+        res.setHeader('Vary', 'Accept');
+        res.setHeader('x-markdown-tokens', '850');
+        res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
+        res.end(API_DOCS_MARKDOWN);
+        return;
+      }
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Vary', 'Accept');
+      res.end(API_DOCS_HTML);
+      return;
+    }
+
+    // Ignore Vite internal requests, static assets, and images
+    if (
+      pathname.startsWith('/@') ||
+      pathname.startsWith('/node_modules') ||
+      /\.(js|ts|tsx|jsx|css|json|svg|png|jpg|jpeg|webp|ico|woff|woff2)(\?.*)?$/.test(pathname)
+    ) {
+      return next();
+    }
+
+    // 5. Markdown Content Negotiation
+    if (typeof accept === 'string' && accept.includes('text/markdown')) {
+      const { markdown, tokens } = getMarkdownRepresentation(pathname);
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+      res.setHeader('Vary', 'Accept');
+      res.setHeader('x-markdown-tokens', String(tokens));
+      res.setHeader('x-original-tokens', String(ESTIMATED_ORIGINAL_HTML_TOKENS));
+      res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.end(markdown);
+      return;
+    }
+
+    next();
+  };
+
+  return {
+    name: 'vite-api-discovery-negotiation',
+    configureServer(server) {
+      server.middlewares.use(handleNegotiation);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(handleNegotiation);
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile()],
+  plugins: [react(), tailwindcss(), viteSingleFile(), apiDiscoveryAndNegotiationPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

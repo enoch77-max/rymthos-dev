@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node --experimental-strip-types scripts/generate-api-catalog-files.js && tsc && vite build",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types scripts/verify-markdown-negotiation.js && node --experimental-strip-types scripts/verify-api-catalog.js",
+    "test:markdown": "node --experimental-strip-types scripts/verify-markdown-negotiation.js",
+    "test:api-catalog": "node --experimental-strip-types scripts/verify-api-catalog.js"
   },
   "dependencies": {
     "clsx": "^2.1.1",
