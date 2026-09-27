@@ -212,6 +212,23 @@ http
     if (req.method === 'OPTIONS') return json(res, 204, {});
     if (url.pathname === '/health') return json(res, 200, { ok: true });
 
+    if ((req.method === 'GET' || req.method === 'HEAD') && (url.pathname === '/.well-known/api-catalog' || url.pathname === '/.well-known/api-catalog.json')) {
+      const catalogPath = new URL('../../public/.well-known/api-catalog', import.meta.url);
+      try {
+        const content = fs.readFileSync(catalogPath, 'utf8');
+        res.writeHead(200, {
+          'Content-Type': 'application/linkset+json; charset=utf-8',
+          Vary: 'Accept',
+          'Access-Control-Allow-Origin': '*',
+          Link: '</api/openapi.json>; rel="service-desc"; type="application/json", </docs/api>; rel="service-doc"; type="text/html", <https://www.rfc-editor.org/info/rfc9727>; rel="profile"',
+        });
+        if (req.method === 'HEAD') return res.end();
+        return res.end(content);
+      } catch {
+        // fall through
+      }
+    }
+
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/markdown')) {
       const accept = req.headers['accept'] || '';
       if (accept.includes('text/markdown') || url.pathname === '/markdown') {
@@ -221,6 +238,7 @@ http
           res.writeHead(200, {
             'Content-Type': 'text/markdown; charset=utf-8',
             Vary: 'Accept',
+            Link: '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </api/openapi.json>; rel="service-desc"; type="application/json", </llms.txt>; rel="service-doc"; type="text/plain", </index.md>; rel="describedby"; type="text/markdown"',
             'x-markdown-tokens': String(Math.ceil(content.length / 4)),
             'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
             'Access-Control-Allow-Origin': '*',
@@ -231,6 +249,7 @@ http
         }
       }
     }
+
 
     if (req.method === 'GET' && url.pathname === '/digest') {
       const auth = req.headers['authorization'] || '';

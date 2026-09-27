@@ -10,9 +10,20 @@
 
 export const ESTIMATED_ORIGINAL_HTML_TOKENS = 267425; // ~1,069 KB singlefile HTML bundle
 
+/**
+ * RFC 8288 & RFC 9727 Section 3 standard Link response header value for agent discovery.
+ * Includes registered relation types: api-catalog, service-desc, service-doc, describedby.
+ */
+export const LINK_HEADER_VALUE =
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", ' +
+  '</.well-known/api-catalog>; rel="service-desc"; type="application/linkset+json", ' +
+  '</llms.txt>; rel="service-doc"; type="text/plain", ' +
+  '</index.md>; rel="describedby"; type="text/markdown"';
+
 export function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);
 }
+
 
 export const HOME_MARKDOWN = `---
 title: Rymthos Dev — Premium Web & Mobile Development

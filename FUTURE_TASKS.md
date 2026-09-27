@@ -11,6 +11,10 @@ This document tracks all upcoming milestones, architectural enhancements, and do
 - [x] **Markdown for Agents & Content Negotiation**:
   - Implemented HTTP content negotiation for `Accept: text/markdown` across Cloudflare Edge (`functions/_middleware.ts`), Vite dev/preview server, and static endpoints.
   - Deployed `llms.txt`, `llms-full.txt`, `index.md`, and `services.md` adhering to Cloudflare Markdown for Agents & llmstxt.org standards.
+- [x] **Link Response Headers for Agent Discovery (RFC 8288 & RFC 9727)**:
+  - Added HTTP Link headers to homepage and API responses with registered relation types: `api-catalog`, `service-desc`, `service-doc`, and `describedby`.
+  - Published `/.well-known/api-catalog` in RFC 9727 Linkset format and OpenAPI 3.1 descriptors.
+
 - [ ] **Custom Domain Binding & SSL**:
   - Bind `rymthos.dev` and `www.rymthos.dev` to Cloudflare Pages (or hosting provider) with automatic SSL/TLS.
   - Set DNS CNAME/A records.

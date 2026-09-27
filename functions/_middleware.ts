@@ -19,6 +19,7 @@ import {
   LLMS_TXT,
   LLMS_FULL_TXT,
   ESTIMATED_ORIGINAL_HTML_TOKENS,
+  LINK_HEADER_VALUE,
   estimateTokens,
 } from '../src/content/siteMarkdown.ts';
 import {
@@ -194,36 +195,63 @@ export async function onRequest(context: EventContext): Promise<Response> {
   }
 
   // 5. Markdown for Agents Content Negotiation
-  const wantsMarkdown = acceptHeader.includes('text/markdown');
+  const wantsMarkdown =
+    acceptHeader.toLowerCase().includes('text/markdown') ||
+    acceptHeader.toLowerCase().includes('text/x-markdown') ||
+    acceptHeader.toLowerCase().includes('application/markdown') ||
+    pathname.endsWith('.md');
 
   if (wantsMarkdown) {
     let body = HOME_MARKDOWN.trim();
 
-    if (pathname === '/services' || pathname === '/services.html' || pathname === '/services.md') {
+    if (
+      pathname === '/services' ||
+      pathname === '/services.html' ||
+      pathname === '/services.md' ||
+      pathname === '/#/services'
+    ) {
       body = SERVICES_MARKDOWN.trim();
     } else if (pathname === '/llms.txt') {
       body = LLMS_TXT.trim();
     } else if (pathname === '/llms-full.txt') {
       body = LLMS_FULL_TXT.trim();
+    } else if (
+      pathname === '/' ||
+      pathname === '/index.html' ||
+      pathname === '/index.md' ||
+      pathname === ''
+    ) {
+      body = HOME_MARKDOWN.trim();
     }
 
     const markdownTokens = estimateTokens(body);
 
+    const mdHeaders: Record<string, string> = {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      Vary: 'Accept',
+      Link: LINK_HEADER_VALUE,
+      'x-markdown-tokens': String(markdownTokens),
+      'x-original-tokens': String(ESTIMATED_ORIGINAL_HTML_TOKENS),
+      'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+      'Access-Control-Allow-Origin': '*',
+    };
+
+    if (method === 'HEAD') {
+      return new Response(null, {
+        status: 200,
+        headers: mdHeaders,
+      });
+    }
+
     return new Response(body, {
       status: 200,
-      headers: {
-        'Content-Type': 'text/markdown; charset=utf-8',
-        Vary: 'Accept',
-        'x-markdown-tokens': String(markdownTokens),
-        'x-original-tokens': String(ESTIMATED_ORIGINAL_HTML_TOKENS),
-        'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
-        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-        'Access-Control-Allow-Origin': '*',
-      },
+      headers: mdHeaders,
     });
   }
 
-  // 6. Pass through to static assets / SPA with RFC 9727 discovery header
+
+  // 6. Pass through to static assets / SPA with RFC 8288 & RFC 9727 discovery header
   const response = await context.next();
 
   const newHeaders = new Headers(response.headers);
@@ -238,13 +266,25 @@ export async function onRequest(context: EventContext): Promise<Response> {
     newHeaders.set('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
   }
 
-  // Advertise API Catalog on HTML responses
+  // Advertise machine-readable discovery links per RFC 8288 & RFC 9727
   const existingLink = newHeaders.get('Link');
-  const catalogLink = '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"';
+  const agentLinks = [
+    '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+    '</api/openapi.json>; rel="service-desc"; type="application/json"',
+    '</llms.txt>; rel="service-doc"; type="text/plain"',
+    '</index.md>; rel="describedby"; type="text/markdown"',
+  ];
+
   if (!existingLink) {
-    newHeaders.set('Link', catalogLink);
-  } else if (!existingLink.includes('api-catalog')) {
-    newHeaders.set('Link', `${existingLink}, ${catalogLink}`);
+    newHeaders.set('Link', agentLinks.join(', '));
+  } else {
+    const toAdd = agentLinks.filter((l) => {
+      const relMatch = l.match(/rel="([^"]+)"/);
+      return relMatch ? !existingLink.includes(`rel="${relMatch[1]}"`) : true;
+    });
+    if (toAdd.length > 0) {
+      newHeaders.set('Link', `${existingLink}, ${toAdd.join(', ')}`);
+    }
   }
 
   return new Response(response.body, {
@@ -253,3 +293,4 @@ export async function onRequest(context: EventContext): Promise<Response> {
     headers: newHeaders,
   });
 }
+

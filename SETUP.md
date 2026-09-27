@@ -151,3 +151,42 @@ Rymthos Dev implements the official **Markdown for Agents** specification and **
        -d '{"url": "https://rymthos.dev"}'
      ```
      Confirm `checks.contentAccessibility.markdownNegotiation.status` is `"pass"`.
+
+---
+
+## Step 7 — Implement Link Response Headers for Agent Discovery (RFC 8288 & RFC 9727)
+
+Rymthos Dev advertises its machine-readable endpoints via standard HTTP `Link` response headers per **RFC 8288** (Web Linking) and **RFC 9727 Section 3** (The api-catalog Link Relation):
+
+1. **Header Format**:
+   ```http
+   Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </api/openapi.json>; rel="service-desc"; type="application/json", </llms.txt>; rel="service-doc"; type="text/plain", </index.md>; rel="describedby"; type="text/markdown"
+   ```
+
+2. **Registered Relation Types Covered**:
+   - `api-catalog`: Points to `/.well-known/api-catalog` (RFC 9727 Linkset API directory).
+   - `service-desc`: Points to `/api/openapi.json` (OpenAPI 3.1 technical API description).
+   - `service-doc`: Points to `/llms.txt` (RFC 8631 documentation for AI agents).
+   - `describedby`: Points to `/index.md` (Pure Markdown representation of the page).
+
+3. **Cloudflare Deployment Options**:
+   - **Zero-Config (Cloudflare Pages)**: Handled automatically by `functions/_middleware.ts` for all homepage and API responses.
+   - **Alternative (Cloudflare Transform Rules)**: If proxying another server, you can add this header at the Cloudflare edge:
+     - In Cloudflare Dashboard → **Rules** → **Transform Rules** → **Modify Response Header**.
+     - Set condition: When incoming request matches `http.request.uri.path eq "/"`.
+     - Action: Set static header `Link` with the value above.
+
+4. **Validation**:
+   - **Inspect Response Headers via CLI**:
+     ```bash
+     curl -I https://rymthos.dev/
+     ```
+     Verify that the `Link:` header includes `rel="api-catalog"`, `rel="service-desc"`, `rel="service-doc"`, and `rel="describedby"`.
+   - **Agent Scanner Check**:
+     ```bash
+     curl -X POST https://isitagentready.com/api/scan \
+       -H "Content-Type: application/json" \
+       -d '{"url": "https://rymthos.dev"}'
+     ```
+     Confirm `checks.discoverability.linkHeaders.status` is `"pass"`.
+

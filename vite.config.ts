@@ -7,7 +7,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import {
   getMarkdownRepresentation,
   ESTIMATED_ORIGINAL_HTML_TOKENS,
+  LINK_HEADER_VALUE,
 } from './src/content/siteMarkdown';
+
 import {
   API_CATALOG,
   OPENAPI_SPEC_MAIN,
@@ -183,15 +185,34 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
       res.statusCode = 200;
       res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
       res.setHeader('Vary', 'Accept');
+      res.setHeader('Link', LINK_HEADER_VALUE);
       res.setHeader('x-markdown-tokens', String(tokens));
       res.setHeader('x-original-tokens', String(ESTIMATED_ORIGINAL_HTML_TOKENS));
       res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
       res.setHeader('Access-Control-Allow-Origin', '*');
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
       res.end(markdown);
       return;
     }
 
+    // 6. Homepage & HTML Agent Discovery Headers (RFC 8288 & RFC 9727)
+    if (pathname === '/' || pathname === '/index.html' || pathname === '' || !pathname.includes('.')) {
+      res.setHeader('Link', LINK_HEADER_VALUE);
+      res.setHeader('Vary', 'Accept');
+      res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
+      if (method === 'HEAD') {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end();
+        return;
+      }
+    }
+
     next();
+
   };
 
   return {
