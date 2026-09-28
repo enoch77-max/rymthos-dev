@@ -365,7 +365,7 @@ export default function AuditBand() {
   };
 
   return (
-    <section id="audit" className="relative bg-ink text-paper overflow-hidden py-24 lg:py-32">
+    <section id="audit" className="relative w-full max-w-full bg-ink text-paper overflow-hidden py-24 lg:py-32">
       {/* Background radial glow */}
       <div className="absolute -left-28 top-0 w-[420px] h-[420px] bg-verm/15 rounded-full blur-[140px]" />
       <div className="absolute -right-28 bottom-0 w-[420px] h-[420px] bg-lime/10 rounded-full blur-[140px]" />
@@ -373,9 +373,9 @@ export default function AuditBand() {
       <div className="relative max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="mb-12">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div className="flex items-center gap-2.5 t-label text-lime">
-              <SearchCheck className="w-4 h-4" />
-              LIVE SYSTEM DIAGNOSTICS &middot; PLAIN LANGUAGE &middot; ZERO TECH JARGON
+            <div className="flex flex-wrap items-center gap-2.5 t-label text-lime min-w-0">
+              <SearchCheck className="w-4 h-4 shrink-0" />
+              <span>LIVE SYSTEM DIAGNOSTICS &middot; PLAIN LANGUAGE &middot; ZERO TECH JARGON</span>
             </div>
 
             {/* Quota HUD Badge */}
@@ -542,12 +542,12 @@ export default function AuditBand() {
             animate={{ opacity: 1, scale: 1 }}
             className="border-2 border-lime/40 bg-card/5 p-8 lg:p-12 max-w-4xl font-mono text-sm relative overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-paper/10 pb-4 mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper/10 pb-4 mb-6">
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-verm pulse-dot" />
                 <span className="t-display text-lg text-paper">RYMTHOS DIAGNOSTIC ENGINE v2.5</span>
               </div>
-              <span className="t-label text-lime">TARGET: {cleanHost}</span>
+              <span className="t-label text-lime truncate max-w-full">TARGET: {cleanHost}</span>
             </div>
 
             <div className="space-y-3 mb-8">
@@ -620,9 +620,9 @@ export default function AuditBand() {
                     </span>
                   )}
                 </div>
-                <h3 className="t-display text-3xl lg:text-4xl flex items-center gap-3">
-                  <Globe className="w-6 h-6 text-verm" />
-                  {report.domain}
+                <h3 className="t-display text-2xl sm:text-3xl lg:text-4xl flex items-center gap-3 min-w-0 break-all">
+                  <Globe className="w-6 h-6 text-verm shrink-0" />
+                  <span className="truncate">{report.domain}</span>
                 </h3>
               </div>
 

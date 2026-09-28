@@ -371,12 +371,12 @@ export default function WhyUs() {
     <section
       id="why-us"
       ref={ref}
-      className="relative py-24 lg:py-32 bg-paper-2 border-y-2 border-ink overflow-hidden"
+      className="relative py-24 lg:py-32 bg-paper-2 border-y-2 border-ink overflow-hidden w-full max-w-full"
     >
       <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-10">
           <div className="t-label text-verm mb-4">(03) · HARD TRUTHS</div>
-          <h2 className="t-display text-4xl md:text-6xl lg:text-7xl text-ink leading-[0.95]">
+          <h2 className="t-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-ink leading-[0.95]">
             Same earbuds.
             <br />
             Two <span className="text-verm">fates.</span>
@@ -393,7 +393,7 @@ export default function WhyUs() {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          className="relative mx-auto border-2 border-ink hard-shadow cursor-ew-resize touch-none select-none overflow-hidden"
+          className="relative mx-auto border-2 border-ink hard-shadow cursor-ew-resize touch-none select-none overflow-hidden w-full max-w-full contain-paint"
           style={{
             height: width ? (width * STAGE_H) / STAGE_W : undefined,
             aspectRatio: width ? undefined : `${STAGE_W} / ${STAGE_H}`,
@@ -440,7 +440,7 @@ export default function WhyUs() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 lg:gap-8 mt-8 max-w-3xl mx-auto">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-8 mt-8 max-w-3xl mx-auto">
           {[
             { label: 'First paint', from: '8.4s', to: <Count to={1.1} decimals={1} suffix="s" /> },
             { label: 'Mobile score', from: '38', to: <Count to={98} /> },
@@ -451,14 +451,14 @@ export default function WhyUs() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.35 + i * 0.08, ease: [0.23, 1, 0.32, 1] }}
-              className="border-l-2 border-ink pl-3 lg:pl-5"
+              className="border-l-2 border-ink pl-2 sm:pl-3 lg:pl-5 min-w-0"
             >
-              <div className="t-label text-mut-2 mb-1.5">{m.label}</div>
-              <div className="flex items-baseline gap-2">
-                <span className="text-mut line-through decoration-red-400/60 text-sm font-bold">
+              <div className="t-label text-mut-2 mb-1 text-[9px] sm:text-[10px] truncate">{m.label}</div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                <span className="text-mut line-through decoration-red-400/60 text-xs sm:text-sm font-bold">
                   {m.from}
                 </span>
-                <span className="t-display text-2xl lg:text-4xl text-emerald-600">{m.to}</span>
+                <span className="t-display text-xl sm:text-2xl lg:text-4xl text-emerald-600">{m.to}</span>
               </div>
             </motion.div>
           ))}

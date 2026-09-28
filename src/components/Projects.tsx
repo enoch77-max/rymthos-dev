@@ -12,11 +12,11 @@ import {
   Menu,
   Minimize2,
   Braces,
-  Compass,
   Terminal,
   Layers,
 } from 'lucide-react';
 import BrandIcon from './BrandIcon';
+import salahCompanionPreview from '../assets/salah-companion-preview.png';
 
 /* Faithful replica of 100toolcrate.com (the live site blocks iframe embedding) */
 function ToolCratePreview() {
@@ -133,60 +133,21 @@ function ToolCratePreview() {
 }
 
 function SalahCompanionPreview() {
-  const prayers = [
-    { name: 'Fajr', time: '04:32' },
-    { name: 'Dhuhr', time: '12:02' },
-    { name: 'Asr', time: '15:28', active: true },
-    { name: 'Maghrib', time: '18:14' },
-    { name: 'Isha', time: '19:30' },
-  ];
   return (
-    <div className="h-[210px] bg-[#070e17] text-white p-4 flex flex-col justify-between font-sans select-none overflow-hidden">
-      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-bold tracking-tight text-white">Salah Companion</span>
-          <span className="text-[9px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono">
-            FLUTTER
-          </span>
-        </div>
-        <span className="text-[10px] text-white/50 font-mono">Dhaka · Qibla 282° NW</span>
-      </div>
-
-      <div className="grid grid-cols-12 gap-3 items-center my-auto">
-        <div className="col-span-7 bg-white/[0.04] border border-white/10 p-3 rounded-lg">
-          <div className="text-[9px] text-white/50 uppercase tracking-widest font-mono mb-1">
-            Upcoming Prayer
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-xl font-black text-emerald-400">Asr</span>
-            <span className="text-xs text-white/70 font-mono">in 01h 14m</span>
-          </div>
-          <div className="text-[10px] text-white/60 mt-1 font-mono">Next: Maghrib at 18:14</div>
-        </div>
-
-        <div className="col-span-5 bg-white/[0.04] border border-white/10 p-2.5 rounded-lg flex flex-col items-center text-center">
-          <Compass className="w-6 h-6 text-cyan-400 animate-spin-slow mb-1" />
-          <span className="text-[10px] font-bold text-white">282° NW</span>
-          <span className="text-[8px] text-white/40 font-mono">Kaaba: 4,821 km</span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-5 gap-1.5 pt-2 border-t border-white/10">
-        {prayers.map((pr) => (
-          <div
-            key={pr.name}
-            className={`p-1.5 rounded text-center border ${
-              pr.active
-                ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300'
-                : 'bg-white/[0.02] border-white/5 text-white/60'
-            }`}
-          >
-            <div className="text-[8px] font-mono uppercase">{pr.name}</div>
-            <div className="text-[10px] font-bold mt-0.5">{pr.time}</div>
-          </div>
-        ))}
-      </div>
+    <div className="relative w-full h-full bg-[#131314] flex items-center justify-center overflow-hidden select-none">
+      <img
+        src={salahCompanionPreview}
+        alt="Salah Companion Early Access on Google Play"
+        className="w-full h-full object-contain"
+        loading="lazy"
+        decoding="async"
+        onError={(e) => {
+          const t = e.currentTarget;
+          if (t.src !== '/salah-companion-preview.png') {
+            t.src = '/salah-companion-preview.png';
+          }
+        }}
+      />
     </div>
   );
 }
@@ -372,12 +333,12 @@ export default function Projects() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="relative py-28 lg:py-36">
+    <section id="projects" className="relative py-28 lg:py-36 w-full max-w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
           <div>
             <div className="t-label text-verm mb-5">(05) · SELECTED WORK</div>
-            <h2 className="t-display text-6xl lg:text-8xl text-ink">
+            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
               Proof,
               <br />
               not promises.
@@ -435,7 +396,7 @@ export default function Projects() {
                       <ToolCratePreview />
                     </div>
                   ) : p.num === '02' ? (
-                    <div className="relative h-[210px] overflow-hidden">
+                    <div className="relative h-[248px] overflow-hidden bg-[#131314]">
                       <SalahCompanionPreview />
                     </div>
                   ) : p.num === '03' ? (

@@ -63,12 +63,12 @@ const go = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior
 
 export default function Outcomes() {
   return (
-    <section id="outcomes" className="relative py-28 lg:py-36">
+    <section id="outcomes" className="relative py-28 lg:py-36 w-full max-w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-8 mb-14 items-end">
           <div className="lg:col-span-7">
             <div className="t-label text-verm mb-5">(02) · OUTCOMES</div>
-            <h2 className="t-display text-6xl lg:text-8xl text-ink">
+            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
               Before us.
               <br />
               <span className="text-verm">After us.</span>

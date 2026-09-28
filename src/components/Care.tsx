@@ -79,12 +79,12 @@ export default function Care({
   onContact: () => void;
 }) {
   return (
-    <section id="care" className="relative py-28 lg:py-36">
+    <section id="care" className="relative py-28 lg:py-36 w-full max-w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-8 mb-14 items-end">
           <div className="lg:col-span-7">
             <div className="t-label text-verm mb-5">(10) · AFTER LAUNCH</div>
-            <h2 className="t-display text-6xl lg:text-8xl text-ink">
+            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
               Launch day is
               <br />
               <span className="text-verm">day one.</span>

@@ -47,7 +47,7 @@ export default function Hero() {
   const word = WORDS[idx];
 
   return (
-    <section id="home" className="relative min-h-[100svh] overflow-hidden grid-paper pt-16">
+    <section id="home" className="relative min-h-[100svh] w-full max-w-full overflow-hidden grid-paper pt-16">
       <div className="absolute top-28 right-5 lg:right-10 t-label text-mut-2 hidden lg:block [writing-mode:vertical-rl]">
         RYMTHOS<span className="text-verm">®</span>DEV · EST. 2024
       </div>
@@ -66,13 +66,25 @@ export default function Hero() {
               <span className="t-label text-mut">Web · Mobile (Flutter/RN/Kotlin) · Full-Stack Backend</span>
             </motion.div>
 
-            <h1 className="t-display text-[14vw] sm:text-7xl md:text-8xl xl:text-[7.4rem] text-ink">
+            <h1 className="t-display text-[clamp(2.1rem,9.5vw,7.4rem)] sm:text-7xl md:text-8xl xl:text-[7.4rem] text-ink">
               <span className="block">
                 <Reveal delay={0.15}>We build</Reveal>
               </span>
-              <span className="relative block h-[1em] overflow-hidden" style={{ perspective: 700 }}>
+              <span
+                className="relative block h-[1em] w-full max-w-full overflow-hidden contain-paint"
+                style={{ perspective: 700 }}
+              >
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span key={idx} className="flex leading-[1]">
+                  <motion.span
+                    key={idx}
+                    className={`flex leading-[1] ${
+                      word.length > 13
+                        ? 'text-[clamp(1.6rem,7.2vw,7.4rem)]'
+                        : word.length > 9
+                          ? 'text-[clamp(1.9rem,8.5vw,7.4rem)]'
+                          : ''
+                    }`}
+                  >
                     {word.split('').map((ch, i) => (
                       <motion.span
                         key={i}

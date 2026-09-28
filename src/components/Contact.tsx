@@ -194,11 +194,11 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
   const label = 't-label text-mut block mb-2';
 
   return (
-    <section id="contact" className="relative py-28 lg:py-36 bg-paper-2 border-t-2 border-ink">
+    <section id="contact" className="relative py-28 lg:py-36 bg-paper-2 border-t-2 border-ink w-full max-w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="mb-16">
           <div className="t-label text-verm mb-5">(12) · CONTACT</div>
-          <h2 className="t-display text-6xl lg:text-9xl text-ink">
+          <h2 className="t-display text-4xl sm:text-6xl lg:text-9xl text-ink">
             Let's make
             <br />
             something <span className="text-verm">worth shipping.</span>

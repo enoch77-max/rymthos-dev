@@ -85,11 +85,11 @@ export default function Assurance() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="assurance" className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink">
+    <section id="assurance" className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink w-full max-w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="mb-14">
           <div className="t-label text-verm mb-5">(11) · NO SURPRISES</div>
-          <h2 className="t-display text-6xl lg:text-8xl text-ink">
+          <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
             Easy to start.
             <br />
             <span className="text-verm">Easier to stay.</span>

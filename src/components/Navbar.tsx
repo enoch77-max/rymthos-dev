@@ -102,15 +102,17 @@ export default function Navbar({
     <>
       {/* status strip */}
       <div className="fixed top-0 left-0 right-0 z-[70] bg-ink text-paper">
-        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 h-8 flex items-center justify-between">
-          <div className="flex items-center gap-4 overflow-hidden">
-            <span className="t-label text-paper/50 hidden sm:block">SYS.STATUS</span>
-            <span className="flex items-center gap-1.5 t-label text-paper">
-              <span className="w-1.5 h-1.5 rounded-full bg-lime pulse-dot" />
-              Global sprint slots open · {quarter}
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 h-8 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-4 overflow-hidden min-w-0">
+            <span className="t-label text-paper/50 hidden sm:block shrink-0">SYS.STATUS</span>
+            <span className="flex items-center gap-1.5 t-label text-paper truncate min-w-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime pulse-dot shrink-0" />
+              <span className="truncate">Global sprint slots open · {quarter}</span>
             </span>
           </div>
-          <span className="t-label text-paper/60 tabular">{time} UTC · Worldwide</span>
+          <span className="t-label text-paper/60 tabular shrink-0 text-right">
+            <span className="hidden sm:inline">{time} UTC · </span>Worldwide
+          </span>
         </div>
       </div>
 

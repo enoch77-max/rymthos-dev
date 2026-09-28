@@ -126,7 +126,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-paper text-ink noise overflow-x-clip">
+      <div className="relative min-h-screen w-full max-w-full bg-paper text-ink noise overflow-x-hidden">
         <a
           href="#home"
           className="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-4 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"

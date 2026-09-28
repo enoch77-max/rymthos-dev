@@ -26,7 +26,7 @@ export default function CallToAction() {
     document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section className="relative bg-ink text-paper overflow-hidden">
+    <section className="relative bg-ink text-paper overflow-hidden w-full max-w-full">
       {/* diagonal accent stripes */}
       <div
         className="absolute -top-24 -right-24 w-[420px] h-[420px] rotate-12 opacity-[0.07]"
@@ -43,7 +43,7 @@ export default function CallToAction() {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 items-end">
-          <h2 className="lg:col-span-8 t-display text-6xl md:text-7xl lg:text-[7rem] leading-[0.92]">
+          <h2 className="lg:col-span-8 t-display text-4xl sm:text-6xl md:text-7xl lg:text-[7rem] leading-[0.92]">
             Tell us your vision.
             <br />
             <span className="text-lime">Watch it get real.</span>

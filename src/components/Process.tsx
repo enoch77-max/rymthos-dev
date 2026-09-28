@@ -93,14 +93,14 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink overflow-hidden"
+      className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink overflow-hidden w-full max-w-full"
     >
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
           <div>
             <div className="t-label text-verm mb-4">(04) · HOW WE WORK</div>
-            <h2 className="t-display text-5xl sm:text-7xl lg:text-8xl text-ink leading-[0.95]">
+            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink leading-[0.95]">
               Built from scratch.
               <br />
               <span className="text-verm">Completely for you.</span>

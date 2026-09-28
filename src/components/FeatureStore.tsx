@@ -365,7 +365,7 @@ export default function FeatureStore({
   const integrations = getIntegrations(currency);
 
   return (
-    <section id="addons" className="relative py-28 lg:py-36 bg-ink text-paper overflow-hidden">
+    <section id="addons" className="relative py-28 lg:py-36 bg-ink text-paper overflow-hidden w-full max-w-full">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
@@ -378,7 +378,7 @@ export default function FeatureStore({
         <div className="grid lg:grid-cols-12 gap-8 mb-14 items-end">
           <div className="lg:col-span-7">
             <div className="t-label text-verm mb-5">(09) · ADD-ONS, IN THE OPEN</div>
-            <h2 className="t-display text-6xl lg:text-8xl">
+            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl">
               The feature
               <br />
               <span className="text-lime">store.</span>

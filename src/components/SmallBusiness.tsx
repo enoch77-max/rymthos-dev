@@ -101,7 +101,7 @@ export default function SmallBusiness({
   )}`;
 
   return (
-    <section id="offer" className="relative py-24 lg:py-32 overflow-hidden bg-paper-2 border-y-2 border-ink">
+    <section id="offer" className="relative w-full max-w-full py-24 lg:py-32 overflow-hidden bg-paper-2 border-y-2 border-ink">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         {/* Top Eyebrow Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-ink">
@@ -269,8 +269,8 @@ export default function SmallBusiness({
                 <div className="t-bangla-display text-xs text-paper/70 font-semibold mb-1">
                   ওয়েবসাইট ডেভেলপমেন্ট ফি
                 </div>
-                <div className="flex items-baseline gap-3">
-                  <span className="t-bangla-display text-4xl sm:text-5xl lg:text-6xl text-lime font-extrabold tracking-tight">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="t-bangla-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-lime font-extrabold tracking-tight">
                     Starts with ৳5,000
                   </span>
                   <span className="t-mono text-paper/40 line-through text-lg">

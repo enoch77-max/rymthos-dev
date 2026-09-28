@@ -198,12 +198,12 @@ export default function Pricing({
   const go = () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="pricing" className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink">
+    <section id="pricing" className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink w-full max-w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
             <div className="t-label text-verm mb-5">(07) · PRICING</div>
-            <h2 className="t-display text-6xl lg:text-8xl text-ink">
+            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
               Agency craft.
               <br />
               <span className="text-verm">Startup price.</span>
@@ -387,11 +387,11 @@ export default function Pricing({
             {compare.map(([who, price, time], i) => (
               <div
                 key={who}
-                className={`grid grid-cols-3 px-3 sm:px-6 py-3.5 sm:py-4 items-center text-xs sm:text-sm ${i === 3 ? 'bg-ink text-paper' : ''}`}
+                className={`grid grid-cols-3 px-3 sm:px-6 py-3.5 sm:py-4 items-center text-xs sm:text-sm gap-2 ${i === 3 ? 'bg-ink text-paper' : ''}`}
               >
-                <span className={`font-semibold ${i === 3 ? 'text-verm' : 'text-ink'}`}>{who}</span>
-                <span className={i === 3 ? 'text-paper' : 'text-mut'}>{price}</span>
-                <span className={`text-right ${i === 3 ? 'text-paper' : 'text-mut'}`}>{time}</span>
+                <span className={`font-semibold break-words min-w-0 ${i === 3 ? 'text-verm' : 'text-ink'}`}>{who}</span>
+                <span className={`break-words min-w-0 ${i === 3 ? 'text-paper' : 'text-mut'}`}>{price}</span>
+                <span className={`text-right break-words min-w-0 ${i === 3 ? 'text-paper' : 'text-mut'}`}>{time}</span>
               </div>
             ))}
           </div>

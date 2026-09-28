@@ -4,7 +4,7 @@ import { localLogos, globalLogos, PaymentLogo } from './PaymentLogo';
 function LogoRow({ logos, reverse = false }: { logos: PaymentLogo[]; reverse?: boolean }) {
   const doubled = [...logos, ...logos];
   return (
-    <div className="marquee-pause relative overflow-hidden py-6">
+    <div className="marquee-pause relative w-full max-w-full overflow-hidden py-6 contain-paint">
       <div
         className={`flex w-max items-center ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}
       >
@@ -26,12 +26,12 @@ function LogoRow({ logos, reverse = false }: { logos: PaymentLogo[]; reverse?: b
 
 export default function Payments() {
   return (
-    <section id="payments" className="relative py-28 lg:py-36 overflow-hidden">
+    <section id="payments" className="relative py-28 lg:py-36 overflow-hidden w-full max-w-full">
       <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-8">
             <div className="t-label text-verm mb-5">(06) · PAYMENT RAILS</div>
-            <h2 className="t-display text-5xl md:text-7xl lg:text-8xl text-ink leading-[0.95]">
+            <h2 className="t-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-ink leading-[0.95]">
               Wherever they pay,
               <br />
               <span className="text-verm">you get paid.</span>
