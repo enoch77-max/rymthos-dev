@@ -56,6 +56,15 @@ export async function onRequest(context: EventContext): Promise<Response> {
     });
   }
 
+  // Canonical Sitemap Redirects for common auto-discovery probes (eliminates soft-404)
+  if (
+    pathname === '/sitemap_index.xml' ||
+    pathname === '/wp-sitemap.xml' ||
+    pathname === '/sitemap.txt'
+  ) {
+    return Response.redirect(new URL('/sitemap.xml', request.url).toString(), 301);
+  }
+
   // 1. RFC 9727 API Catalog endpoint
   if (pathname === '/.well-known/api-catalog' || pathname === '/.well-known/api-catalog.json') {
     const catalogHeaders: Record<string, string> = {
@@ -284,6 +293,27 @@ export async function onRequest(context: EventContext): Promise<Response> {
     });
     if (toAdd.length > 0) {
       newHeaders.set('Link', `${existingLink}, ${toAdd.join(', ')}`);
+    }
+  }
+
+  // Rewrite SEO metadata on edge if serving HTML for /services
+  if (pathname === '/services' || pathname === '/services.html') {
+    const contentType = response.headers.get('Content-Type') || '';
+    if (contentType.includes('text/html')) {
+      let html = await response.text();
+      html = html.replace(
+        /<title>.*?<\/title>/i,
+        '<title>Services &amp; Architecture Solutions — Rymthos Dev</title>'
+      );
+      html = html.replace(
+        /<link rel="canonical" href="https:\/\/rymthos\.dev\/" \/>/i,
+        '<link rel="canonical" href="https://rymthos.dev/services" />'
+      );
+      return new Response(html, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: newHeaders,
+      });
     }
   }
 

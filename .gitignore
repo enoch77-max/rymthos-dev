@@ -24,6 +24,7 @@ planning/
 
 # AI Agent Workspaces & Local Skills
 .agents/
+.beyondseo-*/
 
 # Logs
 npm-debug.log*

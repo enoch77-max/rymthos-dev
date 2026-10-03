@@ -2,10 +2,11 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-# Machine-Readable Markdown & LLM Documentation (Markdown for Agents & llmstxt.org)
+# Canonical XML Sitemap
+Sitemap: https://rymthos.dev/sitemap.xml
+
+# Machine-Readable Markdown & LLM Documentation (RFC 8288 & llmstxt.org)
 # Direct access: https://rymthos.dev/llms.txt | https://rymthos.dev/index.md | https://rymthos.dev/services.md
 # Content Negotiation: Send "Accept: text/markdown" to receive pure markdown on any URL.
 # RFC 9727 API Catalog: https://rymthos.dev/.well-known/api-catalog
 # OpenAPI 3.1 Specification: https://rymthos.dev/api/openapi.json
-
-Sitemap: https://rymthos.dev/sitemap.xml
