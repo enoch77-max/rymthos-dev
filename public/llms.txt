@@ -1,23 +1,25 @@
 # Rymthos Dev
-> Bespoke web applications, full-stack backends, and mobile apps in Flutter, React Native, and Android Kotlin. Engineered from scratch to convert.
+> Bespoke mobile applications in Android Kotlin and Flutter, full-stack backends, and custom web applications. Engineered from scratch to convert.
 
 Founded by Md. Billal Hossain. Zero bloated templates, zero generic AI-slop, and production-grade security with strict PostgreSQL Row-Level Security.
 
 ## Documentation & Machine-Readable Resources
 
 - [Home Page Overview](https://rymthos.dev/index.md): Complete summary of Rymthos Dev positioning, services, transparent flat-rate pricing, guarantees, and contact channels.
-- [Services Catalog](https://rymthos.dev/services.md): Full breakdown of all 10 engineering services, starting prices in USD and BDT, tech stacks, deliverables, and available add-ons.
+- [Services Catalog](https://rymthos.dev/services.md): Full breakdown of all 11 engineering services, starting prices in USD and BDT, tech stacks, deliverables, and available add-ons.
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Comprehensive consolidated text documentation for LLMs requiring total site context.
 
-## Core Capabilities
+## Core Capabilities & Specializations
 
-- **Custom Web & SaaS**: React 19, Next.js, TypeScript, Tailwind CSS, Vite (<1.2s FCP, 95+ PageSpeed)
-- **Mobile Apps**: Flutter, React Native, Kotlin (60fps, offline-first SQLite cache, App Store & Google Play publishing)
-- **Headless E-Commerce**: Next.js, Stripe, bKash, Nagad, courier API integration, tokenized checkout
-- **Cloud Restaurant POS**: Turnkey waiter web app, thermal ESC/POS wireless printing, 5-min self setup
-- **Backend & Cloud**: Supabase PostgreSQL, strict Row-Level Security, PgBouncer pooling, Redis caching
-- **AI Systems & Agents**: Voice AI receptionists, private RAG knowledge hubs with page citations, multimodal vision document OCR, and self-hosted n8n workflows
-- **Security & Audits**: 100% local adversarial red-team audits (Strix CLI), secret leak patching, legacy WordPress rescue
+- **Native Android Applications (Priority #1)**: Pure Kotlin, Jetpack Compose, Room database, Coroutines, WorkManager, Material 3 (60fps guaranteed, sub-80ms startup, zero background battery waste, Google Play 14-day closed testing setup).
+- **Cross-Platform Mobile Apps (Priority #2)**: Flutter & Dart, Riverpod, offline-first SQLite cache, Firebase, turnkey App Store & Google Play submission from a single codebase.
+- **Specialized Calculation Engines & Utilities**: Offline mathematical & astronomical calculation engines (e.g. Salah Companion offline prayer & Qibla algorithms with zero analytics tracking).
+- **Client-Side High-Speed Web Tools**: High-utility developer tools with instant browser execution and zero data logging (e.g. 100ToolCrate suite of 100+ utilities).
+- **Cloud Restaurant & Retail POS**: Turnkey waiter web ordering with automatic ESC/POS thermal printer wireless bridges and 5-min self-setup.
+- **Headless E-Commerce**: Next.js, Stripe, bKash, Nagad, courier API integration, sub-second tokenized checkout.
+- **Backend & Cloud Architecture**: Supabase PostgreSQL, strict Row-Level Security (RLS), PgBouncer connection pooling, sub-5ms Redis caching.
+- **Autonomous AI Systems & Agents**: Low-latency phone receptionists (Twilio, Vapi), private enterprise RAG with verified page citations, multimodal vision OCR, and self-hosted n8n workflows.
+- **Security Hardening & Legacy Rescue**: 100% local adversarial red-team audits (Strix CLI), secret leak patching, and zero-downtime migration from legacy WordPress/PHP.
 
 ## Pricing Overview
 

@@ -6,59 +6,59 @@ import BrandIcon from './BrandIcon';
 const services = [
   {
     num: '01',
-    title: 'Custom Websites',
-    tag: 'WEB',
-    desc: 'Hand-coded landing pages, marketing sites, and brand hubs. Engineered for speed, built for search, designed to close. Every pixel earns its place.',
-    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind'],
-    points: ['Sub-2s load times', 'SEO-ready structure', 'CMS on request'],
+    title: 'Native Android Apps',
+    tag: 'ANDROID',
+    desc: 'Pure Kotlin and modern Jetpack Compose. No clunky web wrappers or mysterious battery drain. We build apps that feel instant, work offline with Room database, and sail through Google Play’s review hurdles without a hitch.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Room DB', 'Coroutines'],
+    points: ['Silky 60fps native UI', 'Offline Room database', 'Google Play compliance'],
   },
   {
     num: '02',
-    title: 'E-Commerce',
-    tag: 'SHOP',
-    desc: 'Storefronts engineered to sell: secure checkout, live inventory, order flows, and an admin you\u2019ll actually enjoy. Your best salesperson, on duty 24/7.',
-    stack: ['Next.js', 'Stripe', 'PostgreSQL', 'Shopify'],
-    points: ['Stripe & PayPal', 'Admin dashboard', 'Conversion-tested flows'],
+    title: 'Cross-Platform Mobile',
+    tag: 'FLUTTER',
+    desc: 'One codebase for both iOS and Android that actually looks and feels like a real native app. Powered by Flutter and Dart, with offline SQLite caching, snappy animations, and turnkey store publishing.',
+    stack: ['Flutter', 'Dart', 'Riverpod', 'SQLite'],
+    points: ['iOS & Android in one codebase', 'Instant startup under 100ms', 'App Store & Play Store ready'],
   },
   {
     num: '03',
-    title: 'Mobile Apps',
-    tag: 'APP',
-    desc: 'Cross-platform apps in Flutter and React Native, plus high-performance Android Native in Kotlin. Published to Apple & Google Play stores with push, offline mode, and buttery 60fps interactions.',
-    stack: ['Flutter', 'React Native', 'Kotlin', 'Firebase'],
-    points: ['App Store publishing', 'Push & offline storage', '60fps native interactions'],
+    title: 'Custom Websites & SaaS',
+    tag: 'WEB',
+    desc: 'Hand-coded web applications, marketing hubs, and SaaS MVPs. Built with React 19 and Next.js for sub-second speeds. We strip out template bloat so every single page is designed to turn visitors into paying clients.',
+    stack: ['React 19', 'Next.js', 'TypeScript', 'Tailwind'],
+    points: ['Sub-1.2s page loads', 'Clean SEO architecture', 'Full source code ownership'],
   },
   {
     num: '04',
-    title: 'Full-Stack & Backend',
-    tag: 'FULLSTACK',
-    desc: 'Dashboards, SaaS platforms, and secure backend architectures. PostgreSQL/Supabase database setup via MCP, strict Row-Level Security (RLS), custom REST & GraphQL APIs, and zero client secret leaks.',
-    stack: ['React', 'Node.js', 'PostgreSQL', 'GraphQL', 'Express'],
-    points: ['PostgreSQL & RLS setup', 'MCP-driven backend architecture', 'Zero client secret leaks'],
+    title: 'Full-Stack & Cloud Architecture',
+    tag: 'BACKEND',
+    desc: 'Solid, resilient backends that don’t fall over when traffic spikes. PostgreSQL databases locked down with Row-Level Security (RLS), Supabase Edge Functions, and clean APIs where secrets never leak to the browser.',
+    stack: ['PostgreSQL', 'Supabase', 'Node.js', 'FastAPI'],
+    points: ['Row-Level Security (RLS)', 'Zero client secret leaks', 'Fast REST & GraphQL APIs'],
   },
   {
     num: '05',
-    title: 'UI / UX Design',
-    tag: 'DESIGN',
-    desc: 'Interfaces that guide the eye and close the deal. Flows backed by research, polished down to the last micro-interaction.',
-    stack: ['Figma', 'Framer'],
-    points: ['Design systems', 'Interactive prototypes', 'Brand language'],
+    title: 'E-Commerce & Retail POS',
+    tag: 'COMMERCE',
+    desc: 'High-speed checkouts that don’t lose customers at the payment step. We hook up global rails like Stripe and PayPal alongside local gateways like bKash and Nagad, complete with turnkey cloud thermal printing for physical stores.',
+    stack: ['Next.js', 'Stripe', 'bKash/Nagad', 'ESC/POS'],
+    points: ['Zero platform revenue cuts', 'Turnkey thermal printing', 'Automated stock management'],
   },
   {
     num: '06',
-    title: 'Security & Care',
-    tag: 'OPS',
-    desc: 'Enterprise hardening: SSL, encrypted data, automated backups, round-the-clock monitoring. You sleep; your uptime doesn\u2019t.',
-    stack: ['AWS', 'Docker', 'Redis'],
-    points: ['Bank-grade SSL', 'Automated backups', '24/7 monitoring'],
+    title: 'Autonomous AI Systems',
+    tag: 'AI',
+    desc: 'Practical AI that actually saves you time and closes deals. Smart voice receptionists for your phone line, private document search (RAG) that cites exact pages, and automated lead triage bots on Telegram and WhatsApp.',
+    stack: ['Python', 'FastAPI', 'pgvector', 'Twilio'],
+    points: ['Phone & chat voice receptionists', 'Zero-hallucination document search', 'Instant lead alerts in <600ms'],
   },
   {
     num: '07',
-    title: 'Rescue & Migration',
-    tag: 'SOS',
-    desc: 'Burned by a cheap dev agency or inherited a broken template? We audit your code honestly, remove bloated third-party plugins, patch security holes, and rebuild cleanly without losing your SEO rankings.',
-    stack: ['React', 'Node.js', 'PostgreSQL', 'Git'],
-    points: ['Free diagnostic audit', 'Zero-downtime migration', 'Plugin bloat purged'],
+    title: 'Codebase Rescue & Modernization',
+    tag: 'RESCUE',
+    desc: 'Stuck with messy code from a previous freelancer or a bloated template that keeps crashing? We jump in, audit the architecture honestly, strip out the slow plugins, and fix the core issues without breaking your live users.',
+    stack: ['TypeScript', 'Kotlin', 'PostgreSQL', 'Docker'],
+    points: ['Honest diagnostic audit', 'Zero-downtime fixes', 'Performance bloat purged'],
   },
   {
     num: '08',
@@ -73,14 +73,14 @@ const services = [
 /* the detail shown for the active service — sticky on desktop, inline on mobile */
 function Detail({ s, currency = 'USD' }: { s: (typeof services)[0]; currency?: 'USD' | 'BDT' }) {
   const stack =
-    s.num === '02'
+    s.num === '05'
       ? currency === 'BDT'
         ? ['Next.js', 'bKash', 'PostgreSQL', 'Shopify']
         : ['Next.js', 'Stripe', 'PostgreSQL', 'Shopify']
       : s.stack;
 
   const points =
-    s.num === '02'
+    s.num === '05'
       ? currency === 'BDT'
         ? ['bKash, Nagad & Cards', 'Admin dashboard', 'Conversion-tested flows']
         : ['Stripe & PayPal', 'Admin dashboard', 'Conversion-tested flows']

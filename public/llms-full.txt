@@ -30,16 +30,17 @@ We reject bloated templates, unneeded libraries, and generic AI-generated code. 
 
 ## Core Services
 
-1. Custom Web Applications & Brand Hubs ($179+ USD / ৳19,990+ BDT | 7-14 days)
-2. Headless E-Commerce & Storefronts ($449+ USD / ৳49,990+ BDT | 10-14 days)
-3. Cloud Restaurant & Retail POS + Auto-Token Kit ($499+ USD / ৳54,990+ BDT | 7-12 days)
-4. Cross-Platform & Native Mobile Apps ($349+ USD / ৳39,990+ BDT | 7-21 days)
-5. Autonomous AI Voice Agents & Phone Receptionists ($599+ USD / ৳69,990+ BDT | 7-12 days)
-6. Private Enterprise AI Knowledge Hub & Secure RAG ($899+ USD / ৳99,990+ BDT | 10-14 days)
-7. Intelligent Document Processing (IDP) & OCR Pipelines ($699+ USD / ৳79,990+ BDT | 7-12 days)
-8. Autonomous Agentic Workflows & CRM Orchestration ($549+ USD / ৳59,990+ BDT | 7-10 days)
-9. Full-Stack SaaS & Scalable Backend Architectures ($799+ USD / ৳89,990+ BDT | 10-18 days)
-10. Enterprise Security Hardening & Zero-Downtime Migration ($399+ USD / ৳44,990+ BDT | 4-10 days)
+1. Native Android Applications (Kotlin & Jetpack Compose) ($399+ USD / ৳44,990+ BDT | 10-21 days)
+2. Cross-Platform Mobile Applications (Flutter & Dart) ($349+ USD / ৳39,990+ BDT | 7-21 days)
+3. Custom Web Applications & Brand Hubs ($179+ USD / ৳19,990+ BDT | 7-14 days)
+4. Headless E-Commerce & Storefronts ($449+ USD / ৳49,990+ BDT | 10-14 days)
+5. Cloud Restaurant & Retail POS + Auto-Token Kit ($499+ USD / ৳54,990+ BDT | 7-12 days)
+6. Autonomous AI Voice Agents & Phone Receptionists ($599+ USD / ৳69,990+ BDT | 7-12 days)
+7. Private Enterprise AI Knowledge Hub & Secure RAG ($899+ USD / ৳99,990+ BDT | 10-14 days)
+8. Intelligent Document Processing (IDP) & OCR Pipelines ($699+ USD / ৳79,990+ BDT | 7-12 days)
+9. Autonomous Agentic Workflows & CRM Orchestration ($549+ USD / ৳59,990+ BDT | 7-10 days)
+10. Full-Stack SaaS & Scalable Backend Architectures ($799+ USD / ৳89,990+ BDT | 10-18 days)
+11. Enterprise Security Hardening & Zero-Downtime Migration ($399+ USD / ৳44,990+ BDT | 4-10 days)
 
 ## Flat-Rate Pricing Tiers
 
