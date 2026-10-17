@@ -48,16 +48,33 @@ export default function Navbar({
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 24);
-          setShowTop(window.scrollY > 700);
+          const scrollY = window.scrollY;
+          setScrolled(scrollY > 24);
+          setShowTop(scrollY > 700);
+
+          if (isServicesPage) {
+            setActive('services');
+            ticking = false;
+            return;
+          }
+
+          // At top of homepage (Hero section), no section is active
+          if (scrollY < 200) {
+            setActive('');
+            ticking = false;
+            return;
+          }
+
           const ids = [...links.map((l) => l.href.slice(1)), 'contact'];
+          let currentActive = '';
           for (let i = ids.length - 1; i >= 0; i--) {
             const el = document.getElementById(ids[i]);
             if (el && el.getBoundingClientRect().top <= 160) {
-              setActive(ids[i]);
+              currentActive = ids[i];
               break;
             }
           }
+          setActive(currentActive);
           ticking = false;
         });
         ticking = true;
@@ -82,11 +99,43 @@ export default function Navbar({
       window.removeEventListener('scroll', onScroll);
       clearInterval(i);
     };
-  }, []);
+  }, [isServicesPage]);
+
+  // Synchronize active link immediately whenever page route changes
+  useEffect(() => {
+    if (isServicesPage) {
+      setActive('services');
+    } else {
+      if (window.scrollY < 200) {
+        setActive('');
+      } else {
+        const ids = [...links.map((l) => l.href.slice(1)), 'contact'];
+        let currentActive = '';
+        for (let i = ids.length - 1; i >= 0; i--) {
+          const el = document.getElementById(ids[i]);
+          if (el && el.getBoundingClientRect().top <= 160) {
+            currentActive = ids[i];
+            break;
+          }
+        }
+        setActive(currentActive);
+      }
+    }
+  }, [isServicesPage]);
 
   const go = (h: string) => {
     setOpen(false);
+    if (h === '#home') {
+      setActive('');
+      if (isServicesPage && onNavigateHome) {
+        onNavigateHome('#home');
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (h === '#services') {
+      setActive('services');
       if (onNavigateServices) {
         onNavigateServices();
         return;
@@ -133,6 +182,7 @@ export default function Navbar({
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
+                setActive('');
                 if (isServicesPage && onNavigateHome) {
                   onNavigateHome('#home');
                 } else {

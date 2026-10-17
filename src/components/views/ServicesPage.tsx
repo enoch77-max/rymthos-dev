@@ -29,7 +29,6 @@ import type { Currency } from '../../types';
 
 interface ServicesPageProps {
   currency: Currency;
-  onToggleCurrency: (c: Currency) => void;
   onBackHome: () => void;
   onOpenCalc: () => void;
   onContact: (inquiryContext?: string) => void;
@@ -55,7 +54,6 @@ const getServiceStack = (svc: ServiceItem, curr: Currency) => {
 
 export default function ServicesPage({
   currency,
-  onToggleCurrency,
   onBackHome,
   onOpenCalc,
   onContact,
@@ -131,7 +129,7 @@ export default function ServicesPage({
   };
 
   return (
-    <div className="min-h-screen bg-paper pt-10 pb-32 text-ink">
+    <div className="min-h-screen bg-paper pt-4 pb-32 text-ink lg:pt-6">
       {/* Top Header Bar */}
       <div className="mx-auto mb-8 max-w-[1440px] px-5 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink pb-6">
@@ -149,29 +147,9 @@ export default function ServicesPage({
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Currency toggle */}
-            <div className="inline-flex border-2 border-ink bg-card text-xs font-bold">
-              <button
-                onClick={() => onToggleCurrency('USD')}
-                className={`px-3 py-1.5 transition-colors ${
-                  currency === 'USD' ? 'bg-verm text-paper' : 'text-mut hover:text-ink'
-                }`}
-              >
-                $ USD
-              </button>
-              <button
-                onClick={() => onToggleCurrency('BDT')}
-                className={`px-3 py-1.5 transition-colors ${
-                  currency === 'BDT' ? 'bg-verm text-paper' : 'text-mut hover:text-ink'
-                }`}
-              >
-                ৳ BDT
-              </button>
-            </div>
-
             <button
               onClick={onOpenCalc}
-              className="inline-flex items-center gap-2 border-2 border-ink bg-lime px-4 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-ink hover:text-lime"
+              className="inline-flex items-center gap-2 border-2 border-ink bg-lime px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-ink hover:text-lime"
             >
               <Calculator className="h-3.5 w-3.5" />
               <span>Open Calculator</span>

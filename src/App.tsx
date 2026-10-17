@@ -70,10 +70,9 @@ export default function App() {
         />
 
         {view === 'services' ? (
-          <main className="relative z-10 pt-8">
+          <main className="relative z-10 pt-24 lg:pt-28">
             <ServicesPage
               currency={currency}
-              onToggleCurrency={setCurrency}
               onBackHome={() => navigateToHome('#home')}
               onOpenCalc={() => setCalc(true)}
               onContact={toContact}

@@ -4,7 +4,7 @@ import { ArrowRight, ArrowDown, Play, MessageCircle } from 'lucide-react';
 import Counter from '../ui/Counter';
 import founderPhoto from '../../assets/founder.jpg';
 
-const WORDS = ['websites', 'mobile apps', 'e-commerce stores', 'AI products', 'brands'];
+const WORDS = ['websites', 'mobile apps', 'e-commerce', 'AI products', 'brands'];
 
 // the promises we rotate through the dossier, in our own words
 const TICKS = [
@@ -75,7 +75,7 @@ export default function Hero() {
               <span className="block">
                 <Reveal delay={0.15}>We build</Reveal>
               </span>
-              <span className="relative block h-[1.15em] w-full max-w-full overflow-hidden contain-paint">
+              <span className="relative block h-[1.08em] w-full max-w-full overflow-hidden contain-paint">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={idx}
@@ -83,13 +83,7 @@ export default function Hero() {
                     animate={{ y: '0%', opacity: 1 }}
                     exit={{ y: '-100%', opacity: 0 }}
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className={`block leading-[1.05] text-verm ${
-                      word.length > 13
-                        ? 'text-[clamp(1.6rem,7.2vw,7.4rem)]'
-                        : word.length > 9
-                          ? 'text-[clamp(1.9rem,8.5vw,7.4rem)]'
-                          : ''
-                    }`}
+                    className="block leading-[1.05] text-verm"
                   >
                     {word}
                   </motion.span>
