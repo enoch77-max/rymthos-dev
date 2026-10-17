@@ -1,6 +1,5 @@
 import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
-
-type Doc = 'terms' | 'privacy';
+import type { LegalDoc } from '../../types';
 
 interface Section {
   t: string;
@@ -164,39 +163,39 @@ const PRIVACY: Section[] = [
   },
 ];
 
-export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void }) {
+export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => void }) {
   const sections = doc === 'terms' ? TERMS : PRIVACY;
   const title = doc === 'terms' ? 'Terms & Conditions' : 'Privacy Policy';
   const Icon = doc === 'terms' ? FileText : ShieldCheck;
 
   return (
-    <div className="fixed inset-0 z-[85] bg-paper text-ink overflow-y-auto">
-      <div className="sticky top-0 z-10 bg-paper/90 backdrop-blur-md border-b-2 border-ink">
-        <div className="max-w-3xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+    <div className="fixed inset-0 z-[85] overflow-y-auto bg-paper text-ink">
+      <div className="sticky top-0 z-10 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 lg:px-8">
           <button
             onClick={onClose}
-            className="group flex items-center gap-2 text-sm font-semibold hover:text-verm transition-colors"
+            className="group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-verm"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Back
           </button>
           <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 bg-ink text-lime flex items-center justify-center">
-              <Icon className="w-3.5 h-3.5" />
+            <span className="flex h-7 w-7 items-center justify-center bg-ink text-lime">
+              <Icon className="h-3.5 w-3.5" />
             </span>
             <span className="t-display text-base lg:text-lg">{title}</span>
           </div>
-          <span className="t-label text-mut hidden sm:block">Updated Jan 2026</span>
+          <span className="t-label hidden text-mut sm:block">Updated Jan 2026</span>
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-5 lg:px-8 py-12">
+      <div className="mx-auto max-w-3xl px-5 py-12 lg:px-8">
         <div className="mb-10">
-          <div className="t-label text-verm mb-3">
+          <div className="t-label mb-3 text-verm">
             {doc === 'terms' ? 'The agreement between us' : 'Your data, your rules'}
           </div>
-          <h1 className="t-display text-4xl lg:text-6xl mb-4">{title}</h1>
-          <p className="text-mut text-sm leading-relaxed max-w-xl">
+          <h1 className="t-display mb-4 text-4xl lg:text-6xl">{title}</h1>
+          <p className="max-w-xl text-sm leading-relaxed text-mut">
             {doc === 'terms'
               ? 'Written in plain language on purpose. If any clause is unclear, ask us before signing \u2014 we\u2019d rather explain now than argue later.'
               : 'The short version: we collect only what your project needs, we never sell it, and you can ask us to delete it anytime.'}
@@ -207,19 +206,19 @@ export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void 
           {sections.map((s) => (
             <section
               key={s.t}
-              className="border-l-2 border-line-2 pl-6 hover:border-verm transition-colors"
+              className="border-l-2 border-line-2 pl-6 transition-colors hover:border-verm"
             >
-              <h2 className="font-semibold text-lg mb-2">{s.t}</h2>
+              <h2 className="mb-2 text-lg font-semibold">{s.t}</h2>
               {s.p?.map((para, i) => (
-                <p key={i} className="text-sm text-mut leading-relaxed mb-2">
+                <p key={i} className="mb-2 text-sm leading-relaxed text-mut">
                   {para}
                 </p>
               ))}
               {s.bullets && (
                 <ul className="space-y-2">
                   {s.bullets.map((b, i) => (
-                    <li key={i} className="flex gap-2.5 text-sm text-mut leading-relaxed">
-                      <span className="text-verm mt-0.5 shrink-0">·</span>
+                    <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-mut">
+                      <span className="mt-0.5 shrink-0 text-verm">·</span>
                       {b}
                     </li>
                   ))}
@@ -229,14 +228,14 @@ export default function Legal({ doc, onClose }: { doc: Doc; onClose: () => void 
           ))}
         </div>
 
-        <div className="mt-12 bg-ink text-paper p-6">
-          <p className="text-sm text-paper/70 leading-relaxed">
+        <div className="mt-12 bg-ink p-6 text-paper">
+          <p className="text-sm leading-relaxed text-paper/70">
             Questions about anything here? Message us before you commit. A two-minute answer now
             saves everyone a headache later.
           </p>
           <a
             href="mailto:rymthos.dev@gmail.com"
-            className="inline-block mt-3 text-sm font-semibold text-lime hover:text-verm transition-colors"
+            className="mt-3 inline-block text-sm font-semibold text-lime transition-colors hover:text-verm"
           >
             rymthos.dev@gmail.com →
           </a>

@@ -22,17 +22,17 @@ const items = [
 
 function Row({ hidden = false }: { hidden?: boolean }) {
   return (
-    <div className="flex items-center shrink-0" aria-hidden={hidden || undefined}>
+    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((name) => (
         <Fragment key={name}>
           <div className="flex items-center gap-3.5 opacity-60 transition-opacity hover:opacity-100">
             <BrandIcon name={name} size={26} color={name === 'Next.js' ? '#f4f4f0' : undefined} />
-            <span className="t-display text-xl lg:text-2xl tracking-tight text-paper whitespace-nowrap">
+            <span className="t-display text-xl tracking-tight whitespace-nowrap text-paper lg:text-2xl">
               {name}
             </span>
           </div>
           <Sparkle
-            className="w-3.5 h-3.5 text-verm/70 shrink-0 mx-9"
+            className="mx-9 h-3.5 w-3.5 shrink-0 text-verm/70"
             fill="currentColor"
             strokeWidth={0}
             aria-hidden
@@ -45,8 +45,8 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 
 export default function Marquee() {
   return (
-    <div className="relative w-full max-w-full bg-ink text-paper border-y-2 border-ink overflow-hidden py-6 contain-paint">
-      <div className="flex w-max animate-marquee">
+    <div className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-ink py-6 text-paper contain-paint">
+      <div className="animate-marquee flex w-max">
         <Row />
         <Row hidden />
       </div>

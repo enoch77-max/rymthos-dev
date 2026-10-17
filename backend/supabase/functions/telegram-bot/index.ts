@@ -39,15 +39,18 @@ serve(async (req) => {
     });
   }
 
-  // 0. AUTHENTICATION: Enforce Telegram webhook secret token validation
+  // 0. AUTHENTICATION: Enforce Telegram webhook secret token validation unconditionally
   const webhookSecret = Deno.env.get('TELEGRAM_WEBHOOK_SECRET') || SECRETS.TELEGRAM_WEBHOOK_SECRET;
   const secretHeader = req.headers.get('x-telegram-bot-api-secret-token');
-  if (webhookSecret && secretHeader !== webhookSecret) {
+  if (!webhookSecret || secretHeader !== webhookSecret) {
     console.warn('Blocked unauthorized webhook call: missing or invalid secret token.');
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-      status: 401,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({ error: 'Unauthorized: missing or invalid secret token' }),
+      {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
   }
 
   try {
@@ -99,11 +102,9 @@ serve(async (req) => {
     if (session && session.step && session.step !== 'IDLE') {
       if (text === '/cancel' || text.toLowerCase() === 'cancel') {
         await clearBotSession(chatId);
-        await sendTelegram(
-          chatId,
-          '❌ <b>Setup wizard cancelled.</b> Returning to main menu.',
-          { reply_markup: MAIN_KEYBOARD }
-        );
+        await sendTelegram(chatId, '❌ <b>Setup wizard cancelled.</b> Returning to main menu.', {
+          reply_markup: MAIN_KEYBOARD,
+        });
         return new Response('OK', { status: 200 });
       }
 
@@ -854,7 +855,9 @@ async function handleCallbackQuery(cq: CallbackQuery) {
     if (action === 'cancel_wizard') {
       await answerCallback(cq.id, 'Cancelled');
       await clearBotSession(chatId);
-      await sendTelegram(chatId, '❌ <b>Setup wizard cancelled.</b>', { reply_markup: MAIN_KEYBOARD });
+      await sendTelegram(chatId, '❌ <b>Setup wizard cancelled.</b>', {
+        reply_markup: MAIN_KEYBOARD,
+      });
       return;
     }
     if (action === 'menu' || action === 'list') {
@@ -897,9 +900,15 @@ async function handleCallbackQuery(cq: CallbackQuery) {
       const track = await getActiveTrack();
       const info =
         '⚙️ <b>APP LINKS CONFIGURATION:</b>\n\n' +
-        '1. ⚡ <b>Internal Test:</b>\n<code>' + track.internal_test_link + '</code>\n\n' +
-        '2. 🛡️ <b>Closed Beta:</b>\n<code>' + track.closed_test_link + '</code>\n\n' +
-        '3. 🛍️ <b>Google Play Store:</b>\n<code>' + track.playstore_link + '</code>\n\n' +
+        '1. ⚡ <b>Internal Test:</b>\n<code>' +
+        track.internal_test_link +
+        '</code>\n\n' +
+        '2. 🛡️ <b>Closed Beta:</b>\n<code>' +
+        track.closed_test_link +
+        '</code>\n\n' +
+        '3. 🛍️ <b>Google Play Store:</b>\n<code>' +
+        track.playstore_link +
+        '</code>\n\n' +
         'To change any link, send command:\n' +
         '• <code>/set_link internal &lt;new_url&gt;</code>\n' +
         '• <code>/set_link closed &lt;new_url&gt;</code>\n' +
@@ -1196,7 +1205,6 @@ function formatTimeAgo(date: Date): string {
   return Math.floor(diffSec / 86400) + 'd ago';
 }
 
-
 // =========================================================================
 // Beta Testers & Multi-Track HTML Email Distribution Engine
 // =========================================================================
@@ -1287,17 +1295,39 @@ async function handleTestersMenu(chatId: number | string) {
 
   const testerLines = testers
     .map(
-      (t, idx) => (idx + 1) + '. <b>' + (t.name || 'Tester') + '</b> (<code>' + t.email + '</code>)' + (t.role === 'founder' || t.email === 'billalmohammad087@gmail.com' ? ' 👑 <i>Founder</i>' : '')
+      (t, idx) =>
+        idx +
+        1 +
+        '. <b>' +
+        (t.name || 'Tester') +
+        '</b> (<code>' +
+        t.email +
+        '</code>)' +
+        (t.role === 'founder' || t.email === 'billalmohammad087@gmail.com'
+          ? ' 👑 <i>Founder</i>'
+          : '')
     )
     .join('\n');
 
   const text =
-    '📱 <b>' + track.app_name.toUpperCase() + ' &mdash; TESTER HUB</b>\n\n' +
+    '📱 <b>' +
+    track.app_name.toUpperCase() +
+    ' &mdash; TESTER HUB</b>\n\n' +
     '🔗 <b>Testing Tracks Configured:</b>\n' +
-    '• ⚡ <b>Internal Test:</b> <a href="' + track.internal_test_link + '">Google Play Direct Link</a>\n' +
-    '• 🛡️ <b>Closed Beta:</b> <a href="' + track.closed_test_link + '">Opt-In Track</a>\n' +
-    '• 🛍️ <b>Play Store:</b> <a href="' + track.playstore_link + '">Storefront Listing</a>\n\n' +
-    '👥 <b>Enrolled Beta Testers (' + testers.length + '):</b>\n' + testerLines + '\n\n' +
+    '• ⚡ <b>Internal Test:</b> <a href="' +
+    track.internal_test_link +
+    '">Google Play Direct Link</a>\n' +
+    '• 🛡️ <b>Closed Beta:</b> <a href="' +
+    track.closed_test_link +
+    '">Opt-In Track</a>\n' +
+    '• 🛍️ <b>Play Store:</b> <a href="' +
+    track.playstore_link +
+    '">Storefront Listing</a>\n\n' +
+    '👥 <b>Enrolled Beta Testers (' +
+    testers.length +
+    '):</b>\n' +
+    testerLines +
+    '\n\n' +
     '⚡ <i>Email theme matches portfolio with Neo-Brutalist cards, badges & 3 track options.</i>';
 
   const inlineKeyboard = {
@@ -1307,7 +1337,10 @@ async function handleTestersMenu(chatId: number | string) {
         { text: '👁️ Preview HTML Email', callback_data: 'tester:preview' },
       ],
       [
-        { text: '🚀 Send to All Testers (' + testers.length + ')', callback_data: 'tester:send_all' },
+        {
+          text: '🚀 Send to All Testers (' + testers.length + ')',
+          callback_data: 'tester:send_all',
+        },
         { text: '🧪 Send Test to Founder', callback_data: 'tester:send_founder' },
       ],
       [{ text: '⚙️ Configure App Links', callback_data: 'tester:manage_links' }],
@@ -1322,11 +1355,21 @@ async function handleDraftTesterEmail(chatId: number | string) {
 
   const text =
     '📱 <b>DRAFT TESTER EMAIL & APP SETUP</b>\n\n' +
-    '• <b>App Name:</b> <b>' + track.app_name + '</b>\n' +
-    '• <b>Details:</b> <i>' + (track.description || 'High-precision prayer times and alerts') + '</i>\n' +
-    '• ⚡ <b>Internal Link:</b> <code>' + track.internal_test_link + '</code>\n' +
-    '• 🛡️ <b>Closed Link:</b> <code>' + track.closed_test_link + '</code>\n' +
-    '• 🛍️ <b>Play Store:</b> <code>' + track.playstore_link + '</code>\n\n' +
+    '• <b>App Name:</b> <b>' +
+    track.app_name +
+    '</b>\n' +
+    '• <b>Details:</b> <i>' +
+    (track.description || 'High-precision prayer times and alerts') +
+    '</i>\n' +
+    '• ⚡ <b>Internal Link:</b> <code>' +
+    track.internal_test_link +
+    '</code>\n' +
+    '• 🛡️ <b>Closed Link:</b> <code>' +
+    track.closed_test_link +
+    '</code>\n' +
+    '• 🛍️ <b>Play Store:</b> <code>' +
+    track.playstore_link +
+    '</code>\n\n' +
     'Would you like to input new app details and links, or draft with current settings?';
 
   const inlineKeyboard = {
@@ -1352,7 +1395,9 @@ async function oldUnusedDraftFn(chatId: number | string) {
 
   const prompt =
     'You are the executive co-founder and copywriter at Rymthos Dev. ' +
-    'Draft a warm, humble, crystal-clear, non-technical email invitation for early testers of our new Android app "' + track.app_name + '" (صلاح - Prayer & Adhan Companion). ' +
+    'Draft a warm, humble, crystal-clear, non-technical email invitation for early testers of our new Android app "' +
+    track.app_name +
+    '" (صلاح - Prayer & Adhan Companion). ' +
     'CRITICAL REQUIREMENT: Google Play requires at least 12 people to install the app and keep it on their phones for 14 continuous days before it can be approved for public release. ' +
     'Explain in very simple, everyday language that they just need to tap the big button to install on Google Play and keep it installed for 14 days to help us pass Google Play closed testing. ' +
     'Reply with JSON strictly in this format: ' +
@@ -1366,16 +1411,23 @@ async function oldUnusedDraftFn(chatId: number | string) {
     if (parsed.personalized_note) lastGeneratedDraftNote = parsed.personalized_note;
   } catch (err) {
     console.warn('AI draft parse warning:', err);
-    lastGeneratedSubject = 'Assalamu Alaikum: Help us test ' + track.app_name + ' on Google Play (14-Day Test)';
+    lastGeneratedSubject =
+      'Assalamu Alaikum: Help us test ' + track.app_name + ' on Google Play (14-Day Test)';
     lastGeneratedDraftNote =
-      'We need your help! Google Play requires at least 12 people to install ' + track.app_name + ' and keep it on their phones for 14 continuous days so we can officially launch to the public. ' +
+      'We need your help! Google Play requires at least 12 people to install ' +
+      track.app_name +
+      ' and keep it on their phones for 14 continuous days so we can officially launch to the public. ' +
       'You have been specially invited to help us pass this milestone! Please tap the install button below on your Android phone and keep the app installed for 14 days.';
   }
 
   const msg =
     '📝 <b>AI-DRAFTED TESTER INVITATION (14-DAY CLOSED TESTING FOCUS)</b>\n\n' +
-    '📌 <b>Subject:</b>\n<code>' + lastGeneratedSubject + '</code>\n\n' +
-    '💬 <b>Personalized Note:</b>\n<i>"' + lastGeneratedDraftNote + '"</i>\n\n' +
+    '📌 <b>Subject:</b>\n<code>' +
+    lastGeneratedSubject +
+    '</code>\n\n' +
+    '💬 <b>Personalized Note:</b>\n<i>"' +
+    lastGeneratedDraftNote +
+    '"</i>\n\n' +
     '🎯 <b>Layout Architecture:</b>\n' +
     '• 🚀 <b>Primary Hero Action:</b> Giant Google Play button for Closed Testing track\n' +
     '• ⏳ <b>Critical Rule:</b> Keep installed on phone for 14 continuous days\n' +
@@ -1404,12 +1456,18 @@ async function handlePreviewTesterEmail(chatId: number | string) {
   const track = await getActiveTrack();
   const previewText =
     '👁️ <b>EMAIL TEMPLATE ARCHITECTURE PREVIEW</b>\n\n' +
-    '<b>Subject:</b> ' + lastGeneratedSubject + '\n' +
+    '<b>Subject:</b> ' +
+    lastGeneratedSubject +
+    '\n' +
     '<b>Theme:</b> Rymthos Dev Neo-Brutalist Stone Canvas\n\n' +
     '<b>Sections included in HTML:</b>\n' +
     '• <b>Header:</b> RYMTHOS ®DEV obsidian banner with orange mark\n' +
-    '• <b>Badge:</b> ACTION REQUIRED · ' + track.app_name.toUpperCase() + ' · 14-DAY TESTING SQUAD\n' +
-    '• <b>Headline:</b> Assalamu Alaikum {{TESTER_NAME}}, please help us test ' + track.app_name + '\n' +
+    '• <b>Badge:</b> ACTION REQUIRED · ' +
+    track.app_name.toUpperCase() +
+    ' · 14-DAY TESTING SQUAD\n' +
+    '• <b>Headline:</b> Assalamu Alaikum {{TESTER_NAME}}, please help us test ' +
+    track.app_name +
+    '\n' +
     '• <b>HERO ACTION:</b> 🚀 <b>Giant Button &rarr; Join Closed Testing on Google Play</b>\n' +
     '• <b>14-DAY NOTICE:</b> ⏳ <b>Must keep installed for 14 continuous days rule</b>\n' +
     '• <b>Non-Tech Guide:</b> 3 Simple Steps (Tap button &rarr; Become tester &rarr; Download)\n' +
@@ -1441,8 +1499,13 @@ async function handleSendTesters(chatId: number | string, singleRecipientEmail?:
     targetTesters = [{ email: singleRecipientEmail, name: 'Lead Tester' }];
   }
 
-  await sendTelegram(chatId, '⏳ <b>Dispatching ' + targetTesters.length + ' branded HTML invite(s)...</b>');
-  const supabase = SUPABASE_SERVICE_ROLE_KEY ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) : null;
+  await sendTelegram(
+    chatId,
+    '⏳ <b>Dispatching ' + targetTesters.length + ' branded HTML invite(s)...</b>'
+  );
+  const supabase = SUPABASE_SERVICE_ROLE_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
+    : null;
   const results: { email: string; success: boolean; error?: string; provider: string }[] = [];
 
   for (const tester of targetTesters) {
@@ -1501,10 +1564,18 @@ async function handleSendTesters(chatId: number | string, singleRecipientEmail?:
 
   let reportText =
     '📬 <b>TESTER EMAIL DISPATCH REPORT</b>\n\n' +
-    '• <b>Total Recipients:</b> ' + results.length + '\n' +
-    '• <b>Delivered:</b> ' + successCount + '\n' +
-    '• <b>Failed:</b> ' + failCount + '\n' +
-    '• <b>Mail Provider:</b> <code>' + providerUsed + '</code>\n\n' +
+    '• <b>Total Recipients:</b> ' +
+    results.length +
+    '\n' +
+    '• <b>Delivered:</b> ' +
+    successCount +
+    '\n' +
+    '• <b>Failed:</b> ' +
+    failCount +
+    '\n' +
+    '• <b>Mail Provider:</b> <code>' +
+    providerUsed +
+    '</code>\n\n' +
     '<b>Recipient Statuses:</b>\n';
 
   for (const r of results) {
@@ -1549,10 +1620,26 @@ async function handleSetLink(chatId: number | string, text: string) {
 
   const trackType = parts[1].toLowerCase();
   const url = parts[2].trim();
+
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+      throw new Error();
+    }
+  } catch {
+    await sendTelegram(
+      chatId,
+      '⚠️ <b>Invalid URL format:</b> Please provide a valid HTTP or HTTPS web address.'
+    );
+    return;
+  }
+
   let fieldToUpdate = '';
   if (trackType.includes('internal')) fieldToUpdate = 'internal_test_link';
   else if (trackType.includes('close')) fieldToUpdate = 'closed_test_link';
-  else if (trackType.includes('play') || trackType.includes('store')) fieldToUpdate = 'playstore_link';
+  else if (trackType.includes('play') || trackType.includes('store'))
+    fieldToUpdate = 'playstore_link';
 
   if (!fieldToUpdate) {
     await sendTelegram(
@@ -1676,7 +1763,11 @@ async function getBotSession(chatId: string | number): Promise<BotSession | null
   }
 }
 
-async function setBotSession(chatId: string | number, step: string, data: Record<string, unknown> = {}) {
+async function setBotSession(
+  chatId: string | number,
+  step: string,
+  data: Record<string, unknown> = {}
+) {
   if (!SUPABASE_SERVICE_ROLE_KEY) return;
   try {
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -1716,25 +1807,36 @@ async function startAppSetupWizard(chatId: number | string) {
     '<i>What does this app do? What specific features or flows should testers verify?</i>\n\n' +
     '💡 <b>Example:</b>\n' +
     '<code>Salah Companion — High-precision prayer calculation, Qibla compass, offline calculation, and battery-efficient adhan alarms.</code>\n\n' +
-    '<i>(Reply <code>current</code> to keep <b>' + track.app_name + '</b>, or <code>/cancel</code> to abort)</i>';
+    '<i>(Reply <code>current</code> to keep <b>' +
+    track.app_name +
+    '</b>, or <code>/cancel</code> to abort)</i>';
 
   await sendTelegram(chatId, text, {
     reply_markup: {
       inline_keyboard: [
-        [{ text: '⏩ Keep Current (' + track.app_name + ')', callback_data: 'tester:keep_current_app' }],
+        [
+          {
+            text: '⏩ Keep Current (' + track.app_name + ')',
+            callback_data: 'tester:keep_current_app',
+          },
+        ],
         [{ text: '❌ Cancel Setup', callback_data: 'tester:cancel_wizard' }],
       ],
     },
   });
 }
 
-async function handleWizardStep(chatId: number | string, session: BotSession, userInput: string): Promise<boolean> {
+async function handleWizardStep(
+  chatId: number | string,
+  session: BotSession,
+  userInput: string
+): Promise<boolean> {
   const text = userInput.trim();
   const track = await getActiveTrack();
 
   if (session.step === 'AWAITING_APP_DETAILS') {
     let appName = track.app_name;
-    let appDetails = track.description || "";
+    let appDetails = track.description || '';
 
     if (text.toLowerCase() !== 'current' && text.toLowerCase() !== 'skip') {
       if (text.includes('—') || text.includes(' - ')) {
@@ -1759,8 +1861,12 @@ async function handleWizardStep(chatId: number | string, session: BotSession, us
 
     const promptLinks =
       '🔗 <b>STEP 2 OF 2: APP TESTING LINKS</b>\n\n' +
-      'App: <b>' + appName + '</b>\n' +
-      'Details: <i>' + (appDetails || 'General beta release') + '</i>\n\n' +
+      'App: <b>' +
+      appName +
+      '</b>\n' +
+      'Details: <i>' +
+      (appDetails || 'General beta release') +
+      '</i>\n\n' +
       'Please reply with your Google Play link(s). You can send:\n' +
       '1. ⚡ <b>Internal Testing URL</b> (Direct install link)\n' +
       '2. 🛡️ <b>Closed Beta URL</b> (Optional)\n' +
@@ -1800,7 +1906,10 @@ async function handleWizardStep(chatId: number | string, session: BotSession, us
           }
         }
       } else {
-        await sendTelegram(chatId, "⚠️ No valid URL detected. Please reply with a valid link starting with <code>https://</code> or type <code>current</code> to keep existing.");
+        await sendTelegram(
+          chatId,
+          '⚠️ No valid URL detected. Please reply with a valid link starting with <code>https://</code> or type <code>current</code> to keep existing.'
+        );
         return true;
       }
     }
@@ -1818,22 +1927,27 @@ async function handleWizardStep(chatId: number | string, session: BotSession, us
         .single();
 
       if (existing?.id) {
-        await supabase.from('app_release_tracks').update({
-          app_name: finalAppName,
-          description: finalDetails,
-          internal_test_link: internalLink,
-          closed_test_link: closedLink,
-          playstore_link: playstoreLink,
-          updated_at: new Date().toISOString(),
-        }).eq("id", existing.id);
+        await supabase
+          .from('app_release_tracks')
+          .update({
+            app_name: finalAppName,
+            description: finalDetails,
+            internal_test_link: internalLink,
+            closed_test_link: closedLink,
+            playstore_link: playstoreLink,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existing.id);
       } else {
-        await supabase.from('app_release_tracks').insert([{
-          app_name: finalAppName,
-          description: finalDetails,
-          internal_test_link: internalLink,
-          closed_test_link: closedLink,
-          playstore_link: playstoreLink,
-        }]);
+        await supabase.from('app_release_tracks').insert([
+          {
+            app_name: finalAppName,
+            description: finalDetails,
+            internal_test_link: internalLink,
+            closed_test_link: closedLink,
+            playstore_link: playstoreLink,
+          },
+        ]);
       }
     }
 
@@ -1842,12 +1956,22 @@ async function handleWizardStep(chatId: number | string, session: BotSession, us
     await sendTelegram(
       chatId,
       '✅ <b>APP & LINKS SUCCESSFULLY SAVED!</b>\n\n' +
-      '• <b>App Name:</b> <b>' + finalAppName + '</b>\n' +
-      '• <b>Details:</b> <i>' + (finalDetails || 'Custom beta features') + '</i>\n' +
-      '• ⚡ <b>Internal Test:</b> <code>' + internalLink + '</code>\n' +
-      '• 🛡️ <b>Closed Beta:</b> <code>' + closedLink + '</code>\n' +
-      '• 🛍️ <b>Play Store:</b> <code>' + playstoreLink + '</code>\n\n' +
-      '🤖 <i>Synthesizing tailored invitation draft with these exact details...</i>'
+        '• <b>App Name:</b> <b>' +
+        finalAppName +
+        '</b>\n' +
+        '• <b>Details:</b> <i>' +
+        (finalDetails || 'Custom beta features') +
+        '</i>\n' +
+        '• ⚡ <b>Internal Test:</b> <code>' +
+        internalLink +
+        '</code>\n' +
+        '• 🛡️ <b>Closed Beta:</b> <code>' +
+        closedLink +
+        '</code>\n' +
+        '• 🛍️ <b>Play Store:</b> <code>' +
+        playstoreLink +
+        '</code>\n\n' +
+        '🤖 <i>Synthesizing tailored invitation draft with these exact details...</i>'
     );
 
     await generateDraftAndReply(chatId, finalAppName, finalDetails);
@@ -1864,16 +1988,29 @@ async function handleQuickSetApp(chatId: number | string, text: string) {
     await sendTelegram(
       chatId,
       '⚙️ <b>Usage:</b>\n' +
-      '<code>/set_app App Name | Features / Description | https://internal-link</code>\n\n' +
-      'Example:\n' +
-      '<code>/set_app Salah Companion | Accurate prayer times & adhan alerts | https://play.google.com/apps/internaltest/4701323272964099692</code>'
+        '<code>/set_app App Name | Features / Description | https://internal-link</code>\n\n' +
+        'Example:\n' +
+        '<code>/set_app Salah Companion | Accurate prayer times & adhan alerts | https://play.google.com/apps/internaltest/4701323272964099692</code>'
     );
     return;
   }
 
   const appName = parts[0];
   const appDetails = parts[1];
-  const link = parts[2] || "https://play.google.com/apps/internaltest/4701323272964099692";
+  let link = 'https://play.google.com/apps/internaltest/4701323272964099692';
+  if (parts[2]) {
+    try {
+      const parsed = new URL(parts[2]);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        link = parts[2];
+      } else {
+        throw new Error();
+      }
+    } catch {
+      await sendTelegram(chatId, '⚠️ <b>Invalid link:</b> URL must be a valid HTTP/HTTPS address.');
+      return;
+    }
+  }
 
   if (SUPABASE_SERVICE_ROLE_KEY) {
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -1885,29 +2022,44 @@ async function handleQuickSetApp(chatId: number | string, text: string) {
       .single();
 
     if (existing?.id) {
-      await supabase.from('app_release_tracks').update({
-        app_name: appName,
-        description: appDetails,
-        internal_test_link: link,
-        updated_at: new Date().toISOString(),
-      }).eq("id", existing.id);
+      await supabase
+        .from('app_release_tracks')
+        .update({
+          app_name: appName,
+          description: appDetails,
+          internal_test_link: link,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', existing.id);
     }
   }
 
-  await sendTelegram(chatId, "✅ <b>App details updated to:</b> <b>" + appName + "</b>");
+  await sendTelegram(chatId, '✅ <b>App details updated to:</b> <b>' + appName + '</b>');
   await generateDraftAndReply(chatId, appName, appDetails);
 }
 
-async function generateDraftAndReply(chatId: number | string, customAppName?: string, customDetails?: string) {
+async function generateDraftAndReply(
+  chatId: number | string,
+  customAppName?: string,
+  customDetails?: string
+) {
   const track = await getActiveTrack();
   const appName = customAppName || track.app_name;
-  const appDetails = customDetails || track.description || "prayer calculations, timely adhan alerts, and battery efficiency";
+  const appDetails =
+    customDetails ||
+    track.description ||
+    'prayer calculations, timely adhan alerts, and battery efficiency';
 
-  await sendTelegram(chatId, '🤖 <b>Generating tailored invitation copy for ' + appName + '...</b>');
+  await sendTelegram(
+    chatId,
+    '🤖 <b>Generating tailored invitation copy for ' + appName + '...</b>'
+  );
 
   const prompt =
     'You are the executive co-founder at Rymthos Dev. ' +
-    'Draft a very short, minimal, 1-2 sentence invitation for testers of our Android app "' + appName + '". ' +
+    'Draft a very short, minimal, 1-2 sentence invitation for testers of our Android app "' +
+    appName +
+    '". ' +
     'Keep it concise, humble, and mention the 14-day continuous testing requirement. ' +
     'Reply with JSON strictly in this format: ' +
     '{"subject": "...", "personalized_note": "..."}. Keep the personalized note under 35 words.';
@@ -1920,20 +2072,35 @@ async function generateDraftAndReply(chatId: number | string, customAppName?: st
     if (parsed.personalized_note) lastGeneratedDraftNote = parsed.personalized_note;
   } catch (err) {
     console.warn('AI draft parse warning:', err);
-    lastGeneratedSubject = 'Assalamu Alaikum: Help us test ' + appName + ' on Google Play (14-Day Test)';
+    lastGeneratedSubject =
+      'Assalamu Alaikum: Help us test ' + appName + ' on Google Play (14-Day Test)';
     lastGeneratedDraftNote =
-      'Please help us test ' + appName + ' on Android. Google Play requires 12 testers to keep the app installed for 14 continuous days to approve our release.';
+      'Please help us test ' +
+      appName +
+      ' on Android. Google Play requires 12 testers to keep the app installed for 14 continuous days to approve our release.';
   }
 
   const msg =
     '📝 <b>AI-DRAFTED TESTER INVITATION</b>\n\n' +
-    '📱 <b>App:</b> <b>' + appName + '</b>\n' +
-    '📌 <b>Subject:</b>\n<code>' + lastGeneratedSubject + '</code>\n\n' +
-    '💬 <b>Personalized Note:</b>\n<i>"' + lastGeneratedDraftNote + '"</i>\n\n' +
+    '📱 <b>App:</b> <b>' +
+    appName +
+    '</b>\n' +
+    '📌 <b>Subject:</b>\n<code>' +
+    lastGeneratedSubject +
+    '</code>\n\n' +
+    '💬 <b>Personalized Note:</b>\n<i>"' +
+    lastGeneratedDraftNote +
+    '"</i>\n\n' +
     '🎯 <b>Included Testing Tracks (3 Options):</b>\n' +
-    '1. ⚡ <b>Internal Test Track:</b> <code>' + track.internal_test_link + '</code>\n' +
-    '2. 🛡️ <b>Closed Beta Track:</b> <code>' + track.closed_test_link + '</code>\n' +
-    '3. 🛍️ <b>Production Store:</b> <code>' + track.playstore_link + '</code>\n\n' +
+    '1. ⚡ <b>Internal Test Track:</b> <code>' +
+    track.internal_test_link +
+    '</code>\n' +
+    '2. 🛡️ <b>Closed Beta Track:</b> <code>' +
+    track.closed_test_link +
+    '</code>\n' +
+    '3. 🛍️ <b>Production Store:</b> <code>' +
+    track.playstore_link +
+    '</code>\n\n' +
     '🎨 <i>Theme: Portfolio Neo-Brutalist (Obsidian Ink, Warm Cream, Flame Orange & Cyber Lime).</i>';
 
   const inlineKeyboard = {

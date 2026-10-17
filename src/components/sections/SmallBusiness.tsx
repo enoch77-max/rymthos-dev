@@ -10,10 +10,11 @@ import {
   CheckCircle2,
   Globe,
 } from 'lucide-react';
-import { BD_WA_NUMBER, BD_PHONE_DISPLAY } from '../lib/lead';
+import { BD_WA_NUMBER, BD_PHONE_DISPLAY } from '../../lib/lead';
+import type { Currency } from '../../types';
 
 interface SmallBusinessProps {
-  currency?: 'USD' | 'BDT';
+  currency?: Currency;
   onContact?: (inquiryContext?: string) => void;
 }
 
@@ -66,10 +67,7 @@ const includedFeatures = [
   '৬০ দিন সম্পূর্ণ ফ্রি ডেডিকেটেড টেকনিক্যাল সাপোর্ট এবং গাইডেন্স',
 ];
 
-export default function SmallBusiness({
-  currency = 'USD',
-  onContact,
-}: SmallBusinessProps) {
+export default function SmallBusiness({ currency = 'USD', onContact }: SmallBusinessProps) {
   const [activeTab, setActiveTab] = useState<'comparison' | 'features'>('comparison');
 
   // ONLY show this section when BDT is active or targeted for Bangladesh businesses
@@ -101,52 +99,59 @@ export default function SmallBusiness({
   )}`;
 
   return (
-    <section id="offer" className="relative w-full max-w-full py-24 lg:py-32 overflow-hidden bg-paper-2 border-y-2 border-ink">
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+    <section
+      id="offer"
+      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-24 lg:py-32"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         {/* Top Eyebrow Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-2 border-ink">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink pb-4">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-verm pulse-dot" />
-            <span className="t-mono text-xs font-bold text-verm uppercase tracking-widest">
+            <span className="pulse-dot h-2.5 w-2.5 rounded-full bg-verm" />
+            <span className="t-mono text-xs font-bold tracking-widest text-verm uppercase">
               (08) · BANGLADESH F-COMMERCE TRANSFORMATION SPECIAL
             </span>
           </div>
-          <span className="t-bangla-display text-xs bg-lime text-ink px-3 py-1 font-bold border border-ink">
+          <span className="t-bangla-display border border-ink bg-lime px-3 py-1 text-xs font-bold text-ink">
             সীমিত সময়ের বিশেষ অফার · এই মাসে মাত্র ৫টি স্লট
           </span>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-14">
+        <div className="mb-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: The Problem & Pitch */}
           <div className="lg:col-span-7">
-            <div className="t-bangla-display text-xs text-mut font-semibold mb-3 tracking-normal">
+            <div className="t-bangla-display mb-3 text-xs font-semibold tracking-normal text-mut">
               ফেসবুক পেইজ নির্ভর ব্যবসা আর নয় · ডিজিটাল রূপান্তর
             </div>
 
-            <h2 className="t-bangla-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-ink mb-6 font-bold leading-tight">
+            <h2 className="t-bangla-display mb-6 text-3xl leading-tight font-bold text-ink sm:text-4xl lg:text-5xl xl:text-6xl">
               মেসেঞ্জারে ইনবক্সের ঝামেলা বাদ দিয়ে,
               <br />
               <span className="text-verm">নিজের ব্র্যান্ডের ই-কমার্স ওয়েবসাইটে</span>
               <br />
-              <span className="bg-lime px-3 inline-block -rotate-1 text-ink mt-2">
+              <span className="mt-2 inline-block -rotate-1 bg-lime px-3 text-ink">
                 অর্ডার বাড়ান।
               </span>
             </h2>
 
-            <p className="t-bangla-body text-base sm:text-lg text-mut leading-relaxed max-w-2xl mb-8">
-              সারাদিন মেসেঞ্জারে <strong className="text-ink">"Price in Inbox"</strong> বলতে বলতে কাস্টমার হারানো বন্ধ করুন।
-              খাতা-কলমে অর্ডার লিখে ভুল ডেলিভারি করা কিংবা ফেসবুক পেইজ রেস্ট্রিকশনের ভয় এড়িয়ে এবার আপনার ব্র্যান্ডের জন্য লাইভ করুন
-              একটি ফুল অটোমেটিক ই-কমার্স ওয়েবসাইট।
+            <p className="t-bangla-body mb-8 max-w-2xl text-base leading-relaxed text-mut sm:text-lg">
+              সারাদিন মেসেঞ্জারে <strong className="text-ink">"Price in Inbox"</strong> বলতে বলতে
+              কাস্টমার হারানো বন্ধ করুন। খাতা-কলমে অর্ডার লিখে ভুল ডেলিভারি করা কিংবা ফেসবুক পেইজ
+              রেস্ট্রিকশনের ভয় এড়িয়ে এবার আপনার ব্র্যান্ডের জন্য লাইভ করুন একটি ফুল অটোমেটিক
+              ই-কমার্স ওয়েবসাইট।
               <strong className="text-ink">
-                {' '}ওয়েবসাইট তৈরি শুরু মাত্র ৫,০০০ টাকা থেকে। এর সাথে ১ বছরের ডোমেইন ও ক্লাউড হোস্টিং চার্জ মাত্র ৩,০০০ টাকা, যা ক্লায়েন্ট সরাসরি প্রোভাইডার খরচে বহন করবেন। এছাড়া পুরো ২ মাস (৬০ দিন) যেকোনো টেকনিক্যাল সাহায্যে পাবেন সম্পূর্ণ ফ্রি সাপোর্ট!
+                {' '}
+                ওয়েবসাইট তৈরি শুরু মাত্র ৫,০০০ টাকা থেকে। এর সাথে ১ বছরের ডোমেইন ও ক্লাউড হোস্টিং
+                চার্জ মাত্র ৩,০০০ টাকা, যা ক্লায়েন্ট সরাসরি প্রোভাইডার খরচে বহন করবেন। এছাড়া পুরো ২
+                মাস (৬০ দিন) যেকোনো টেকনিক্যাল সাহায্যে পাবেন সম্পূর্ণ ফ্রি সাপোর্ট!
               </strong>
             </p>
 
             {/* View Switcher Tabs */}
-            <div className="inline-flex border-2 border-ink bg-card mb-8">
+            <div className="mb-8 inline-flex border-2 border-ink bg-card">
               <button
                 onClick={() => setActiveTab('comparison')}
-                className={`t-bangla-display text-xs sm:text-sm px-5 py-2.5 transition-colors font-bold ${
+                className={`t-bangla-display px-5 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
                   activeTab === 'comparison' ? 'bg-ink text-paper' : 'text-mut hover:text-ink'
                 }`}
               >
@@ -154,7 +159,7 @@ export default function SmallBusiness({
               </button>
               <button
                 onClick={() => setActiveTab('features')}
-                className={`t-bangla-display text-xs sm:text-sm px-5 py-2.5 transition-colors font-bold ${
+                className={`t-bangla-display px-5 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
                   activeTab === 'features' ? 'bg-ink text-paper' : 'text-mut hover:text-ink'
                 }`}
               >
@@ -164,21 +169,21 @@ export default function SmallBusiness({
 
             {/* TAB 1: Comparison Matrix */}
             {activeTab === 'comparison' && (
-              <div className="space-y-4 mb-8">
-                <div className="grid sm:grid-cols-2 gap-4">
+              <div className="mb-8 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   {/* Drawbacks of Facebook Page */}
-                  <div className="border-2 border-ink bg-card p-5 sm:p-6 hard-shadow-sm">
-                    <div className="flex items-center gap-2 text-verm font-bold text-xs uppercase mb-4 pb-2 border-b border-line">
-                      <XCircle className="w-4 h-4 text-verm shrink-0" />
+                  <div className="hard-shadow-sm border-2 border-ink bg-card p-5 sm:p-6">
+                    <div className="mb-4 flex items-center gap-2 border-b border-line pb-2 text-xs font-bold text-verm uppercase">
+                      <XCircle className="h-4 w-4 shrink-0 text-verm" />
                       <span className="t-bangla-display">ফেসবুক পেইজে অর্ডার নেওয়ার ঝামেলা</span>
                     </div>
                     <ul className="space-y-4">
                       {drawbacks.map((d) => (
                         <li key={d.issue} className="text-xs sm:text-[13px]">
-                          <strong className="t-bangla-display text-ink block text-sm sm:text-base font-bold mb-1">
+                          <strong className="t-bangla-display mb-1 block text-sm font-bold text-ink sm:text-base">
                             ✕ {d.issue}
                           </strong>
-                          <span className="t-bangla-body text-mut leading-relaxed block">
+                          <span className="t-bangla-body block leading-relaxed text-mut">
                             {d.desc}
                           </span>
                         </li>
@@ -187,18 +192,18 @@ export default function SmallBusiness({
                   </div>
 
                   {/* Advantages of Own Website */}
-                  <div className="border-2 border-ink bg-card p-5 sm:p-6 hard-shadow-sm">
-                    <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase mb-4 pb-2 border-b border-line">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="hard-shadow-sm border-2 border-ink bg-card p-5 sm:p-6">
+                    <div className="mb-4 flex items-center gap-2 border-b border-line pb-2 text-xs font-bold text-emerald-700 uppercase">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                       <span className="t-bangla-display">লাইভ ওয়েবসাইটের সুপার পাওয়ার</span>
                     </div>
                     <ul className="space-y-4">
                       {websiteAdvantages.map((a) => (
                         <li key={a.benefit} className="text-xs sm:text-[13px]">
-                          <strong className="t-bangla-display text-emerald-800 block text-sm sm:text-base font-bold mb-1">
+                          <strong className="t-bangla-display mb-1 block text-sm font-bold text-emerald-800 sm:text-base">
                             ✓ {a.benefit}
                           </strong>
-                          <span className="t-bangla-body text-mut leading-relaxed block">
+                          <span className="t-bangla-body block leading-relaxed text-mut">
                             {a.desc}
                           </span>
                         </li>
@@ -211,15 +216,20 @@ export default function SmallBusiness({
 
             {/* TAB 2: Included Features Checklist */}
             {activeTab === 'features' && (
-              <div className="border-2 border-ink bg-card p-6 hard-shadow-sm mb-8">
-                <div className="t-bangla-display text-xs text-verm font-bold mb-3">সবকিছু এক প্যাকেজে সাজানো</div>
-                <div className="grid sm:grid-cols-2 gap-3.5">
+              <div className="hard-shadow-sm mb-8 border-2 border-ink bg-card p-6">
+                <div className="t-bangla-display mb-3 text-xs font-bold text-verm">
+                  সবকিছু এক প্যাকেজে সাজানো
+                </div>
+                <div className="grid gap-3.5 sm:grid-cols-2">
                   {includedFeatures.map((f) => (
-                    <div key={f} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-ink">
-                      <span className="w-5 h-5 bg-ink text-lime flex items-center justify-center shrink-0 mt-0.5 border border-ink">
-                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                    <div
+                      key={f}
+                      className="flex items-start gap-2.5 text-xs text-ink sm:text-[13px]"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-ink bg-ink text-lime">
+                        <Check className="h-3.5 w-3.5" strokeWidth={3} />
                       </span>
-                      <span className="t-bangla-body font-medium leading-relaxed">{f}</span>
+                      <span className="t-bangla-body leading-relaxed font-medium">{f}</span>
                     </div>
                   ))}
                 </div>
@@ -230,11 +240,11 @@ export default function SmallBusiness({
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={handleClaim}
-                className="group flex items-center gap-3 bg-verm text-paper pl-7 pr-2 py-3 text-sm font-bold tracking-wide hover:bg-ink transition-colors hard-shadow-sm"
+                className="group hard-shadow-sm flex items-center gap-3 bg-verm py-3 pr-2 pl-7 text-sm font-bold tracking-wide text-paper transition-colors hover:bg-ink"
               >
                 <span className="t-bangla-display font-bold">অফারটি বুক করুন</span>
-                <span className="w-9 h-9 bg-paper text-ink flex items-center justify-center group-hover:rotate-45 transition-transform">
-                  <ArrowRight className="w-4 h-4" />
+                <span className="flex h-9 w-9 items-center justify-center bg-paper text-ink transition-transform group-hover:rotate-45">
+                  <ArrowRight className="h-4 w-4" />
                 </span>
               </button>
 
@@ -242,23 +252,25 @@ export default function SmallBusiness({
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2 border-2 border-ink bg-card px-5 py-3 text-sm font-bold text-ink hover:bg-ink hover:text-paper transition-colors"
+                className="group flex items-center gap-2 border-2 border-ink bg-card px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-paper"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-500" />
-                <span className="t-bangla-display font-bold">হোয়াটসঅ্যাপে কথা বলুন ({BD_PHONE_DISPLAY})</span>
+                <MessageCircle className="h-4 w-4 text-emerald-500" />
+                <span className="t-bangla-display font-bold">
+                  হোয়াটসঅ্যাপে কথা বলুন ({BD_PHONE_DISPLAY})
+                </span>
               </a>
             </div>
           </div>
 
           {/* Right Column: Limited Time Ticket Box */}
           <div className="lg:col-span-5">
-            <div className="relative bg-ink text-paper border-2 border-ink p-6 sm:p-8 lg:p-9 hard-shadow-verm">
+            <div className="hard-shadow-verm relative border-2 border-ink bg-ink p-6 text-paper sm:p-8 lg:p-9">
               {/* perforation styling */}
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-paper-2 border-2 border-ink" />
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-6 h-6 rounded-full bg-paper-2 border-2 border-ink" />
+              <div className="absolute top-1/2 left-0 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-paper-2" />
+              <div className="absolute top-1/2 right-0 h-6 w-6 translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-paper-2" />
 
-              <div className="flex items-center justify-between mb-4">
-                <span className="t-mono text-[11px] text-lime font-bold tracking-wider uppercase">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="t-mono text-[11px] font-bold tracking-wider text-lime uppercase">
                   LIMITED TIME LAUNCH TICKET
                 </span>
                 <span className="t-mono text-[11px] text-paper/50">NO. 002 / 05</span>
@@ -266,77 +278,91 @@ export default function SmallBusiness({
 
               {/* Price Banner */}
               <div className="mb-4">
-                <div className="t-bangla-display text-xs text-paper/70 font-semibold mb-1">
+                <div className="t-bangla-display mb-1 text-xs font-semibold text-paper/70">
                   ওয়েবসাইট ডেভেলপমেন্ট ফি
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="t-bangla-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-lime font-extrabold tracking-tight">
+                  <span className="t-bangla-display text-3xl font-extrabold tracking-tight text-lime sm:text-4xl lg:text-5xl xl:text-6xl">
                     Starts with ৳5,000
                   </span>
-                  <span className="t-mono text-paper/40 line-through text-lg">
-                    ৳25,000
-                  </span>
+                  <span className="t-mono text-lg text-paper/40 line-through">৳25,000</span>
                 </div>
-                <div className="text-xs sm:text-[13px] text-paper/75 t-bangla-body mt-2 leading-relaxed">
-                  কাজের শুরুতে ৫০% অগ্রিম (৳২,৫০০) এবং ওয়েবসাইট পুরোপুরি লাইভ হওয়ার পর সন্তুষ্ট হয়ে বাকি ৫০% পরিশোধ করবেন।
+                <div className="t-bangla-body mt-2 text-xs leading-relaxed text-paper/75 sm:text-[13px]">
+                  কাজের শুরুতে ৫০% অগ্রিম (৳২,৫০০) এবং ওয়েবসাইট পুরোপুরি লাইভ হওয়ার পর সন্তুষ্ট হয়ে
+                  বাকি ৫০% পরিশোধ করবেন।
                 </div>
               </div>
 
               {/* Domain & Hosting Notice Card */}
-              <div className="bg-paper/10 border-2 border-line/30 p-4 mb-5">
+              <div className="mb-5 border-2 border-line/30 bg-paper/10 p-4">
                 <div className="flex items-start gap-3">
-                  <Globe className="w-4 h-4 text-lime shrink-0 mt-0.5" />
-                  <div className="text-xs sm:text-[13px] t-bangla-body text-paper/90 leading-relaxed">
-                    <strong className="text-lime font-bold">ডোমেইন ও হোস্টিং চার্জ: </strong>
-                    ১ বছরের জন্য .com ডোমেইন এবং সুপারফাস্ট ক্লাউড হোস্টিংয়ের খরচ মাত্র <strong>৩,০০০ টাকা</strong>, যা ক্লায়েন্ট সরাসরি বহন করবেন।
+                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                  <div className="t-bangla-body text-xs leading-relaxed text-paper/90 sm:text-[13px]">
+                    <strong className="font-bold text-lime">ডোমেইন ও হোস্টিং চার্জ: </strong>১ বছরের
+                    জন্য .com ডোমেইন এবং সুপারফাস্ট ক্লাউড হোস্টিংয়ের খরচ মাত্র{' '}
+                    <strong>৩,০০০ টাকা</strong>, যা ক্লায়েন্ট সরাসরি বহন করবেন।
                   </div>
                 </div>
               </div>
 
               {/* 60-Day Free Support Spotlight Box */}
-              <div className="bg-paper/10 border-2 border-lime/40 p-4 mb-6 relative overflow-hidden">
+              <div className="relative mb-6 overflow-hidden border-2 border-lime/40 bg-paper/10 p-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-lime text-ink flex items-center justify-center shrink-0 font-bold text-base">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-base font-bold text-ink">
                     60
                   </div>
                   <div>
-                    <div className="t-bangla-display font-bold text-lime text-sm sm:text-base">
+                    <div className="t-bangla-display text-sm font-bold text-lime sm:text-base">
                       ৬০ দিন সম্পূর্ণ ফ্রি ডেডিকেটেড সাপোর্ট
                     </div>
-                    <p className="t-bangla-body text-xs sm:text-[13px] text-paper/80 leading-relaxed mt-0.5">
-                      ওয়েবসাইট হ্যান্ডওভার করার পর টানা ৬০ দিন প্রোডাক্ট আপলোড, ব্যানার পরিবর্তন বা যেকোনো টেকনিক্যাল সমস্যা সমাধানে আমরা পাশে থাকব। এর জন্য কোনো বাড়তি ফি লাগবে না।
+                    <p className="t-bangla-body mt-0.5 text-xs leading-relaxed text-paper/80 sm:text-[13px]">
+                      ওয়েবসাইট হ্যান্ডওভার করার পর টানা ৬০ দিন প্রোডাক্ট আপলোড, ব্যানার পরিবর্তন বা
+                      যেকোনো টেকনিক্যাল সমস্যা সমাধানে আমরা পাশে থাকব। এর জন্য কোনো বাড়তি ফি লাগবে
+                      না।
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Key Commitments list */}
-              <div className="border-t border-dashed border-paper/25 pt-5 space-y-3 mb-6">
+              <div className="mb-6 space-y-3 border-t border-dashed border-paper/25 pt-5">
                 {[
                   ['ওয়েবসাইট ডেভেলপমেন্ট', 'শুরু মাত্র ৳৫,০০০ (৫০% শুরুতে এবং বাকি ৫০% কাজ শেষে)'],
-                  ['ডোমেইন ও ক্লাউড হোস্টিং', '১ বছরের জন্য ৩,০০০ টাকা (ক্লায়েন্ট সরাসরি বহন করবেন)'],
-                  ['অ্যাডমিন ড্যাশবোর্ড', 'মোবাইল এবং কম্পিউটার থেকে প্রোডাক্ট, স্টক ও অর্ডার নিয়ন্ত্রণ'],
+                  [
+                    'ডোমেইন ও ক্লাউড হোস্টিং',
+                    '১ বছরের জন্য ৩,০০০ টাকা (ক্লায়েন্ট সরাসরি বহন করবেন)',
+                  ],
+                  [
+                    'অ্যাডমিন ড্যাশবোর্ড',
+                    'মোবাইল এবং কম্পিউটার থেকে প্রোডাক্ট, স্টক ও অর্ডার নিয়ন্ত্রণ',
+                  ],
                   ['পেমেন্ট অপশন', 'বিকাশ, নগদ এবং ক্যাশ অন ডেলিভারি (COD)'],
                   ['কুরিয়ার সিস্টেম', 'Steadfast এবং Pathao অটোমেটিক পার্সেল বুকিং'],
-                  ['ফ্রি টেকনিক্যাল সাপোর্ট', '৬০ দিন যেকোনো প্রয়োজনে সম্পূর্ণ ফ্রি টেকনিক্যাল সাপোর্ট'],
+                  [
+                    'ফ্রি টেকনিক্যাল সাপোর্ট',
+                    '৬০ দিন যেকোনো প্রয়োজনে সম্পূর্ণ ফ্রি টেকনিক্যাল সাপোর্ট',
+                  ],
                 ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between items-center text-xs sm:text-[13px] gap-2">
-                    <span className="t-bangla-body text-paper/70 shrink-0">{k}</span>
-                    <span className="t-bangla-body text-paper font-semibold text-right">{v}</span>
+                  <div
+                    key={k}
+                    className="flex items-center justify-between gap-2 text-xs sm:text-[13px]"
+                  >
+                    <span className="t-bangla-body shrink-0 text-paper/70">{k}</span>
+                    <span className="t-bangla-body text-right font-semibold text-paper">{v}</span>
                   </div>
                 ))}
               </div>
 
               {/* Ticket Footnote */}
-              <div className="border-t border-paper/15 pt-4 flex flex-col gap-2">
+              <div className="flex flex-col gap-2 border-t border-paper/15 pt-4">
                 <button
                   onClick={handleClaim}
-                  className="w-full py-3 bg-lime text-ink font-bold text-xs uppercase tracking-wider hover:bg-verm hover:text-paper transition-colors flex items-center justify-center gap-2"
+                  className="flex w-full items-center justify-center gap-2 bg-lime py-3 text-xs font-bold tracking-wider text-ink uppercase transition-colors hover:bg-verm hover:text-paper"
                 >
                   <span className="t-bangla-display font-bold">এখনই অফারটি বুক করুন</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
-                <div className="t-mono text-[10px] text-paper/40 text-center tracking-widest mt-1">
+                <div className="t-mono mt-1 text-center text-[10px] tracking-widest text-paper/40">
                   OFFER VALID FOR FIRST 5 BUSINESSES THIS MONTH
                 </div>
               </div>
@@ -345,36 +371,36 @@ export default function SmallBusiness({
         </div>
 
         {/* Bottom Micro Trust Bar */}
-        <div className="grid sm:grid-cols-3 gap-px bg-line border-2 border-ink hard-shadow-sm">
-          <div className="bg-card p-4 sm:p-5 flex items-center gap-3.5">
-            <ShieldCheck className="w-6 h-6 text-verm shrink-0" />
+        <div className="hard-shadow-sm grid gap-px border-2 border-ink bg-line sm:grid-cols-3">
+          <div className="flex items-center gap-3.5 bg-card p-4 sm:p-5">
+            <ShieldCheck className="h-6 w-6 shrink-0 text-verm" />
             <div>
-              <strong className="t-bangla-display text-ink block text-sm sm:text-base font-bold">
+              <strong className="t-bangla-display block text-sm font-bold text-ink sm:text-base">
                 সহজ অ্যাডমিন ড্যাশবোর্ড
               </strong>
-              <span className="t-bangla-body text-xs sm:text-[13px] text-mut leading-snug">
+              <span className="t-bangla-body text-xs leading-snug text-mut sm:text-[13px]">
                 নিজের মোবাইল অথবা কম্পিউটার থেকেই সব প্রোডাক্ট ও স্টক সহজে পরিচালনা করুন।
               </span>
             </div>
           </div>
-          <div className="bg-card p-4 sm:p-5 flex items-center gap-3.5">
-            <Clock className="w-6 h-6 text-verm shrink-0" />
+          <div className="flex items-center gap-3.5 bg-card p-4 sm:p-5">
+            <Clock className="h-6 w-6 shrink-0 text-verm" />
             <div>
-              <strong className="t-bangla-display text-ink block text-sm sm:text-base font-bold">
+              <strong className="t-bangla-display block text-sm font-bold text-ink sm:text-base">
                 ৫ থেকে ৭ দিনে লাইভ ওয়েবসাইট
               </strong>
-              <span className="t-bangla-body text-xs sm:text-[13px] text-mut leading-snug">
+              <span className="t-bangla-body text-xs leading-snug text-mut sm:text-[13px]">
                 নির্ধারিত সময়ের মধ্যেই স্ট্যাজিং লিংক ও সম্পূর্ণ তৈরি অনলাইন শপ পেয়ে যাবেন।
               </span>
             </div>
           </div>
-          <div className="bg-card p-4 sm:p-5 flex items-center gap-3.5">
-            <Sparkles className="w-6 h-6 text-verm shrink-0" />
+          <div className="flex items-center gap-3.5 bg-card p-4 sm:p-5">
+            <Sparkles className="h-6 w-6 shrink-0 text-verm" />
             <div>
-              <strong className="t-bangla-display text-ink block text-sm sm:text-base font-bold">
+              <strong className="t-bangla-display block text-sm font-bold text-ink sm:text-base">
                 ৬০ দিন সম্পূর্ণ ফ্রি সাপোর্ট
               </strong>
-              <span className="t-bangla-body text-xs sm:text-[13px] text-mut leading-snug">
+              <span className="t-bangla-body text-xs leading-snug text-mut sm:text-[13px]">
                 অনলাইন ব্যবসা শুরুর প্রথম দুই মাস যেকোনো টেকনিক্যাল সহায়তায় পাশে থাকব।
               </span>
             </div>

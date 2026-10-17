@@ -93,48 +93,48 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink overflow-hidden w-full max-w-full"
+      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-28 lg:py-36"
     >
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
+        <div className="mb-16 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="t-label text-verm mb-4">(04) · HOW WE WORK</div>
-            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink leading-[0.95]">
+            <div className="t-label mb-4 text-verm">(04) · HOW WE WORK</div>
+            <h2 className="t-display text-4xl leading-[0.95] text-ink sm:text-6xl lg:text-8xl">
               Built from scratch.
               <br />
               <span className="text-verm">Completely for you.</span>
             </h2>
           </div>
-          <p className="text-mut max-w-md text-base lg:text-lg leading-relaxed">
-            We don&apos;t download templates or slap your logo on a hijacked theme. We partner with you,
-            understand your vision, and engineer every flow from the ground up.
+          <p className="max-w-md text-base leading-relaxed text-mut lg:text-lg">
+            We don&apos;t download templates or slap your logo on a hijacked theme. We partner with
+            you, understand your vision, and engineer every flow from the ground up.
           </p>
         </div>
 
         {/* The Stark Reality Contrast Banner */}
-        <div className="mb-20 border-2 border-ink bg-card hard-shadow-sm overflow-hidden">
-          <div className="px-6 py-4 border-b-2 border-ink bg-paper-2 flex flex-wrap items-center justify-between gap-4">
-            <span className="t-label text-ink font-bold">
+        <div className="hard-shadow-sm mb-20 overflow-hidden border-2 border-ink bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink bg-paper-2 px-6 py-4">
+            <span className="t-label font-bold text-ink">
               THE HARD TRUTH · TWO WAYS SOFTWARE GETS BUILT
             </span>
-            <span className="t-mono text-xs bg-verm text-paper px-2.5 py-0.5 font-bold">
+            <span className="t-mono bg-verm px-2.5 py-0.5 text-xs font-bold text-paper">
               WHY CHEAP DEVS FAIL YOUR BUSINESS
             </span>
           </div>
 
-          <div className="grid md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink">
+          <div className="grid divide-y-2 divide-ink md:grid-cols-2 md:divide-x-2 md:divide-y-0">
             {/* The Cheap Dev Trap */}
-            <div className="p-6 lg:p-8 bg-paper/40 space-y-4">
-              <div className="flex items-center gap-2.5 text-verm font-bold text-sm tracking-wide">
-                <XCircle className="w-5 h-5 shrink-0" />
+            <div className="space-y-4 bg-paper/40 p-6 lg:p-8">
+              <div className="flex items-center gap-2.5 text-sm font-bold tracking-wide text-verm">
+                <XCircle className="h-5 w-5 shrink-0" />
                 THE &quot;CHEAP DEV &amp; TEMPLATE RESELLER&quot; TRAP
               </div>
-              <p className="text-xs sm:text-sm text-mut leading-relaxed">
-                You ask for a website or app. They buy or pirate a bloated WordPress/Elementor theme,
-                swap your logo and text, and call it &quot;custom software.&quot;
+              <p className="text-xs leading-relaxed text-mut sm:text-sm">
+                You ask for a website or app. They buy or pirate a bloated WordPress/Elementor
+                theme, swap your logo and text, and call it &quot;custom software.&quot;
               </p>
-              <div className="space-y-2 pt-2 border-t border-line">
+              <div className="space-y-2 border-t border-line pt-2">
                 {[
                   'Crashes on mobile devices and takes 8+ seconds to load',
                   'Exposed database keys, zero security hardening, vulnerable to hacks',
@@ -142,7 +142,7 @@ export default function Process() {
                   'Zero understanding of your customers — generates no sales',
                 ].map((pt, i) => (
                   <div key={i} className="flex items-start gap-2 text-xs text-mut">
-                    <span className="text-verm font-bold mt-0.5">✕</span>
+                    <span className="mt-0.5 font-bold text-verm">✕</span>
                     <span>{pt}</span>
                   </div>
                 ))}
@@ -150,16 +150,16 @@ export default function Process() {
             </div>
 
             {/* The Rymthos Bespoke Standard */}
-            <div className="p-6 lg:p-8 bg-ink text-paper space-y-4">
-              <div className="flex items-center gap-2.5 text-lime font-bold text-sm tracking-wide">
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
+            <div className="space-y-4 bg-ink p-6 text-paper lg:p-8">
+              <div className="flex items-center gap-2.5 text-sm font-bold tracking-wide text-lime">
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
                 THE RYMTHOS PARTNERSHIP STANDARD
               </div>
-              <p className="text-xs sm:text-sm text-paper/80 leading-relaxed">
+              <p className="text-xs leading-relaxed text-paper/80 sm:text-sm">
                 We talk to you, document your exact requirements into a PRD, design around your
                 unique brand, and build clean, hand-crafted code from scratch.
               </p>
-              <div className="space-y-2 pt-2 border-t border-paper/20">
+              <div className="space-y-2 border-t border-paper/20 pt-2">
                 {[
                   'Sub-second load times & 100/100 mobile touch ergonomics',
                   'PostgreSQL/Supabase backend with strict Row-Level Security via MCP',
@@ -167,7 +167,7 @@ export default function Process() {
                   'You own 100% of your source code, domain, and repo forever',
                 ].map((pt, i) => (
                   <div key={i} className="flex items-start gap-2 text-xs text-paper/90">
-                    <span className="text-lime font-bold mt-0.5">✓</span>
+                    <span className="mt-0.5 font-bold text-lime">✓</span>
                     <span>{pt}</span>
                   </div>
                 ))}
@@ -178,20 +178,20 @@ export default function Process() {
 
         {/* The Visual Mind-Map / Connected Step Flow */}
         <div className="relative">
-          <div className="flex items-center justify-between mb-8">
+          <div className="mb-8 flex items-center justify-between">
             <div>
               <span className="t-label text-verm">THE INTERACTION FLOW</span>
-              <h3 className="t-display text-2xl sm:text-3xl text-ink mt-1">
+              <h3 className="t-display mt-1 text-2xl text-ink sm:text-3xl">
                 How we work together, step-by-step.
               </h3>
             </div>
-            <span className="hidden sm:inline-flex items-center gap-2 t-mono text-xs text-mut bg-paper border border-line px-3 py-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-verm" />
+            <span className="t-mono hidden items-center gap-2 border border-line bg-paper px-3 py-1.5 text-xs text-mut sm:inline-flex">
+              <Sparkles className="h-3.5 w-3.5 text-verm" />
               Click any step to inspect deliverables
             </span>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {workflowSteps.map((step, idx) => {
               const isSelected = activeStep === idx;
               const Icon = step.icon;
@@ -199,24 +199,24 @@ export default function Process() {
                 <div
                   key={step.num}
                   onClick={() => setActiveStep(idx)}
-                  className={`relative cursor-pointer transition-all duration-300 border-2 p-6 sm:p-7 flex flex-col justify-between ${
+                  className={`relative flex cursor-pointer flex-col justify-between border-2 p-6 transition-all duration-300 sm:p-7 ${
                     isSelected
-                      ? 'bg-ink text-paper border-ink hard-shadow-verm -translate-y-1'
-                      : 'bg-card text-ink border-ink hard-shadow-sm hover-raise'
+                      ? 'hard-shadow-verm -translate-y-1 border-ink bg-ink text-paper'
+                      : 'hard-shadow-sm hover-raise border-ink bg-card text-ink'
                   }`}
                 >
                   {/* Step header */}
                   <div>
-                    <div className="flex items-center justify-between mb-5">
+                    <div className="mb-5 flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span
-                          className={`w-10 h-10 border-2 flex items-center justify-center transition-colors ${
+                          className={`flex h-10 w-10 items-center justify-center border-2 transition-colors ${
                             isSelected
-                              ? 'bg-lime text-ink border-lime'
-                              : 'bg-paper-2 text-ink border-ink'
+                              ? 'border-lime bg-lime text-ink'
+                              : 'border-ink bg-paper-2 text-ink'
                           }`}
                         >
-                          <Icon className="w-4 h-4" />
+                          <Icon className="h-4 w-4" />
                         </span>
                         <span
                           className={`t-mono text-xs font-bold ${
@@ -229,8 +229,8 @@ export default function Process() {
                       <span
                         className={`t-label border px-2.5 py-1 ${
                           isSelected
-                            ? 'border-paper/30 text-paper/70 bg-paper/10'
-                            : 'border-line text-mut bg-paper'
+                            ? 'border-paper/30 bg-paper/10 text-paper/70'
+                            : 'border-line bg-paper text-mut'
                         }`}
                       >
                         {step.time}
@@ -238,19 +238,19 @@ export default function Process() {
                     </div>
 
                     <div
-                      className={`t-label text-[10px] tracking-widest mb-1.5 ${
+                      className={`t-label mb-1.5 text-[10px] tracking-widest ${
                         isSelected ? 'text-paper/50' : 'text-mut-2'
                       }`}
                     >
                       {step.phase} · {step.tag}
                     </div>
 
-                    <h4 className="t-display text-2xl sm:text-3xl mb-3 leading-snug">
+                    <h4 className="t-display mb-3 text-2xl leading-snug sm:text-3xl">
                       {step.title}
                     </h4>
 
                     <p
-                      className={`text-xs sm:text-sm leading-relaxed mb-6 ${
+                      className={`mb-6 text-xs leading-relaxed sm:text-sm ${
                         isSelected ? 'text-paper/80' : 'text-mut'
                       }`}
                     >
@@ -260,26 +260,22 @@ export default function Process() {
 
                   {/* Step deliverable footer */}
                   <div
-                    className={`pt-4 border-t ${
-                      isSelected ? 'border-paper/20' : 'border-line'
-                    }`}
+                    className={`border-t pt-4 ${isSelected ? 'border-paper/20' : 'border-line'}`}
                   >
                     <div
-                      className={`t-label text-[10px] mb-1 ${
+                      className={`t-label mb-1 text-[10px] ${
                         isSelected ? 'text-lime' : 'text-verm'
                       }`}
                     >
                       DELIVERABLE
                     </div>
                     <div
-                      className={`text-xs font-semibold ${
-                        isSelected ? 'text-paper' : 'text-ink'
-                      }`}
+                      className={`text-xs font-semibold ${isSelected ? 'text-paper' : 'text-ink'}`}
                     >
                       {step.deliverable}
                     </div>
                     <div
-                      className={`text-[11px] italic mt-2 ${
+                      className={`mt-2 text-[11px] italic ${
                         isSelected ? 'text-paper/60' : 'text-mut-2'
                       }`}
                     >
@@ -292,10 +288,10 @@ export default function Process() {
           </div>
 
           {/* Interactive Flow Summary Bar */}
-          <div className="mt-8 bg-paper border-2 border-ink p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 border-2 border-ink bg-paper p-5 sm:flex-row">
             <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-lime border border-ink pulse-dot" />
-              <span className="text-xs sm:text-sm font-semibold text-ink">
+              <span className="pulse-dot h-3 w-3 rounded-full border border-ink bg-lime" />
+              <span className="text-xs font-semibold text-ink sm:text-sm">
                 Selected: Step {workflowSteps[activeStep].num} — {workflowSteps[activeStep].title}
               </span>
             </div>
@@ -305,10 +301,10 @@ export default function Process() {
                 e.preventDefault();
                 document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="group inline-flex items-center gap-2 t-label text-verm hover:text-ink font-bold transition-colors"
+              className="group t-label inline-flex items-center gap-2 font-bold text-verm transition-colors hover:text-ink"
             >
               Start at Step 01 with a free strategy call
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
         </div>

@@ -85,11 +85,14 @@ export default function Assurance() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="assurance" className="relative py-28 lg:py-36 bg-paper-2 border-y-2 border-ink w-full max-w-full overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+    <section
+      id="assurance"
+      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-28 lg:py-36"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-14">
-          <div className="t-label text-verm mb-5">(11) · NO SURPRISES</div>
-          <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
+          <div className="t-label mb-5 text-verm">(11) · NO SURPRISES</div>
+          <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-8xl">
             Easy to start.
             <br />
             <span className="text-verm">Easier to stay.</span>
@@ -97,74 +100,74 @@ export default function Assurance() {
         </div>
 
         {/* checklists */}
-        <div className="grid lg:grid-cols-2 gap-5 mb-20">
-          <div className="bg-card border-2 border-ink p-8 hard-shadow-sm">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-9 h-9 bg-verm text-paper flex items-center justify-center">
-                <MessagesSquare className="w-4 h-4" />
+        <div className="mb-20 grid gap-5 lg:grid-cols-2">
+          <div className="hard-shadow-sm border-2 border-ink bg-card p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center bg-verm text-paper">
+                <MessagesSquare className="h-4 w-4" />
               </span>
               <h3 className="t-display text-2xl text-ink">What we’ll ask on the call</h3>
             </div>
             <ul className="space-y-4">
               {ask.map((a, i) => (
                 <li key={i} className="flex items-start gap-4 text-sm text-ink">
-                  <span className="t-mono text-xs text-verm pt-0.5">
+                  <span className="t-mono pt-0.5 text-xs text-verm">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {a}
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-mut mt-6">30 minutes. Free. No obligation, no pressure.</p>
+            <p className="mt-6 text-xs text-mut">30 minutes. Free. No obligation, no pressure.</p>
           </div>
 
-          <div className="bg-card border-2 border-ink p-8 hard-shadow-sm">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-9 h-9 bg-ink text-lime flex items-center justify-center">
-                <PackageCheck className="w-4 h-4" />
+          <div className="hard-shadow-sm border-2 border-ink bg-card p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center bg-ink text-lime">
+                <PackageCheck className="h-4 w-4" />
               </span>
               <h3 className="t-display text-2xl text-ink">Helpful to have ready</h3>
             </div>
             <ul className="space-y-4">
               {bring.map((b, i) => (
                 <li key={i} className="flex items-start gap-4 text-sm text-ink">
-                  <span className="t-mono text-xs text-mut pt-0.5">
+                  <span className="t-mono pt-0.5 text-xs text-mut">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {b}
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-mut mt-6">
+            <p className="mt-6 text-xs text-mut">
               Missing something? We’ll help you create it. That’s half the job.
             </p>
           </div>
         </div>
 
         {/* FAQ */}
-        <div className="max-w-3xl mx-auto mb-20">
-          <div className="t-label text-mut mb-6 text-center">Questions everyone asks</div>
-          <div className="border-2 border-ink bg-card divide-y divide-line">
+        <div className="mx-auto mb-20 max-w-3xl">
+          <div className="t-label mb-6 text-center text-mut">Questions everyone asks</div>
+          <div className="divide-y divide-line border-2 border-ink bg-card">
             {faqs.map((f, i) => (
               <div key={i}>
                 <button
                   onClick={() => setOpen(open === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left group"
+                  className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
                   <span
-                    className={`font-semibold text-sm lg:text-base transition-colors ${open === i ? 'text-verm' : 'text-ink group-hover:text-verm'}`}
+                    className={`text-sm font-semibold transition-colors lg:text-base ${open === i ? 'text-verm' : 'text-ink group-hover:text-verm'}`}
                   >
                     {f.q}
                   </span>
                   <Plus
-                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${open === i ? 'rotate-45 text-verm' : 'text-mut'}`}
+                    className={`h-4 w-4 shrink-0 transition-transform duration-300 ${open === i ? 'rotate-45 text-verm' : 'text-mut'}`}
                   />
                 </button>
                 <div
                   className={`grid transition-all duration-300 ${open === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-6 text-sm text-mut leading-relaxed">{f.a}</p>
+                    <p className="px-6 pb-6 text-sm leading-relaxed text-mut">{f.a}</p>
                   </div>
                 </div>
               </div>
@@ -173,10 +176,10 @@ export default function Assurance() {
         </div>
 
         {/* trust strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {trust.map((t) => (
-            <div key={t.t} className="flex items-center gap-3 bg-ink text-paper px-5 py-4">
-              <t.icon className="w-5 h-5 text-lime shrink-0" />
+            <div key={t.t} className="flex items-center gap-3 bg-ink px-5 py-4 text-paper">
+              <t.icon className="h-5 w-5 shrink-0 text-lime" />
               <span className="text-xs font-semibold tracking-wide">{t.t}</span>
             </div>
           ))}

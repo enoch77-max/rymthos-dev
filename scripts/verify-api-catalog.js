@@ -33,7 +33,11 @@ const mockContext = {
 };
 
 const catalogRes = await onRequest(mockContext);
-assert.strictEqual(nextCalled, false, 'Middleware should intercept /.well-known/api-catalog without calling next()');
+assert.strictEqual(
+  nextCalled,
+  false,
+  'Middleware should intercept /.well-known/api-catalog without calling next()'
+);
 assert.strictEqual(catalogRes.status, 200, 'HTTP status must be 200');
 const contentType = catalogRes.headers.get('Content-Type') || '';
 assert(
@@ -41,7 +45,11 @@ assert(
   `Content-Type must be application/linkset+json, got: "${contentType}"`
 );
 assert.strictEqual(catalogRes.headers.get('Vary'), 'Accept', 'Vary must include Accept');
-assert.strictEqual(catalogRes.headers.get('Access-Control-Allow-Origin'), '*', 'CORS must allow all origins');
+assert.strictEqual(
+  catalogRes.headers.get('Access-Control-Allow-Origin'),
+  '*',
+  'CORS must allow all origins'
+);
 assert(catalogRes.headers.has('Link'), 'Must include Link header');
 
 const catalogData = await catalogRes.json();
@@ -49,27 +57,41 @@ assert(Array.isArray(catalogData.linkset), 'Root object must have linkset array'
 assert(catalogData.linkset.length >= 1, 'linkset array must contain at least 1 entry');
 
 for (const entry of catalogData.linkset) {
-  assert(typeof entry.anchor === 'string' && entry.anchor.startsWith('https://'), `Anchor must be HTTPS URL: ${entry.anchor}`);
+  assert(
+    typeof entry.anchor === 'string' && entry.anchor.startsWith('https://'),
+    `Anchor must be HTTPS URL: ${entry.anchor}`
+  );
   if (entry['service-desc']) {
     assert(Array.isArray(entry['service-desc']), 'service-desc must be array');
     for (const desc of entry['service-desc']) {
-      assert(typeof desc.href === 'string' && desc.href.startsWith('https://'), `service-desc href must be valid URL: ${desc.href}`);
+      assert(
+        typeof desc.href === 'string' && desc.href.startsWith('https://'),
+        `service-desc href must be valid URL: ${desc.href}`
+      );
     }
   }
   if (entry['service-doc']) {
     assert(Array.isArray(entry['service-doc']), 'service-doc must be array');
     for (const doc of entry['service-doc']) {
-      assert(typeof doc.href === 'string' && doc.href.startsWith('https://'), `service-doc href must be valid URL: ${doc.href}`);
+      assert(
+        typeof doc.href === 'string' && doc.href.startsWith('https://'),
+        `service-doc href must be valid URL: ${doc.href}`
+      );
     }
   }
   if (entry.status) {
     assert(Array.isArray(entry.status), 'status must be array');
     for (const st of entry.status) {
-      assert(typeof st.href === 'string' && st.href.startsWith('https://'), `status href must be valid URL: ${st.href}`);
+      assert(
+        typeof st.href === 'string' && st.href.startsWith('https://'),
+        `status href must be valid URL: ${st.href}`
+      );
     }
   }
 }
-console.log(`   ✓ RFC 9727 API Catalog validated with ${catalogData.linkset.length} registered APIs`);
+console.log(
+  `   ✓ RFC 9727 API Catalog validated with ${catalogData.linkset.length} registered APIs`
+);
 
 // ----------------------------------------------------------------------------
 // Test 2: Edge Middleware - HEAD /.well-known/api-catalog & OPTIONS
@@ -124,13 +146,22 @@ console.log('5. Testing static files and Cloudflare _headers...');
 const pubWellKnown = path.join(rootDir, 'public', '.well-known', 'api-catalog');
 assert(fs.existsSync(pubWellKnown), 'public/.well-known/api-catalog must exist');
 const pubCatalogContent = JSON.parse(fs.readFileSync(pubWellKnown, 'utf-8'));
-assert(Array.isArray(pubCatalogContent.linkset), 'public/.well-known/api-catalog must be valid linkset JSON');
+assert(
+  Array.isArray(pubCatalogContent.linkset),
+  'public/.well-known/api-catalog must be valid linkset JSON'
+);
 
 const pubHeaders = path.join(rootDir, 'public', '_headers');
 assert(fs.existsSync(pubHeaders), 'public/_headers must exist');
 const headersText = fs.readFileSync(pubHeaders, 'utf-8');
-assert(headersText.includes('/.well-known/api-catalog'), 'public/_headers must configure /.well-known/api-catalog');
-assert(headersText.includes('application/linkset+json'), 'public/_headers must specify application/linkset+json');
+assert(
+  headersText.includes('/.well-known/api-catalog'),
+  'public/_headers must configure /.well-known/api-catalog'
+);
+assert(
+  headersText.includes('application/linkset+json'),
+  'public/_headers must specify application/linkset+json'
+);
 console.log('   ✓ Static files and Cloudflare Pages _headers correctly staged');
 
 // ----------------------------------------------------------------------------

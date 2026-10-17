@@ -46,7 +46,8 @@ body {
 }
 
 body {
-  font-family: 'Instrument Sans', 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+  font-family:
+    'Instrument Sans', 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
   background: #f4f4f0;
   color: #101013;
   -webkit-font-smoothing: antialiased;
@@ -118,7 +119,7 @@ body {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 0.92;
+  line-height: 0.95;
 }
 .t-bangla-display {
   font-family: 'Anek Bangla', 'Noto Sans Bengali', 'Baloo Da 2', sans-serif;
@@ -297,6 +298,7 @@ body {
   pointer-events: none;
   z-index: 60;
   opacity: 0.035;
+  transform: translateZ(0);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 

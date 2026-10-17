@@ -10,9 +10,8 @@ import {
   ArrowUpRight,
   Check,
 } from 'lucide-react';
-import founderPhoto from '../assets/founder.jpg';
-
-type LegalDoc = 'terms' | 'privacy';
+import founderPhoto from '../../assets/founder.jpg';
+import type { LegalDoc } from '../../types';
 
 import {
   WEB3FORMS_KEY,
@@ -23,7 +22,7 @@ import {
   SA_PHONE_RAW,
   BD_PHONE_DISPLAY,
   ALT_WA_NUMBER,
-} from '../lib/lead';
+} from '../../lib/lead';
 
 const methods = [
   {
@@ -194,29 +193,32 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
   const label = 't-label text-mut block mb-2';
 
   return (
-    <section id="contact" className="relative py-28 lg:py-36 bg-paper-2 border-t-2 border-ink w-full max-w-full overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
+    <section
+      id="contact"
+      className="relative w-full max-w-full overflow-hidden border-t-2 border-ink bg-paper-2 py-28 lg:py-36"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-16">
-          <div className="t-label text-verm mb-5">(12) · CONTACT</div>
-          <h2 className="t-display text-4xl sm:text-6xl lg:text-9xl text-ink">
+          <div className="t-label mb-5 text-verm">(12) · CONTACT</div>
+          <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-9xl">
             Let's make
             <br />
             something <span className="text-verm">worth shipping.</span>
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10">
+        <div className="grid gap-10 lg:grid-cols-12">
           {/* form */}
           <div className="lg:col-span-7">
             {status === 'sent' ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-card border-2 border-ink hard-shadow p-12 text-center"
+                className="hard-shadow border-2 border-ink bg-card p-12 text-center"
               >
-                <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto mb-4" />
-                <h3 className="t-display text-4xl text-ink mb-2">Brief delivered.</h3>
-                <p className="text-mut max-w-sm mx-auto mb-6 leading-relaxed">
+                <CheckCircle2 className="mx-auto mb-4 h-14 w-14 text-emerald-600" />
+                <h3 className="t-display mb-2 text-4xl text-ink">Brief delivered.</h3>
+                <p className="mx-auto mb-6 max-w-sm leading-relaxed text-mut">
                   {via === 'inbox'
                     ? 'It\u2019s on its way to our inbox right now. Expect a reply within 24 hours, usually much sooner.'
                     : 'Your message just opened in WhatsApp, composed and ready to send. Expect a reply within 24 hours.'}
@@ -224,13 +226,13 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                 <div className="flex flex-wrap items-center justify-center gap-4">
                   <button
                     onClick={openEmail}
-                    className="text-sm font-semibold text-ink underline decoration-verm decoration-2 underline-offset-4 hover:text-verm transition-colors"
+                    className="text-sm font-semibold text-ink underline decoration-verm decoration-2 underline-offset-4 transition-colors hover:text-verm"
                   >
                     Prefer email? Send it there instead
                   </button>
                   <button
                     onClick={() => setStatus('idle')}
-                    className="t-label text-mut border border-line px-3 py-2 hover:border-ink hover:text-ink transition-colors"
+                    className="t-label border border-line px-3 py-2 text-mut transition-colors hover:border-ink hover:text-ink"
                   >
                     Write another
                   </button>
@@ -240,29 +242,29 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-card border-2 border-ink hard-shadow p-12 text-center"
+                className="hard-shadow border-2 border-ink bg-card p-12 text-center"
               >
-                <h3 className="t-display text-3xl text-ink mb-2">Couldn't send.</h3>
-                <p className="text-mut max-w-sm mx-auto mb-6">
+                <h3 className="t-display mb-2 text-3xl text-ink">Couldn't send.</h3>
+                <p className="mx-auto mb-6 max-w-sm text-mut">
                   No worries. Send the same brief directly:
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
                     onClick={openWhatsApp}
-                    className="bg-[#25D366] text-paper px-5 py-3 text-sm font-semibold hover:bg-ink transition-colors"
+                    className="bg-[#25D366] px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink"
                   >
                     Send via WhatsApp
                   </button>
                   <button
                     onClick={openEmail}
-                    className="border-2 border-ink px-5 py-3 text-sm font-semibold hover:bg-ink hover:text-paper transition-colors"
+                    className="border-2 border-ink px-5 py-3 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper"
                   >
                     Send via Email
                   </button>
                 </div>
                 <button
                   onClick={() => setStatus('idle')}
-                  className="block mx-auto mt-5 t-label text-mut hover:text-ink transition-colors"
+                  className="t-label mx-auto mt-5 block text-mut transition-colors hover:text-ink"
                 >
                   Back to form
                 </button>
@@ -270,9 +272,9 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
             ) : (
               <form
                 onSubmit={submit}
-                className="bg-card border-2 border-ink hard-shadow p-8 lg:p-10 space-y-7"
+                className="hard-shadow space-y-7 border-2 border-ink bg-card p-8 lg:p-10"
               >
-                <div className="grid sm:grid-cols-2 gap-7">
+                <div className="grid gap-7 sm:grid-cols-2">
                   <div>
                     <label htmlFor="name" className={label}>
                       Your name
@@ -301,7 +303,7 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                     />
                   </div>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-7">
+                <div className="grid gap-7 sm:grid-cols-2">
                   <div>
                     <label htmlFor="project-type" className={label}>
                       Project type
@@ -310,7 +312,7 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                       id="project-type"
                       value={form.type}
                       onChange={(e) => setForm({ ...form, type: e.target.value })}
-                      className={`${field} appearance-none cursor-pointer`}
+                      className={`${field} cursor-pointer appearance-none`}
                     >
                       {['Website', 'E-Commerce', 'Mobile App', 'Web App', 'Branding', 'Other'].map(
                         (o) => (
@@ -327,7 +329,7 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                       id="budget"
                       value={form.budget}
                       onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                      className={`${field} appearance-none cursor-pointer`}
+                      className={`${field} cursor-pointer appearance-none`}
                     >
                       {['Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+'].map(
                         (o) => (
@@ -363,7 +365,7 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                   aria-hidden="true"
                   className="hidden"
                 />
-                <label className="flex items-start gap-3 cursor-pointer group pt-2">
+                <label className="group flex cursor-pointer items-start gap-3 pt-2">
                   <input
                     type="checkbox"
                     required
@@ -372,18 +374,18 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                     className="sr-only"
                   />
                   <span
-                    className={`w-5 h-5 border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors ${
                       agree ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
                     }`}
                   >
-                    {agree && <Check className="w-3 h-3 text-paper" strokeWidth={3} />}
+                    {agree && <Check className="h-3 w-3 text-paper" strokeWidth={3} />}
                   </span>
-                  <span className="text-xs text-mut leading-relaxed">
+                  <span className="text-xs leading-relaxed text-mut">
                     I’ve read and agree to the{' '}
                     <button
                       type="button"
                       onClick={() => onOpenLegal('terms')}
-                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors"
+                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 transition-colors hover:text-verm"
                     >
                       Terms &amp; Conditions
                     </button>{' '}
@@ -391,7 +393,7 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                     <button
                       type="button"
                       onClick={() => onOpenLegal('privacy')}
-                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors"
+                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 transition-colors hover:text-verm"
                     >
                       Privacy Policy
                     </button>
@@ -403,11 +405,11 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="group flex items-center gap-3 bg-ink text-paper pl-7 pr-2 py-2.5 text-sm font-semibold tracking-wide hover:bg-verm transition-colors hard-shadow-sm disabled:opacity-60"
+                    className="group hard-shadow-sm flex items-center gap-3 bg-ink py-2.5 pr-2 pl-7 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-verm disabled:opacity-60"
                   >
                     {status === 'sending' ? 'Sending…' : 'Send the brief'}
-                    <span className="w-9 h-9 bg-paper text-ink flex items-center justify-center group-hover:rotate-45 transition-transform">
-                      <Send className="w-4 h-4" />
+                    <span className="flex h-9 w-9 items-center justify-center bg-paper text-ink transition-transform group-hover:rotate-45">
+                      <Send className="h-4 w-4" />
                     </span>
                   </button>
                   <span className="t-label text-mut">
@@ -418,7 +420,7 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                     <button
                       type="button"
                       onClick={openEmail}
-                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 hover:text-verm transition-colors"
+                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 transition-colors hover:text-verm"
                     >
                       email
                     </button>
@@ -429,9 +431,9 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
           </div>
 
           {/* channels */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="space-y-4 lg:col-span-5">
             {/* who answers — identity at the moment of commitment */}
-            <div className="flex items-center gap-4 bg-ink text-paper p-4">
+            <div className="flex items-center gap-4 bg-ink p-4 text-paper">
               <img
                 src={founderPhoto}
                 onError={(e) => {
@@ -441,13 +443,13 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                 alt="Md. Billal Hossain"
                 loading="lazy"
                 style={{ objectPosition: '50% 18%' }}
-                className="w-12 h-12 object-cover border-2 border-paper/20 grayscale"
+                className="h-12 w-12 border-2 border-paper/20 object-cover grayscale"
               />
               <div>
                 <div className="text-sm font-semibold">
                   A real human answers. Never a ticket queue.
                 </div>
-                <div className="t-label text-paper/50 mt-1">Real replies · within 24h</div>
+                <div className="t-label mt-1 text-paper/50">Real replies · within 24h</div>
               </div>
             </div>
 
@@ -459,25 +461,25 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                   href={m.href}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center gap-5 bg-card border-2 border-ink p-5 hover:bg-ink hover:text-paper transition-colors hard-shadow-sm"
+                  className="group hard-shadow-sm flex items-center gap-5 border-2 border-ink bg-card p-5 transition-colors hover:bg-ink hover:text-paper"
                 >
-                  <span className="w-11 h-11 bg-paper-2 border-2 border-ink flex items-center justify-center group-hover:bg-verm group-hover:border-verm transition-colors">
-                    <m.icon className="w-4 h-4" />
+                  <span className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-paper-2 transition-colors group-hover:border-verm group-hover:bg-verm">
+                    <m.icon className="h-4 w-4" />
                   </span>
-                  <div className="flex-1 min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="t-label text-mut group-hover:text-paper/50">{m.label}</div>
-                    <div className="font-semibold truncate">{m.value}</div>
+                    <div className="truncate font-semibold">{m.value}</div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                 </a>
               );
             })}
 
-            <div className="bg-ink text-paper border-2 border-ink p-6">
-              <div className="t-label text-paper/50 mb-3">What happens next</div>
-              <p className="text-sm text-paper/80 leading-relaxed">
+            <div className="border-2 border-ink bg-ink p-6 text-paper">
+              <div className="t-label mb-3 text-paper/50">What happens next</div>
+              <p className="text-sm leading-relaxed text-paper/80">
                 Scope and fixed quote within{' '}
-                <span className="text-lime font-semibold">48 hours</span>. Currently booking the
+                <span className="font-semibold text-lime">48 hours</span>. Currently booking the
                 next sprint.
               </p>
             </div>

@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS public.audit_reports (
   tech_stack_detected  TEXT[],
   lead_id              UUID REFERENCES public.leads(id) ON DELETE SET NULL,
   ip_hash              TEXT,                   -- Anonymized IP hash for rate limiting
-  visitor_token        TEXT                    -- Anonymous client-side token for browser rate limiting
+  visitor_token        TEXT,                   -- Anonymous client-side token for browser rate limiting
+  technical_fingerprint TEXT                   -- Smart cache fingerprint (hash of title, server, and detected stack)
 );
 
 -- Indexes for lightning queries in Supabase Table Editor
@@ -53,6 +54,7 @@ CREATE INDEX IF NOT EXISTS idx_audit_reports_created_at ON public.audit_reports 
 CREATE INDEX IF NOT EXISTS idx_audit_reports_domain ON public.audit_reports (domain);
 CREATE INDEX IF NOT EXISTS idx_audit_reports_ip_hash ON public.audit_reports (ip_hash);
 CREATE INDEX IF NOT EXISTS idx_audit_reports_visitor_token ON public.audit_reports (visitor_token);
+CREATE INDEX IF NOT EXISTS idx_audit_reports_technical_fingerprint ON public.audit_reports (technical_fingerprint);
 
 -- ============================================================
 -- 4. ROW LEVEL SECURITY (RLS) LOCKDOWN

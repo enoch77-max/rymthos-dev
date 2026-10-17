@@ -1,0 +1,14 @@
+export { default as Hero } from './Hero';
+export { default as Services } from './Services';
+export { default as Outcomes } from './Outcomes';
+export { default as WhyUs } from './WhyUs';
+export { default as Process } from './Process';
+export { default as Projects } from './Projects';
+export { default as AuditBand } from './AuditBand';
+export { default as Payments } from './Payments';
+export { default as Pricing } from './Pricing';
+export { default as SmallBusiness } from './SmallBusiness';
+export { default as FeatureStore } from './FeatureStore';
+export { default as Care } from './Care';
+export { default as Assurance } from './Assurance';
+export { default as Contact } from './Contact';

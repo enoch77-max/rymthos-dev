@@ -44,7 +44,10 @@ export async function onRequest(context: EventContext): Promise<Response> {
   const pathname = url.pathname.toLowerCase().replace(/\/$/, '') || '/';
 
   // Handle CORS preflight for API and well-known endpoints
-  if (method === 'OPTIONS' && (pathname.startsWith('/api') || pathname.startsWith('/.well-known'))) {
+  if (
+    method === 'OPTIONS' &&
+    (pathname.startsWith('/api') || pathname.startsWith('/.well-known'))
+  ) {
     return new Response(null, {
       status: 204,
       headers: {
@@ -114,7 +117,9 @@ export async function onRequest(context: EventContext): Promise<Response> {
 
   if (pathname === '/api/lead-pipeline/health' || pathname === '/api/lead/health') {
     return new Response(
-      method === 'HEAD' ? null : JSON.stringify({ status: 'ok', healthy: true, service: 'lead-pipeline' }),
+      method === 'HEAD'
+        ? null
+        : JSON.stringify({ status: 'ok', healthy: true, service: 'lead-pipeline' }),
       {
         status: 200,
         headers: {
@@ -127,7 +132,9 @@ export async function onRequest(context: EventContext): Promise<Response> {
 
   if (pathname === '/api/web-audit/health' || pathname === '/api/audit/health') {
     return new Response(
-      method === 'HEAD' ? null : JSON.stringify({ status: 'ok', healthy: true, service: 'web-audit' }),
+      method === 'HEAD'
+        ? null
+        : JSON.stringify({ status: 'ok', healthy: true, service: 'web-audit' }),
       {
         status: 200,
         headers: {
@@ -259,7 +266,6 @@ export async function onRequest(context: EventContext): Promise<Response> {
     });
   }
 
-
   // 6. Pass through to static assets / SPA with RFC 8288 & RFC 9727 discovery header
   const response = await context.next();
 
@@ -323,4 +329,3 @@ export async function onRequest(context: EventContext): Promise<Response> {
     headers: newHeaders,
   });
 }
-

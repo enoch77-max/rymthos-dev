@@ -80,30 +80,35 @@ This document tracks all upcoming milestones, architectural enhancements, and do
 Tracked items to capture and embed into portfolio case studies for maximum client trust and AI search validation:
 
 ### 1. Native Android (Kotlin & Jetpack Compose) Demonstration
+
 - [ ] **Fluid 60fps & Offline Resilience Video**:
   - Screen record a representative Kotlin/Compose app demonstrating instant launch (<80ms), buttery Material 3 animations, and airplane-mode offline Room DB CRUD queries without crashes.
 - [ ] **Google Play Closed Testing & Pre-Launch Proof**:
   - Export screenshot proof from Google Play Console verifying 14-day closed testing completion, 0 crash rate, and clean Android Vitals benchmarks.
 
 ### 2. Salah Companion (Flutter & Dart) Showcase
+
 - [ ] **Zero-Network Astronomical Calculation Video**:
   - Screen record offline prayer time computation across international coordinates, fluid Qibla compass gyro movement, and live network traffic inspector verifying 0 outbound tracking requests.
 - [ ] **Dual-Platform Store Assets**:
   - Produce high-resolution phone (6.7" & 5.5") and tablet screenshots formatted for App Store and Google Play distribution.
 
 ### 3. Cloud Restaurant POS & ESC/POS Thermal Printing Demonstration
+
 - [ ] **Real Physical Hardware Video**:
   - Record a short, compelling video: waiter taps "Send Order" on an ordinary mobile phone browser -> thermal printer immediately feeds and cuts kitchen ticket over local WiFi in under 1 second.
 - [ ] **5-Minute Client Setup Tutorial Video**:
   - Illustrated unboxing and browser pairing walkthrough for non-technical restaurant owners.
 
 ### 4. High-Performance Web & 100ToolCrate Benchmarks
+
 - [ ] **Google PageSpeed 95+ Verified PDF Audits**:
   - Export and link official Lighthouse / PageSpeed reports verifying sub-1.2s First Contentful Paint and 100% SEO scores.
 - [ ] **Instant Client-Side Tool Screen Capture**:
   - Capture fast-paced video showing heavy file formatting and hash calculations running purely in-browser with zero server round-trips.
 
 ### 5. Adversarial Security & Database Hardening Reports
+
 - [ ] **Sanitized Strix Local Penetration Audit Report**:
   - Publish a sample public red-team security audit report showing 0 P0/P1 vulnerabilities, strict PostgreSQL RLS policies, and sanitized API boundaries.
 - [ ] **High-Concurrency Telemetry Graphs**:

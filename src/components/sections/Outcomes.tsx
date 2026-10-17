@@ -63,51 +63,51 @@ const go = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior
 
 export default function Outcomes() {
   return (
-    <section id="outcomes" className="relative py-28 lg:py-36 w-full max-w-full overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
-        <div className="grid lg:grid-cols-12 gap-8 mb-14 items-end">
+    <section id="outcomes" className="relative w-full max-w-full overflow-hidden py-28 lg:py-36">
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+        <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="t-label text-verm mb-5">(02) · OUTCOMES</div>
-            <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl text-ink">
+            <div className="t-label mb-5 text-verm">(02) · OUTCOMES</div>
+            <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-8xl">
               Before us.
               <br />
               <span className="text-verm">After us.</span>
             </h2>
           </div>
-          <p className="lg:col-span-5 text-mut leading-relaxed max-w-md">
+          <p className="max-w-md leading-relaxed text-mut lg:col-span-5">
             No invented reviews, just the measurable shift every project is engineered to produce.
             This is the standard we hold ourselves to.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((r) => (
             <button
               type="button"
               key={r.note}
               onClick={() => go(r.to)}
-              className="group bg-card border-2 border-ink p-6 hover-raise text-left cursor-pointer w-full"
+              className="group hover-raise w-full cursor-pointer border-2 border-ink bg-card p-6 text-left"
               aria-label={`${r.after} — ${r.cta}`}
             >
-              <div className="flex items-center justify-between mb-6">
-                <span className="w-10 h-10 bg-paper-2 border-2 border-ink flex items-center justify-center group-hover:bg-lime transition-colors">
-                  <r.icon className="w-4 h-4" />
+              <div className="mb-6 flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-paper-2 transition-colors group-hover:bg-lime">
+                  <r.icon className="h-4 w-4" />
                 </span>
-                <span className="t-label text-mut-2 group-hover:text-verm transition-colors">
+                <span className="t-label text-mut-2 transition-colors group-hover:text-verm">
                   {r.note}
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-sm text-mut line-through decoration-verm decoration-2 flex-1">
+                <span className="flex-1 text-sm text-mut line-through decoration-verm decoration-2">
                   {r.before}
                 </span>
-                <span className="w-9 h-9 border-2 border-ink flex items-center justify-center shrink-0 bg-paper group-hover:bg-verm group-hover:border-verm transition-colors">
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-ink bg-paper transition-colors group-hover:border-verm group-hover:bg-verm">
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
-              <div className="t-display text-2xl text-ink mt-3">{r.after}</div>
+              <div className="t-display mt-3 text-2xl text-ink">{r.after}</div>
               <div className="mt-3 h-4 overflow-hidden">
-                <span className="t-label text-verm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 inline-block">
+                <span className="t-label inline-block translate-y-2 text-verm opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   {r.cta} →
                 </span>
               </div>

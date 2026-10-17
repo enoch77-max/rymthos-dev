@@ -11,6 +11,7 @@ canonical_url: https://rymthos.dev
 If you have ever talked to a restaurant owner about their point-of-sale (POS) system, you know the frustration.
 
 Legacy POS companies lock restaurant owners into predatory vendor contracts:
+
 - **$1,500+ proprietary touchscreen terminals** with sluggish 10-year-old hardware.
 - **$150/month ongoing software subscriptions** per terminal.
 - **Expensive on-site cabling teams** required just to connect a kitchen receipt printer to a counter.
@@ -29,10 +30,11 @@ Here is how we architected a 100% cloud-based restaurant suite that runs on any 
 Instead of forcing restaurant staff to download an app from Google Play or Apple App Store (which requires MDM setups and updates), we built the waiter ordering interface as an installable **Progressive Web App (PWA)** using Next.js.
 
 ### The Experience:
+
 1. When a new waiter joins the team, the manager shares a private QR code or link.
-2. The waiter opens the link on their iPhone or Android phone and taps *"Add to Home Screen"*.
+2. The waiter opens the link on their iPhone or Android phone and taps _"Add to Home Screen"_.
 3. They get a full-screen, native-feeling app interface with zero install delays.
-4. When they tap on table 4, add two burgers with extra cheese, and hit *"Send Order"*, an event fires over a secure WebSocket in less than **50 milliseconds**.
+4. When they tap on table 4, add two burgers with extra cheese, and hit _"Send Order"_, an event fires over a secure WebSocket in less than **50 milliseconds**.
 
 ---
 
@@ -53,6 +55,7 @@ The thermal printer immediately feeds and cuts the order ticket with table numbe
 ## 3. The 5-Minute Zero-Cabling Setup
 
 Because the software talks to standard network standards:
+
 1. The restaurant owner orders any standard ESC/POS printer from Amazon or local suppliers for ~$45.
 2. They plug it into wall power and connect it to their WiFi router with one cable.
 3. They open their private URL on their counter laptop or tablet.

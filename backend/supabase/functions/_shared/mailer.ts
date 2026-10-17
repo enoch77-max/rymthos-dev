@@ -20,13 +20,15 @@ export interface SendEmailResult {
 
 export async function sendEmail(payload: SendEmailPayload): Promise<SendEmailResult> {
   const resendApiKey = Deno.env.get('RESEND_API_KEY') || SECRETS.RESEND_API_KEY;
-  const gmailUser = Deno.env.get('GMAIL_APP_USER') || SECRETS.GMAIL_APP_USER || 'rymthos.dev@gmail.com';
+  const gmailUser =
+    Deno.env.get('GMAIL_APP_USER') || SECRETS.GMAIL_APP_USER || 'rymthos.dev@gmail.com';
   const gmailPass = Deno.env.get('GMAIL_APP_PASSWORD') || SECRETS.GMAIL_APP_PASSWORD;
 
   // 1. Primary: Resend HTTP API
   if (resendApiKey) {
     try {
-      const fromAddress = payload.from || 'Md. Billal Hossain — Rymthos Dev <onboarding@resend.dev>';
+      const fromAddress =
+        payload.from || 'Md. Billal Hossain — Rymthos Dev <onboarding@resend.dev>';
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -45,7 +47,7 @@ export async function sendEmail(payload: SendEmailPayload): Promise<SendEmailRes
       if (res.ok && data?.id) {
         return { success: true, messageId: data.id, provider: 'resend' };
       }
-      
+
       // If Resend failed with domain/sender restriction, record error but try fallback
       console.warn('Resend API returned non-200:', res.status, data);
       if (!gmailPass) {
@@ -99,6 +101,7 @@ export async function sendEmail(payload: SendEmailPayload): Promise<SendEmailRes
   return {
     success: false,
     provider: 'none',
-    error: 'No email service credentials configured. Please set RESEND_API_KEY or GMAIL_APP_PASSWORD in Supabase Edge Secrets.',
+    error:
+      'No email service credentials configured. Please set RESEND_API_KEY or GMAIL_APP_PASSWORD in Supabase Edge Secrets.',
   };
 }

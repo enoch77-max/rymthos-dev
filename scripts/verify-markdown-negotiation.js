@@ -110,10 +110,22 @@ assert(
 
 // Verify Link header on HTML response per RFC 8288 & RFC 9727
 const browserLinkHeader = browserResponse.headers.get('Link') || '';
-assert(browserLinkHeader.includes('rel="api-catalog"'), 'Missing rel="api-catalog" in HTML Link header');
-assert(browserLinkHeader.includes('rel="service-desc"'), 'Missing rel="service-desc" in HTML Link header');
-assert(browserLinkHeader.includes('rel="service-doc"'), 'Missing rel="service-doc" in HTML Link header');
-assert(browserLinkHeader.includes('rel="describedby"'), 'Missing rel="describedby" in HTML Link header');
+assert(
+  browserLinkHeader.includes('rel="api-catalog"'),
+  'Missing rel="api-catalog" in HTML Link header'
+);
+assert(
+  browserLinkHeader.includes('rel="service-desc"'),
+  'Missing rel="service-desc" in HTML Link header'
+);
+assert(
+  browserLinkHeader.includes('rel="service-doc"'),
+  'Missing rel="service-doc" in HTML Link header'
+);
+assert(
+  browserLinkHeader.includes('rel="describedby"'),
+  'Missing rel="describedby" in HTML Link header'
+);
 console.log(`   ✓ Browser Link header verified: ${browserLinkHeader}`);
 
 const browserBody = await browserResponse.text();
@@ -136,7 +148,10 @@ assert(fs.existsSync('public/index.md'), 'public/index.md must exist');
 assert(fs.existsSync('public/services.md'), 'public/services.md must exist');
 assert(fs.existsSync('public/llms.txt'), 'public/llms.txt must exist');
 assert(fs.existsSync('public/llms-full.txt'), 'public/llms-full.txt must exist');
-assert(fs.existsSync('public/.well-known/api-catalog'), 'public/.well-known/api-catalog must exist');
+assert(
+  fs.existsSync('public/.well-known/api-catalog'),
+  'public/.well-known/api-catalog must exist'
+);
 assert(fs.existsSync('public/api/web-audit.json'), 'public/api/web-audit.json must exist');
 assert(fs.existsSync('public/api/lead-pipeline.json'), 'public/api/lead-pipeline.json must exist');
 
@@ -147,6 +162,10 @@ assert(fs.existsSync('dist/llms-full.txt'), 'dist/llms-full.txt must exist');
 assert(fs.existsSync('dist/.well-known/api-catalog'), 'dist/.well-known/api-catalog must exist');
 assert(fs.existsSync('dist/api/web-audit.json'), 'dist/api/web-audit.json must exist');
 assert(fs.existsSync('dist/api/lead-pipeline.json'), 'dist/api/lead-pipeline.json must exist');
-console.log('   ✓ All static markdown, API catalog, and OpenAPI files verified in public/ and dist/');
+console.log(
+  '   ✓ All static markdown, API catalog, and OpenAPI files verified in public/ and dist/'
+);
 
-console.log('\nALL 5 TEST MARKS PASSED! Link Response Headers & Content Negotiation are 100% compliant.');
+console.log(
+  '\nALL 5 TEST MARKS PASSED! Link Response Headers & Content Negotiation are 100% compliant.'
+);

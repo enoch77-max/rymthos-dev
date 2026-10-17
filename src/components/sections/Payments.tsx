@@ -1,5 +1,5 @@
 import { CreditCard, Landmark, Globe2, ShieldCheck } from 'lucide-react';
-import { localLogos, globalLogos, PaymentLogo } from './PaymentLogo';
+import { localLogos, globalLogos, PaymentLogo } from '../ui/PaymentLogo';
 
 function LogoRow({ logos, reverse = false }: { logos: PaymentLogo[]; reverse?: boolean }) {
   const doubled = [...logos, ...logos];
@@ -12,7 +12,7 @@ function LogoRow({ logos, reverse = false }: { logos: PaymentLogo[]; reverse?: b
           <div
             key={`${l.name}-${i}`}
             aria-hidden={i >= logos.length || undefined}
-            className="flex shrink-0 items-center px-12 opacity-55 grayscale-[30%] transition-all duration-300 hover:opacity-100 hover:grayscale-0 hover:-translate-y-0.5"
+            className="flex shrink-0 items-center px-12 opacity-55 grayscale-[30%] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-100 hover:grayscale-0"
           >
             {l.node}
           </div>
@@ -26,21 +26,21 @@ function LogoRow({ logos, reverse = false }: { logos: PaymentLogo[]; reverse?: b
 
 export default function Payments() {
   return (
-    <section id="payments" className="relative py-28 lg:py-36 overflow-hidden w-full max-w-full">
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
-        <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
+    <section id="payments" className="relative w-full max-w-full overflow-hidden py-28 lg:py-36">
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+        <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="t-label text-verm mb-5">(06) · PAYMENT RAILS</div>
-            <h2 className="t-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-ink leading-[0.95]">
+            <div className="t-label mb-5 text-verm">(06) · PAYMENT RAILS</div>
+            <h2 className="t-display text-4xl leading-[0.95] text-ink sm:text-6xl md:text-7xl lg:text-8xl">
               Wherever they pay,
               <br />
               <span className="text-verm">you get paid.</span>
             </h2>
           </div>
-          <p className="lg:col-span-4 text-mut leading-relaxed">
+          <p className="leading-relaxed text-mut lg:col-span-4">
             A SaaS billing in dollars, a shop collecting bKash, a client wiring from another
             continent. One checkout,{' '}
-            <span className="text-ink font-semibold">
+            <span className="font-semibold text-ink">
               every method your customers already trust.
             </span>
           </p>
@@ -48,25 +48,25 @@ export default function Payments() {
       </div>
 
       {/* the rails, full-bleed */}
-      <div className="border-y-2 border-ink divide-y-2 divide-ink bg-paper">
+      <div className="divide-y-2 divide-ink border-y-2 border-ink bg-paper">
         <LogoRow logos={globalLogos} />
         <LogoRow logos={localLogos} reverse />
       </div>
 
       {/* the promises clients should not miss */}
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10">
-        <div className="mt-14 grid md:grid-cols-3 gap-5">
-          <div className="bg-ink text-paper p-6 lg:p-7 hard-shadow-sm">
-            <ShieldCheck className="w-6 h-6 text-lime mb-4" />
-            <p className="text-base lg:text-lg font-semibold leading-snug">
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="hard-shadow-sm bg-ink p-6 text-paper lg:p-7">
+            <ShieldCheck className="mb-4 h-6 w-6 text-lime" />
+            <p className="text-base leading-snug font-semibold lg:text-lg">
               Card data never touches our servers.{' '}
-              <span className="bg-lime text-ink px-1">Checkouts are tokenized</span> and run
+              <span className="bg-lime px-1 text-ink">Checkouts are tokenized</span> and run
               entirely on PCI-DSS Level 1 rails.
             </p>
           </div>
-          <div className="bg-ink text-paper p-6 lg:p-7 hard-shadow-sm">
-            <Landmark className="w-6 h-6 text-lime mb-4" />
-            <p className="text-base lg:text-lg font-semibold leading-snug">
+          <div className="hard-shadow-sm bg-ink p-6 text-paper lg:p-7">
+            <Landmark className="mb-4 h-6 w-6 text-lime" />
+            <p className="text-base leading-snug font-semibold lg:text-lg">
               Transaction fees go straight to the provider.{' '}
               <span className="underline decoration-verm decoration-4 underline-offset-4">
                 We never take a cut
@@ -74,18 +74,18 @@ export default function Payments() {
               of your money.
             </p>
           </div>
-          <div className="bg-ink text-paper p-6 lg:p-7 hard-shadow-sm">
-            <Globe2 className="w-6 h-6 text-lime mb-4" />
-            <p className="text-base lg:text-lg font-semibold leading-snug">
+          <div className="hard-shadow-sm bg-ink p-6 text-paper lg:p-7">
+            <Globe2 className="mb-4 h-6 w-6 text-lime" />
+            <p className="text-base leading-snug font-semibold lg:text-lg">
               Launch in one market, sell in forty.{' '}
-              <span className="bg-verm text-paper px-1">Multi-currency from day one,</span> so
+              <span className="bg-verm px-1 text-paper">Multi-currency from day one,</span> so
               scaling abroad needs no rebuild.
             </p>
           </div>
         </div>
 
         {/* explainer strip */}
-        <div className="mt-14 grid md:grid-cols-3 gap-x-10 gap-y-6 border-t-2 border-ink pt-10">
+        <div className="mt-14 grid gap-x-10 gap-y-6 border-t-2 border-ink pt-10 md:grid-cols-3">
           {[
             {
               icon: CreditCard,
@@ -104,9 +104,9 @@ export default function Payments() {
             },
           ].map((c) => (
             <div key={c.t} className="border-l-2 border-ink pl-5">
-              <c.icon className="w-5 h-5 text-verm mb-3" />
-              <div className="font-semibold text-ink mb-1">{c.t}</div>
-              <p className="text-sm text-mut leading-relaxed">{c.d}</p>
+              <c.icon className="mb-3 h-5 w-5 text-verm" />
+              <div className="mb-1 font-semibold text-ink">{c.t}</div>
+              <p className="text-sm leading-relaxed text-mut">{c.d}</p>
             </div>
           ))}
         </div>

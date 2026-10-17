@@ -102,6 +102,10 @@ function isBlockedHost(host: string): boolean {
   ];
   if (BLOCKED_TLDS.some((tld) => host.endsWith(tld))) return true;
 
+  // Disallow raw IP formats (IPv4, IPv6 literals, decimal/octal/hex IP representations)
+  if (/^(?:\d+|0x[0-9a-fA-F]+)(?:\.(?:\d+|0x[0-9a-fA-F]+))*$/.test(host)) return true;
+  if (host.startsWith('[') || host.includes(':')) return true;
+
   // Disallow blacklisted big-tech domains
   if (BLACKLISTED_DOMAINS.some((b) => host === b || host.endsWith('.' + b))) return true;
 
@@ -195,9 +199,11 @@ Deno.serve(async (req: Request) => {
   try {
     const body = await req.json().catch(() => ({}));
     const rawUrl = String(body.url || '').trim();
-    const visitorToken = String(
+    const rawVisitorToken = String(
       body.visitorToken || req.headers.get('x-visitor-token') || ''
     ).trim();
+    // Validate visitorToken against strict alphanumeric pattern to prevent PostgREST syntax injection
+    const visitorToken = /^[a-zA-Z0-9_-]{8,64}$/.test(rawVisitorToken) ? rawVisitorToken : '';
 
     if (!rawUrl) {
       return new Response(JSON.stringify({ error: 'Please enter a valid website address' }), {
@@ -578,14 +584,23 @@ Deno.serve(async (req: Request) => {
             : visitorCountry === 'SA'
               ? '\uD83C\uDDF8\uD83C\uDDE6'
               : '\uD83C\uDF10';
+        const rawImpact =
+          typeof analysis.businessImpact === 'string' ? analysis.businessImpact : '';
+        const cleanImpact = escapeHtml(
+          rawImpact
+            .replace(/<[^>]+>/g, '')
+            .replace(/&[a-z0-9#]+;?/gi, ' ')
+            .slice(0, 180)
+            .trim()
+        );
         const alertText =
           '🔍 <b>NEW AUDIT RUN: ' +
-          host +
+          escapeHtml(host) +
           '</b> ' +
           countryEmoji +
           '\n' +
           'Type: <b>' +
-          analysis.siteType +
+          escapeHtml(analysis.siteType) +
           '</b> · Score: <b>' +
           analysis.score +
           '/100</b>\n' +
@@ -595,9 +610,7 @@ Deno.serve(async (req: Request) => {
           visitorCountry +
           ')\n\n' +
           '<i>' +
-          (typeof analysis.businessImpact === 'string'
-            ? analysis.businessImpact.slice(0, 180)
-            : '') +
+          cleanImpact +
           '...</i>';
 
         const inlineKeyboard = auditId
@@ -609,16 +622,24 @@ Deno.serve(async (req: Request) => {
             }
           : undefined;
 
-        fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: alertText,
-            parse_mode: 'HTML',
-            reply_markup: inlineKeyboard,
-          }),
-        }).catch(() => {});
+        const sendTelegramMsg = async (useHtml = true) => {
+          return fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              text: useHtml ? alertText : alertText.replace(/<[^>]+>/g, ''),
+              ...(useHtml ? { parse_mode: 'HTML' } : {}),
+              reply_markup: inlineKeyboard,
+            }),
+          });
+        };
+
+        sendTelegramMsg(true)
+          .then(async (res) => {
+            if (!res.ok) await sendTelegramMsg(false);
+          })
+          .catch(() => {});
       }
     }
 

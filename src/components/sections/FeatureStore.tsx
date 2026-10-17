@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import type { Currency } from '../../types';
 import {
   Minimize2,
   Gauge,
@@ -355,7 +356,7 @@ export default function FeatureStore({
   currency = 'USD',
   onContact,
 }: {
-  currency?: 'USD' | 'BDT';
+  currency?: Currency;
   onContact: () => void;
 }) {
   const [cat, setCat] = useState<Cat>('All');
@@ -365,7 +366,10 @@ export default function FeatureStore({
   const integrations = getIntegrations(currency);
 
   return (
-    <section id="addons" className="relative py-28 lg:py-36 bg-ink text-paper overflow-hidden w-full max-w-full">
+    <section
+      id="addons"
+      className="relative w-full max-w-full overflow-hidden bg-ink py-28 text-paper lg:py-36"
+    >
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
@@ -374,10 +378,10 @@ export default function FeatureStore({
           backgroundSize: '72px 72px',
         }}
       />
-      <div className="relative max-w-[1440px] mx-auto px-5 lg:px-10">
-        <div className="grid lg:grid-cols-12 gap-8 mb-14 items-end">
+      <div className="relative mx-auto max-w-[1440px] px-5 lg:px-10">
+        <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="t-label text-verm mb-5">(09) · ADD-ONS, IN THE OPEN</div>
+            <div className="t-label mb-5 text-verm">(09) · ADD-ONS, IN THE OPEN</div>
             <h2 className="t-display text-4xl sm:text-6xl lg:text-8xl">
               The feature
               <br />
@@ -385,9 +389,9 @@ export default function FeatureStore({
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-paper/60 leading-relaxed mb-4">
+            <p className="mb-4 leading-relaxed text-paper/60">
               Every feature below is a finished, tested module with{' '}
-              <span className="text-paper font-semibold">one fixed price</span> covering build,
+              <span className="font-semibold text-paper">one fixed price</span> covering build,
               installation, and testing. Zero hourly meters, zero surprise invoices.
             </p>
             <p className="t-label text-verm">
@@ -397,17 +401,17 @@ export default function FeatureStore({
         </div>
 
         {/* filters */}
-        <div className="flex flex-wrap gap-2 mb-10">
+        <div className="mb-10 flex flex-wrap gap-2">
           {CATS.map((c) => (
             <button
               key={c}
               onClick={() => setCat(c)}
-              className={`t-label px-4 py-2 border transition-all ${
+              className={`t-label border px-4 py-2 transition-all ${
                 cat === c
-                  ? 'bg-paper text-ink border-paper'
+                  ? 'border-paper bg-paper text-ink'
                   : c === 'Power Packs'
                     ? 'border-lime text-lime hover:bg-lime/10'
-                    : 'border-paper/20 text-paper/60 hover:text-paper hover:border-paper/50'
+                    : 'border-paper/20 text-paper/60 hover:border-paper/50 hover:text-paper'
               }`}
             >
               {c === 'Power Packs' ? '⚡ Power Packs' : c}
@@ -416,7 +420,7 @@ export default function FeatureStore({
         </div>
 
         {/* add-on grid */}
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-20">
+        <motion.div layout className="mb-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((a, i) => (
             <motion.div
               key={a.name}
@@ -424,38 +428,38 @@ export default function FeatureStore({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: Math.min(i * 0.03, 0.3) }}
-              className={`group border p-5 transition-colors relative ${
+              className={`group relative border p-5 transition-colors ${
                 a.cat === 'Power Packs'
-                  ? 'bg-ink-2 border-lime/60 hover:border-lime'
-                  : 'bg-ink-2 border-paper/10 hover:border-lime/50'
+                  ? 'border-lime/60 bg-ink-2 hover:border-lime'
+                  : 'border-paper/10 bg-ink-2 hover:border-lime/50'
               }`}
             >
               {a.badge && (
-                <span className="absolute -top-2.5 right-4 bg-lime text-ink t-mono text-[9px] font-bold px-2 py-0.5 tracking-wider">
+                <span className="t-mono absolute -top-2.5 right-4 bg-lime px-2 py-0.5 text-[9px] font-bold tracking-wider text-ink">
                   {a.badge}
                 </span>
               )}
-              <div className="flex items-start justify-between mb-4">
-                <span className="w-10 h-10 bg-paper text-ink flex items-center justify-center group-hover:bg-lime transition-colors">
-                  <a.icon className="w-4 h-4" />
+              <div className="mb-4 flex items-start justify-between">
+                <span className="flex h-10 w-10 items-center justify-center bg-paper text-ink transition-colors group-hover:bg-lime">
+                  <a.icon className="h-4 w-4" />
                 </span>
-                <span className="t-mono text-sm text-lime border border-lime/30 px-2.5 py-1">
+                <span className="t-mono border border-lime/30 px-2.5 py-1 text-sm text-lime">
                   +{currency === 'USD' ? `$${a.price}` : `৳${a.bdtPrice.toLocaleString()}`}
                 </span>
               </div>
-              <h3 className="font-semibold text-paper mb-1.5">{a.name}</h3>
-              <p className="text-xs text-paper/50 leading-relaxed">{a.desc}</p>
-              <div className="t-label text-paper/30 mt-3">{a.cat} · one-time</div>
+              <h3 className="mb-1.5 font-semibold text-paper">{a.name}</h3>
+              <p className="text-xs leading-relaxed text-paper/50">{a.desc}</p>
+              <div className="t-label mt-3 text-paper/30">{a.cat} · one-time</div>
             </motion.div>
           ))}
         </motion.div>
 
         {/* integration fees */}
-        <div className="grid lg:grid-cols-12 gap-10">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-10 h-10 bg-verm text-paper flex items-center justify-center">
-                <Plug className="w-4 h-4" />
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center bg-verm text-paper">
+                <Plug className="h-4 w-4" />
               </span>
               <h3 className="t-display text-3xl lg:text-4xl">
                 Integrations,
@@ -463,7 +467,7 @@ export default function FeatureStore({
                 priced honestly.
               </h3>
             </div>
-            <p className="text-sm text-paper/60 leading-relaxed mb-6 max-w-md">
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-paper/60">
               Some tools are third-party services. You pay their subscription directly at provider
               cost (never marked up by us), and our fixed setup fee listed here.
             </p>
@@ -481,15 +485,15 @@ export default function FeatureStore({
               ].map(([t, d]) => (
                 <div key={t} className="border-l-2 border-verm pl-4">
                   <div className="text-sm font-semibold text-paper">{t}</div>
-                  <div className="text-xs text-paper/50 mt-0.5">{d}</div>
+                  <div className="mt-0.5 text-xs text-paper/50">{d}</div>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border border-paper/15 divide-y divide-paper/10">
-              <div className="grid grid-cols-3 px-6 py-3.5 t-label text-paper/40">
+            <div className="divide-y divide-paper/10 border border-paper/15">
+              <div className="t-label grid grid-cols-3 px-6 py-3.5 text-paper/40">
                 <span>Connector</span>
                 <span>Our setup fee</span>
                 <span className="text-right">Covers</span>
@@ -497,20 +501,20 @@ export default function FeatureStore({
               {integrations.map((item) => (
                 <div
                   key={item.name}
-                  className="grid grid-cols-3 px-6 py-4 items-center text-sm hover:bg-paper/5 transition-colors"
+                  className="grid grid-cols-3 items-center px-6 py-4 text-sm transition-colors hover:bg-paper/5"
                 >
-                  <span className="text-paper font-medium">{item.name}</span>
-                  <span className="t-mono text-lime font-semibold">{item.fee}</span>
-                  <span className="text-right text-paper/50 text-xs">{item.covers}</span>
+                  <span className="font-medium text-paper">{item.name}</span>
+                  <span className="t-mono font-semibold text-lime">{item.fee}</span>
+                  <span className="text-right text-xs text-paper/50">{item.covers}</span>
                 </div>
               ))}
             </div>
             <button
               onClick={onContact}
-              className="group mt-6 flex items-center gap-3 text-sm font-semibold text-paper hover:text-lime transition-colors"
+              className="group mt-6 flex items-center gap-3 text-sm font-semibold text-paper transition-colors hover:text-lime"
             >
               Need a custom ERP or bank API? Let us scope it together.
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
         </div>

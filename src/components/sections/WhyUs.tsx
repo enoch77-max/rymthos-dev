@@ -23,28 +23,28 @@ function BeforeStore() {
   const cell = 'border border-[#c9c9c9] p-1.5 bg-white align-top';
   return (
     <div
-      className="absolute inset-0 bg-[#f2f2f2] text-[#222] overflow-hidden"
+      className="absolute inset-0 overflow-hidden bg-[#f2f2f2] text-[#222]"
       style={{ fontFamily: "'Times New Roman', Times, serif" }}
     >
       {/* gray gradient header bar */}
       <div
-        className="px-3 py-2 border-b border-[#9a9a9a] flex items-baseline justify-between"
+        className="flex items-baseline justify-between border-b border-[#9a9a9a] px-3 py-2"
         style={{ background: 'linear-gradient(#e8e8e8, #c4c4c4)' }}
       >
-        <span className="font-bold text-[14px] text-[#1a1a8c]">MegaSoundz Electronics</span>
+        <span className="text-[14px] font-bold text-[#1a1a8c]">MegaSoundz Electronics</span>
         <span className="text-[8px] text-[#555] italic">Home of Bluetooth Earbuds</span>
       </div>
 
       {/* pipe-separated default links, mismatched sizes */}
       <div
-        className="bg-white border-b border-[#c9c9c9] px-3 py-1.5 text-[#0000ee]"
+        className="border-b border-[#c9c9c9] bg-white px-3 py-1.5 text-[#0000ee]"
         style={{ fontFamily: 'Arial, sans-serif' }}
       >
         <span className="text-[9px] underline">Home</span>
         <span className="text-[8px] text-[#777]"> | </span>
         <span className="text-[8px] underline">Products</span>
         <span className="text-[8px] text-[#777]"> | </span>
-        <span className="text-[10px] underline font-bold">Earbuds</span>
+        <span className="text-[10px] font-bold underline">Earbuds</span>
         <span className="text-[8px] text-[#777]"> | </span>
         <span className="text-[8px] underline">About Us</span>
         <span className="text-[8px] text-[#777]"> | </span>
@@ -52,11 +52,11 @@ function BeforeStore() {
       </div>
 
       {/* stretched banner photo with Times overlay */}
-      <div className="relative mx-2 mt-2 h-[86px] border border-[#9a9a9a] overflow-hidden">
+      <div className="relative mx-2 mt-2 h-[86px] overflow-hidden border border-[#9a9a9a]">
         <img
           src={BUDS.plain}
           alt=""
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 h-full w-full"
           style={{ objectFit: 'fill' }}
           loading="lazy"
         />
@@ -67,9 +67,9 @@ function BeforeStore() {
         </div>
       </div>
 
-      <div className="px-2 mt-2" style={{ fontFamily: 'Arial, sans-serif' }}>
+      <div className="mt-2 px-2" style={{ fontFamily: 'Arial, sans-serif' }}>
         <p
-          className="text-[8px] text-[#800000] font-bold mb-1.5"
+          className="mb-1.5 text-[8px] font-bold text-[#800000]"
           style={{ fontFamily: "'Times New Roman', serif" }}
         >
           Welcome to our website!!! We sell the best earbuds.{' '}
@@ -84,11 +84,11 @@ function BeforeStore() {
           <tbody>
             <tr>
               <td className={cell} style={{ width: '33%' }}>
-                <div className="h-[44px] border border-[#ddd] overflow-hidden mb-1">
+                <div className="mb-1 h-[44px] overflow-hidden border border-[#ddd]">
                   <img
                     src={BUDS.plain}
                     alt=""
-                    className="w-full h-full"
+                    className="h-full w-full"
                     style={{
                       objectFit: 'cover',
                       objectPosition: '15% 75%',
@@ -97,54 +97,54 @@ function BeforeStore() {
                     loading="lazy"
                   />
                 </div>
-                <div className="font-bold text-[7px]">Bluetooth Earbud V2</div>
-                <div className="text-[8px] mt-0.5">
-                  Price: <b>$19.99</b> <span className="text-[#cc0000] font-bold">SALE!</span>
+                <div className="text-[7px] font-bold">Bluetooth Earbud V2</div>
+                <div className="mt-0.5 text-[8px]">
+                  Price: <b>$19.99</b> <span className="font-bold text-[#cc0000]">SALE!</span>
                 </div>
                 <button
-                  className="mt-1 text-[7px] px-2 py-0.5 bg-[#e4e4e4] border border-[#8a8a8a]"
+                  className="mt-1 border border-[#8a8a8a] bg-[#e4e4e4] px-2 py-0.5 text-[7px]"
                   style={{ boxShadow: 'inset 1px 1px 0 #fff, inset -1px -1px 0 #aaa' }}
                 >
                   Add to Cart
                 </button>
               </td>
               <td className={cell} style={{ width: '34%' }}>
-                <div className="h-[44px] border border-[#ddd] overflow-hidden mb-1 bg-white">
+                <div className="mb-1 h-[44px] overflow-hidden border border-[#ddd] bg-white">
                   <img
                     src={BUDS.case}
                     alt=""
-                    className="w-full h-full"
+                    className="h-full w-full"
                     style={{ objectFit: 'cover', objectPosition: '50% 10%' }}
                     loading="lazy"
                   />
                 </div>
-                <div className="font-bold text-[7px]">Earbud + Charging Box</div>
-                <div className="text-[8px] mt-0.5">
+                <div className="text-[7px] font-bold">Earbud + Charging Box</div>
+                <div className="mt-0.5 text-[8px]">
                   Price: <b>Call for price</b>
                 </div>
                 <button
-                  className="mt-1 text-[7px] px-2 py-0.5 bg-[#e4e4e4] border border-[#8a8a8a]"
+                  className="mt-1 border border-[#8a8a8a] bg-[#e4e4e4] px-2 py-0.5 text-[7px]"
                   style={{ boxShadow: 'inset 1px 1px 0 #fff, inset -1px -1px 0 #aaa' }}
                 >
                   Enquire
                 </button>
               </td>
               <td className={cell} style={{ width: '33%' }}>
-                <div className="h-[44px] border border-[#ddd] overflow-hidden mb-1">
+                <div className="mb-1 h-[44px] overflow-hidden border border-[#ddd]">
                   <img
                     src={BUDS.alt}
                     alt=""
-                    className="w-full h-full"
+                    className="h-full w-full"
                     style={{ objectFit: 'cover', objectPosition: '88% 50%' }}
                     loading="lazy"
                   />
                 </div>
-                <div className="font-bold text-[7px]">Pro Model (NEW)</div>
-                <div className="text-[8px] mt-0.5">
+                <div className="text-[7px] font-bold">Pro Model (NEW)</div>
+                <div className="mt-0.5 text-[8px]">
                   Price: <b>$29.99</b>
                 </div>
                 <button
-                  className="mt-1 text-[7px] px-2 py-0.5 bg-[#e4e4e4] border border-[#8a8a8a]"
+                  className="mt-1 border border-[#8a8a8a] bg-[#e4e4e4] px-2 py-0.5 text-[7px]"
                   style={{ boxShadow: 'inset 1px 1px 0 #fff, inset -1px -1px 0 #aaa' }}
                 >
                   Add to Cart
@@ -154,7 +154,7 @@ function BeforeStore() {
           </tbody>
         </table>
 
-        <p className="text-[7px] text-[#555] mt-1.5">
+        <p className="mt-1.5 text-[7px] text-[#555]">
           <span className="text-[#0000ee] underline">Click here</span> to email us for orders.
           Delivery takes 2-3 weeks.
         </p>
@@ -162,13 +162,13 @@ function BeforeStore() {
 
       {/* footer: counter + browser note */}
       <div
-        className="absolute bottom-0 inset-x-0 bg-white border-t border-[#c9c9c9] px-3 py-1.5 flex items-center justify-between"
+        className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#c9c9c9] bg-white px-3 py-1.5"
         style={{ fontFamily: 'Arial, sans-serif' }}
       >
         <span className="flex items-center gap-1.5 text-[7px] text-[#555]">
           Visitors:
           <span
-            className="bg-black text-[#33ff33] font-bold px-1 py-0.5 tracking-[0.2em]"
+            className="bg-black px-1 py-0.5 font-bold tracking-[0.2em] text-[#33ff33]"
             style={{ fontFamily: "'Courier New', monospace" }}
           >
             000133
@@ -205,22 +205,22 @@ function AfterStore() {
 
   return (
     <div
-      className="absolute inset-0 bg-[#0a0a0c] text-white overflow-hidden"
+      className="absolute inset-0 overflow-hidden bg-[#0a0a0c] text-white"
       style={{ fontFamily: APPLE_FONT }}
     >
       {/* soft glow behind the product */}
-      <div className="absolute bottom-[18%] left-1/2 -translate-x-1/2 w-[420px] h-[200px] rounded-full bg-[#ff2d3f]/10 blur-[90px]" />
+      <div className="absolute bottom-[18%] left-1/2 h-[200px] w-[420px] -translate-x-1/2 rounded-full bg-[#ff2d3f]/10 blur-[90px]" />
 
       {/* nav */}
       <div
-        className="absolute top-0 inset-x-0 h-[30px] flex items-center justify-center gap-6 border-b border-white/8 z-20"
+        className="absolute inset-x-0 top-0 z-20 flex h-[30px] items-center justify-center gap-6 border-b border-white/8"
         style={{
           background: 'rgba(10,10,12,0.72)',
           backdropFilter: 'saturate(180%) blur(14px)',
           WebkitBackdropFilter: 'saturate(180%) blur(14px)',
         }}
       >
-        <span className="font-semibold text-[11px] tracking-[-0.02em]">aero</span>
+        <span className="text-[11px] font-semibold tracking-[-0.02em]">aero</span>
         {['Buds', 'Pro', 'Max', 'Compare', 'Support'].map((l) => (
           <span key={l} className="text-[8.5px] text-white/60">
             {l}
@@ -229,16 +229,16 @@ function AfterStore() {
       </div>
 
       {/* copy */}
-      <div className="absolute top-[30px] inset-x-0 pt-4 text-center z-10 px-6">
+      <div className="absolute inset-x-0 top-[30px] z-10 px-6 pt-4 text-center">
         <span className="text-[8px] font-semibold text-[#ff9f0a]">New</span>
-        <h3 className="text-[34px] font-semibold tracking-[-0.025em] leading-[1.02] mt-0.5">
+        <h3 className="mt-0.5 text-[34px] leading-[1.02] font-semibold tracking-[-0.025em]">
           Aero Buds Pro
         </h3>
-        <p className="text-[13px] text-white/85 mt-1">Silence, engineered.</p>
-        <p className="text-[9px] text-white/45 mt-1">
+        <p className="mt-1 text-[13px] text-white/85">Silence, engineered.</p>
+        <p className="mt-1 text-[9px] text-white/45">
           Adaptive noise cancellation. 30-hour battery. Spatial audio.
         </p>
-        <div className="flex items-center justify-center gap-5 mt-2 text-[11px]">
+        <div className="mt-2 flex items-center justify-center gap-5 text-[11px]">
           <span className="text-[#2997ff]">Learn more ›</span>
           <span className="text-[#2997ff]">Buy ›</span>
         </div>
@@ -246,33 +246,33 @@ function AfterStore() {
 
       {/* product photo — open case, studio shot, pointer tilt only */}
       <div
-        className="absolute inset-x-0 bottom-0 top-[122px]"
+        className="absolute inset-x-0 top-[122px] bottom-0"
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ perspective: '1100px' }}
       >
         <div
           ref={tiltRef}
-          className="relative w-full h-full transition-transform duration-300 ease-out will-change-transform"
+          className="relative h-full w-full transition-transform duration-300 ease-out will-change-transform"
           style={{ transformStyle: 'preserve-3d' }}
         >
           <img
             src={BUDS.case}
             alt="Aero Buds Pro in the open charging case"
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_62%]"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_62%]"
           />
         </div>
       </div>
 
       {/* price + finishes */}
-      <div className="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-5 z-10">
-        <span className="text-[9px] text-white/70 font-medium drop-shadow">
+      <div className="absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-center gap-5">
+        <span className="text-[9px] font-medium text-white/70 drop-shadow">
           From $249 · or $20.75/mo
         </span>
         <span className="flex gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-white border border-white/40" />
-          <span className="w-3 h-3 rounded-full bg-[#3a3a3c] border border-white/25" />
+          <span className="h-3 w-3 rounded-full border border-white/40 bg-white" />
+          <span className="h-3 w-3 rounded-full border border-white/25 bg-[#3a3a3c]" />
         </span>
       </div>
     </div>
@@ -371,17 +371,17 @@ export default function WhyUs() {
     <section
       id="why-us"
       ref={ref}
-      className="relative py-24 lg:py-32 bg-paper-2 border-y-2 border-ink overflow-hidden w-full max-w-full"
+      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-24 lg:py-32"
     >
-      <div className="max-w-[1100px] mx-auto px-5 lg:px-10">
-        <div className="text-center mb-10">
-          <div className="t-label text-verm mb-4">(03) · HARD TRUTHS</div>
-          <h2 className="t-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-ink leading-[0.95]">
+      <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
+        <div className="mb-10 text-center">
+          <div className="t-label mb-4 text-verm">(03) · HARD TRUTHS</div>
+          <h2 className="t-display text-3xl leading-[0.95] text-ink sm:text-5xl md:text-6xl lg:text-7xl">
             Same earbuds.
             <br />
             Two <span className="text-verm">fates.</span>
           </h2>
-          <p className="text-mut mt-4 max-w-lg mx-auto text-sm">
+          <p className="mx-auto mt-4 max-w-lg text-sm text-mut">
             One struggling gadget shop, rebuilt from the ground up. Drag the handle: left is the
             site that was losing them money, right is the one that prints it.
           </p>
@@ -393,7 +393,7 @@ export default function WhyUs() {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          className="relative mx-auto border-2 border-ink hard-shadow cursor-ew-resize touch-none select-none overflow-hidden w-full max-w-full contain-paint"
+          className="hard-shadow relative mx-auto w-full max-w-full cursor-ew-resize touch-none overflow-hidden border-2 border-ink contain-paint select-none"
           style={{
             height: width ? (width * STAGE_H) / STAGE_W : undefined,
             aspectRatio: width ? undefined : `${STAGE_W} / ${STAGE_H}`,
@@ -415,12 +415,12 @@ export default function WhyUs() {
           </div>
 
           <div
-            className={`absolute top-2.5 left-2.5 z-10 t-label bg-[#1d1d1f]/85 text-white px-2.5 py-1.5 tracking-widest transition-opacity duration-300 pointer-events-none ${pos > 14 ? 'opacity-100' : 'opacity-0'}`}
+            className={`t-label pointer-events-none absolute top-2.5 left-2.5 z-10 bg-[#1d1d1f]/85 px-2.5 py-1.5 tracking-widest text-white transition-opacity duration-300 ${pos > 14 ? 'opacity-100' : 'opacity-0'}`}
           >
             YOUR SITE · BEFORE
           </div>
           <div
-            className={`absolute top-[38px] right-2.5 z-10 t-label bg-white/90 text-[#1d1d1f] px-2.5 py-1.5 tracking-widest transition-opacity duration-300 pointer-events-none ${pos < 86 ? 'opacity-100' : 'opacity-0'}`}
+            className={`t-label pointer-events-none absolute top-[38px] right-2.5 z-10 bg-white/90 px-2.5 py-1.5 tracking-widest text-[#1d1d1f] transition-opacity duration-300 ${pos < 86 ? 'opacity-100' : 'opacity-0'}`}
           >
             YOUR SITE · AFTER
           </div>
@@ -433,14 +433,14 @@ export default function WhyUs() {
             }}
           >
             <div
-              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-ink text-paper border-2 border-paper flex items-center justify-center hard-shadow-sm transition-transform duration-150 ${dragging ? 'scale-90' : 'scale-100'}`}
+              className={`hard-shadow-sm absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-2 border-paper bg-ink text-paper transition-transform duration-150 ${dragging ? 'scale-90' : 'scale-100'}`}
             >
-              <ChevronsLeftRight className="w-5 h-5" />
+              <ChevronsLeftRight className="h-5 w-5" />
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-8 mt-8 max-w-3xl mx-auto">
+        <div className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4 lg:gap-8">
           {[
             { label: 'First paint', from: '8.4s', to: <Count to={1.1} decimals={1} suffix="s" /> },
             { label: 'Mobile score', from: '38', to: <Count to={98} /> },
@@ -451,22 +451,26 @@ export default function WhyUs() {
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.35 + i * 0.08, ease: [0.23, 1, 0.32, 1] }}
-              className="border-l-2 border-ink pl-2 sm:pl-3 lg:pl-5 min-w-0"
+              className="min-w-0 border-l-2 border-ink pl-2 sm:pl-3 lg:pl-5"
             >
-              <div className="t-label text-mut-2 mb-1 text-[9px] sm:text-[10px] truncate">{m.label}</div>
-              <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-                <span className="text-mut line-through decoration-red-400/60 text-xs sm:text-sm font-bold">
+              <div className="t-label mb-1 truncate text-[9px] text-mut-2 sm:text-[10px]">
+                {m.label}
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+                <span className="text-xs font-bold text-mut line-through decoration-red-400/60 sm:text-sm">
                   {m.from}
                 </span>
-                <span className="t-display text-xl sm:text-2xl lg:text-4xl text-emerald-600">{m.to}</span>
+                <span className="t-display text-xl text-emerald-600 sm:text-2xl lg:text-4xl">
+                  {m.to}
+                </span>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <p className="text-center mt-8 text-sm text-mut">
+        <p className="mt-8 text-center text-sm text-mut">
           Same product, same price, same founder.
-          <span className="text-ink font-semibold">
+          <span className="font-semibold text-ink">
             {' '}
             The only thing that changed is who built it.
           </span>

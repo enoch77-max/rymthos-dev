@@ -17,7 +17,7 @@ import {
   Smartphone,
   Zap,
 } from 'lucide-react';
-import { AUDIT_ENDPOINT, WA_NUMBER } from '../lib/lead';
+import { AUDIT_ENDPOINT, WA_NUMBER } from '../../lib/lead';
 
 export interface AuditIssue {
   title: string;
@@ -365,22 +365,25 @@ export default function AuditBand() {
   };
 
   return (
-    <section id="audit" className="relative w-full max-w-full bg-ink text-paper overflow-hidden py-24 lg:py-32">
+    <section
+      id="audit"
+      className="relative w-full max-w-full overflow-hidden bg-ink py-24 text-paper lg:py-32"
+    >
       {/* Background radial glow */}
-      <div className="absolute -left-28 top-0 w-[420px] h-[420px] bg-verm/15 rounded-full blur-[140px]" />
-      <div className="absolute -right-28 bottom-0 w-[420px] h-[420px] bg-lime/10 rounded-full blur-[140px]" />
+      <div className="absolute top-0 -left-28 h-[420px] w-[420px] rounded-full bg-verm/15 blur-[140px]" />
+      <div className="absolute -right-28 bottom-0 h-[420px] w-[420px] rounded-full bg-lime/10 blur-[140px]" />
 
-      <div className="relative max-w-[1440px] mx-auto px-5 lg:px-10">
+      <div className="relative mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <div className="flex flex-wrap items-center gap-2.5 t-label text-lime min-w-0">
-              <SearchCheck className="w-4 h-4 shrink-0" />
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="t-label flex min-w-0 flex-wrap items-center gap-2.5 text-lime">
+              <SearchCheck className="h-4 w-4 shrink-0" />
               <span>LIVE SYSTEM DIAGNOSTICS &middot; PLAIN LANGUAGE &middot; ZERO TECH JARGON</span>
             </div>
 
             {/* Quota HUD Badge */}
             <div
-              className={`inline-flex items-center gap-2 px-3 py-1 text-xs font-mono font-medium border ${
+              className={`inline-flex items-center gap-2 border px-3 py-1 font-mono text-xs font-medium ${
                 remainingAudits > 1
                   ? 'border-lime/40 bg-lime/10 text-lime'
                   : remainingAudits === 1
@@ -388,19 +391,19 @@ export default function AuditBand() {
                     : 'border-verm/40 bg-verm/10 text-verm'
               }`}
             >
-              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <Zap className="h-3.5 w-3.5 shrink-0" />
               <span>
                 Free Audits: <strong>{remainingAudits} of 2</strong> remaining today
               </span>
             </div>
           </div>
 
-          <h2 className="t-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] max-w-4xl">
+          <h2 className="t-display max-w-4xl text-4xl leading-[0.95] md:text-6xl lg:text-7xl">
             Audit your website.
             <br />
             <span className="text-verm">Find what's hurting your customers &amp; sales.</span>
           </h2>
-          <p className="text-paper/60 leading-relaxed max-w-2xl mt-4 text-sm md:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/60 md:text-base">
             Enter your website address. Our system scans mobile screen cutoffs, font readability,
             customer ordering friction, and security gaps — explained in plain, normal language.
           </p>
@@ -413,12 +416,12 @@ export default function AuditBand() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="border-2 border-paper/20 bg-paper/5 p-6 lg:p-10 max-w-4xl"
+            className="max-w-4xl border-2 border-paper/20 bg-paper/5 p-6 lg:p-10"
           >
             <form onSubmit={runAudit} className="space-y-4">
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="relative flex-1">
-                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-paper/40 t-mono text-sm">
+                  <div className="t-mono absolute top-1/2 left-4 -translate-y-1/2 text-sm text-paper/40">
                     https://
                   </div>
                   <input
@@ -431,38 +434,36 @@ export default function AuditBand() {
                       if (err) setErr('');
                     }}
                     placeholder="yourbusiness.com"
-                    className="w-full bg-paper/10 border-2 border-paper/20 focus:border-lime pl-24 pr-4 py-3.5 text-paper text-base outline-none transition-colors placeholder:text-paper/30 font-medium"
+                    className="w-full border-2 border-paper/20 bg-paper/10 py-3.5 pr-4 pl-24 text-base font-medium text-paper transition-colors outline-none placeholder:text-paper/30 focus:border-lime"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="group flex items-center justify-center gap-3 bg-verm text-paper px-8 py-3.5 text-sm font-semibold tracking-wide hover:bg-lime hover:text-ink transition-colors shrink-0 hard-shadow-sm"
+                  className="group hard-shadow-sm flex shrink-0 items-center justify-center gap-3 bg-verm px-8 py-3.5 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-lime hover:text-ink"
                 >
                   Run live diagnostics
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
 
               {err && (
-                <div className="flex items-center gap-2 text-xs text-verm bg-verm/10 border border-verm/30 p-3">
-                  <XCircle className="w-4 h-4 shrink-0" />
+                <div className="flex items-center gap-2 border border-verm/30 bg-verm/10 p-3 text-xs text-verm">
+                  <XCircle className="h-4 w-4 shrink-0" />
                   <span>{err}</span>
                 </div>
               )}
 
-
-
-              <div className="grid sm:grid-cols-3 gap-4 pt-6 border-t border-paper/10 text-xs text-paper/50">
+              <div className="grid gap-4 border-t border-paper/10 pt-6 text-xs text-paper/50 sm:grid-cols-3">
                 <div className="flex items-center gap-2">
-                  <Smartphone className="w-4 h-4 text-lime" />
+                  <Smartphone className="h-4 w-4 text-lime" />
                   Mobile Cutoff &amp; Font Checks
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-lime" />
+                  <ShieldCheck className="h-4 w-4 text-lime" />
                   Customer Safety &amp; Protection
                 </div>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-verm" />
+                  <TrendingUp className="h-4 w-4 text-verm" />
                   Plain-Language Revenue Impact
                 </div>
               </div>
@@ -477,22 +478,22 @@ export default function AuditBand() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="border-2 border-verm/40 bg-verm/10 p-8 lg:p-12 max-w-4xl"
+            className="max-w-4xl border-2 border-verm/40 bg-verm/10 p-8 lg:p-12"
           >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-verm text-paper flex items-center justify-center shrink-0">
-                <Lock className="w-6 h-6" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-verm text-paper">
+                <Lock className="h-6 w-6" />
               </div>
               <div className="space-y-4">
                 <div>
-                  <span className="t-label text-verm font-bold">
+                  <span className="t-label font-bold text-verm">
                     COMPLIMENTARY DAILY LIMIT REACHED
                   </span>
-                  <h3 className="t-display text-2xl lg:text-3xl text-paper mt-1">
+                  <h3 className="t-display mt-1 text-2xl text-paper lg:text-3xl">
                     You have used your 2 free audits for today.
                   </h3>
                 </div>
-                <p className="text-paper/80 text-sm md:text-base leading-relaxed max-w-2xl">
+                <p className="max-w-2xl text-sm leading-relaxed text-paper/80 md:text-base">
                   To keep this diagnostic tool fast and accessible to real business owners, we limit
                   free scans to 2 per day. If you need a{' '}
                   <strong>complete, in-depth security and visual overhaul</strong> of your website
@@ -505,10 +506,10 @@ export default function AuditBand() {
                       const contactSection = document.querySelector('#contact');
                       if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="group flex items-center gap-3 bg-verm text-paper px-6 py-3.5 text-sm font-semibold hover:bg-lime hover:text-ink transition-colors hard-shadow-sm"
+                    className="group hard-shadow-sm flex items-center gap-3 bg-verm px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-lime hover:text-ink"
                   >
                     Request custom audit &amp; quote
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
 
                   <a
@@ -522,9 +523,9 @@ export default function AuditBand() {
                     }
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 border-2 border-paper/20 bg-paper/10 px-5 py-3.5 text-sm font-semibold hover:border-lime hover:text-lime transition-colors"
+                    className="flex items-center gap-2.5 border-2 border-paper/20 bg-paper/10 px-5 py-3.5 text-sm font-semibold transition-colors hover:border-lime hover:text-lime"
                   >
-                    <MessageSquare className="w-4 h-4" />
+                    <MessageSquare className="h-4 w-4" />
                     Discuss on WhatsApp
                   </a>
                 </div>
@@ -540,17 +541,17 @@ export default function AuditBand() {
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="border-2 border-lime/40 bg-card/5 p-8 lg:p-12 max-w-4xl font-mono text-sm relative overflow-hidden"
+            className="relative max-w-4xl overflow-hidden border-2 border-lime/40 bg-card/5 p-8 font-mono text-sm lg:p-12"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper/10 pb-4 mb-6">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-paper/10 pb-4">
               <div className="flex items-center gap-3">
-                <span className="w-3 h-3 rounded-full bg-verm pulse-dot" />
+                <span className="pulse-dot h-3 w-3 rounded-full bg-verm" />
                 <span className="t-display text-lg text-paper">RYMTHOS DIAGNOSTIC ENGINE v2.5</span>
               </div>
-              <span className="t-label text-lime truncate max-w-full">TARGET: {cleanHost}</span>
+              <span className="t-label max-w-full truncate text-lime">TARGET: {cleanHost}</span>
             </div>
 
-            <div className="space-y-3 mb-8">
+            <div className="mb-8 space-y-3">
               {scanSteps.map((step, idx) => {
                 const isDone = idx < scanStep;
                 const isCurrent = idx === scanStep;
@@ -561,16 +562,16 @@ export default function AuditBand() {
                       isDone
                         ? 'text-lime opacity-90'
                         : isCurrent
-                          ? 'text-paper font-semibold'
+                          ? 'font-semibold text-paper'
                           : 'text-paper/20'
                     }`}
                   >
                     {isDone ? (
-                      <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-lime" />
                     ) : isCurrent ? (
-                      <RefreshCw className="w-4 h-4 text-verm animate-spin shrink-0" />
+                      <RefreshCw className="h-4 w-4 shrink-0 animate-spin text-verm" />
                     ) : (
-                      <span className="w-4 h-4 rounded-full border border-paper/20 shrink-0" />
+                      <span className="h-4 w-4 shrink-0 rounded-full border border-paper/20" />
                     )}
                     <span>{step}</span>
                   </div>
@@ -578,15 +579,15 @@ export default function AuditBand() {
               })}
             </div>
 
-            <div className="w-full bg-paper/10 h-1.5 overflow-hidden">
+            <div className="h-1.5 w-full overflow-hidden bg-paper/10">
               <motion.div
-                className="bg-lime h-full"
+                className="h-full bg-lime"
                 initial={{ width: '10%' }}
                 animate={{ width: `${((scanStep + 1) / scanSteps.length) * 100}%` }}
                 transition={{ duration: 0.4 }}
               />
             </div>
-            <div className="text-right t-label text-paper/40 mt-2">
+            <div className="t-label mt-2 text-right text-paper/40">
               Evaluating responsive viewport, layout cutoff &amp; customer friction...
             </div>
           </motion.div>
@@ -600,13 +601,13 @@ export default function AuditBand() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="border-2 border-paper/20 bg-paper/5 max-w-5xl"
+            className="max-w-5xl border-2 border-paper/20 bg-paper/5"
           >
             {/* HUD Header */}
-            <div className="border-b-2 border-paper/20 bg-paper/10 p-6 lg:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="flex flex-col gap-6 border-b-2 border-paper/20 bg-paper/10 p-6 md:flex-row md:items-center md:justify-between lg:p-8">
               <div>
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="bg-lime text-ink t-label px-2.5 py-1 font-bold">
+                <div className="mb-2 flex flex-wrap items-center gap-3">
+                  <span className="t-label bg-lime px-2.5 py-1 font-bold text-ink">
                     {report.siteType.toUpperCase()}
                   </span>
                   {report.latencyMs && (
@@ -615,22 +616,22 @@ export default function AuditBand() {
                     </span>
                   )}
                   {typeof report.remaining === 'number' && (
-                    <span className="t-mono text-xs text-lime border border-lime/30 px-2 py-0.5">
+                    <span className="t-mono border border-lime/30 px-2 py-0.5 text-xs text-lime">
                       {report.remaining} free scan{report.remaining === 1 ? '' : 's'} left today
                     </span>
                   )}
                 </div>
-                <h3 className="t-display text-2xl sm:text-3xl lg:text-4xl flex items-center gap-3 min-w-0 break-all">
-                  <Globe className="w-6 h-6 text-verm shrink-0" />
+                <h3 className="t-display flex min-w-0 items-center gap-3 text-2xl break-all sm:text-3xl lg:text-4xl">
+                  <Globe className="h-6 w-6 shrink-0 text-verm" />
                   <span className="truncate">{report.domain}</span>
                 </h3>
               </div>
 
               {/* Scorecard Gauge */}
-              <div className="flex items-center gap-5 shrink-0 bg-ink border-2 border-paper/20 px-6 py-4">
+              <div className="flex shrink-0 items-center gap-5 border-2 border-paper/20 bg-ink px-6 py-4">
                 <div>
                   <div className="t-label text-paper/50">SYSTEM HEALTH</div>
-                  <div className="text-xs text-paper/70 mt-0.5">
+                  <div className="mt-0.5 text-xs text-paper/70">
                     {report.score < 50
                       ? 'Needs Attention'
                       : report.score < 75
@@ -653,27 +654,27 @@ export default function AuditBand() {
               </div>
             </div>
 
-            <div className="p-6 lg:p-8 space-y-8">
+            <div className="space-y-8 p-6 lg:p-8">
               {/* Business Impact Banner */}
-              <div className="border-2 border-verm/40 bg-verm/10 p-6 relative overflow-hidden">
+              <div className="relative overflow-hidden border-2 border-verm/40 bg-verm/10 p-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-verm text-paper flex items-center justify-center shrink-0">
-                    <TrendingDown className="w-5 h-5" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-verm text-paper">
+                    <TrendingDown className="h-5 w-5" />
                   </div>
-                  <div className="space-y-2 flex-1">
-                    <div className="t-label text-verm font-bold">
+                  <div className="flex-1 space-y-2">
+                    <div className="t-label font-bold text-verm">
                       WHAT THIS MEANS FOR YOUR BUSINESS
                     </div>
-                    <p className="text-sm md:text-base text-paper/90 leading-relaxed">
+                    <p className="text-sm leading-relaxed text-paper/90 md:text-base">
                       {report.businessImpact}
                     </p>
 
                     {/* Bangladeshi Context Callout */}
                     {report.banglishNote && (
-                      <div className="bg-ink/90 border border-verm/40 p-4 mt-3 text-xs text-paper/90 flex items-start gap-3">
+                      <div className="mt-3 flex items-start gap-3 border border-verm/40 bg-ink/90 p-4 text-xs text-paper/90">
                         <span className="text-lg leading-none">🇧🇩</span>
                         <div>
-                          <strong className="text-lime block mb-1">
+                          <strong className="mb-1 block text-lime">
                             Founder Note (Local Business Reality):
                           </strong>
                           <span className="leading-relaxed">{report.banglishNote}</span>
@@ -681,8 +682,8 @@ export default function AuditBand() {
                       </div>
                     )}
 
-                    <div className="flex items-center gap-2 pt-2 text-xs text-lime font-semibold">
-                      <TrendingUp className="w-4 h-4" />
+                    <div className="flex items-center gap-2 pt-2 text-xs font-semibold text-lime">
+                      <TrendingUp className="h-4 w-4" />
                       Estimated Improvement: {report.estimatedRecovery}
                     </div>
                   </div>
@@ -692,17 +693,17 @@ export default function AuditBand() {
               {/* Plain-Language Issues Cards */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="t-label text-paper/70 font-bold">
+                  <div className="t-label font-bold text-paper/70">
                     SPECIFIC BOTTLENECKS FOUND ({report.issues.length})
                   </div>
                   <span className="text-xs text-paper/40">Zero jargon · Real solutions</span>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid gap-4 md:grid-cols-2">
                   {report.issues.map((issue, i) => (
                     <div
                       key={i}
-                      className={`border p-5 space-y-3 ${
+                      className={`space-y-3 border p-5 ${
                         issue.severity === 'Critical'
                           ? 'border-verm/40 bg-verm/5'
                           : 'border-paper/20 bg-paper/5'
@@ -711,7 +712,7 @@ export default function AuditBand() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
                           <span
-                            className={`inline-block t-label px-2 py-0.5 text-[10px] uppercase tracking-wider font-semibold ${
+                            className={`t-label inline-block px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase ${
                               issue.category === 'Security & Protection'
                                 ? 'bg-verm/20 text-verm'
                                 : issue.category === 'Visual Design & Mobile Layout'
@@ -721,15 +722,15 @@ export default function AuditBand() {
                           >
                             {issue.category || 'Architecture'}
                           </span>
-                          <h4 className="font-semibold text-paper text-base flex items-center gap-2">
+                          <h4 className="flex items-center gap-2 text-base font-semibold text-paper">
                             {issue.title}
                           </h4>
                         </div>
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 ${
+                          className={`px-2 py-0.5 font-mono text-[10px] ${
                             issue.severity === 'Critical'
-                              ? 'text-verm border border-verm/40'
-                              : 'text-paper/60 border border-paper/20'
+                              ? 'border border-verm/40 text-verm'
+                              : 'border border-paper/20 text-paper/60'
                           }`}
                         >
                           {issue.severity.toUpperCase()}
@@ -738,15 +739,15 @@ export default function AuditBand() {
 
                       <div className="space-y-2 text-xs leading-relaxed">
                         <div>
-                          <span className="text-paper/40 font-medium block">The Issue:</span>
+                          <span className="block font-medium text-paper/40">The Issue:</span>
                           <p className="text-paper/80">{issue.whatIsWrong}</p>
                         </div>
                         <div>
-                          <span className="text-verm/80 font-medium block">The Cost:</span>
+                          <span className="block font-medium text-verm/80">The Cost:</span>
                           <p className="text-paper/70">{issue.whatItCostsYou}</p>
                         </div>
                         <div className="border-t border-paper/10 pt-2">
-                          <span className="text-lime font-medium block">How We Fix It:</span>
+                          <span className="block font-medium text-lime">How We Fix It:</span>
                           <p className="text-paper/90">{issue.simpleFix}</p>
                         </div>
                       </div>
@@ -758,15 +759,15 @@ export default function AuditBand() {
               {/* Passed Positive Checks */}
               {report.passedChecks.length > 0 && (
                 <div className="space-y-2">
-                  <div className="t-label text-lime font-bold">WHAT YOUR SITE DOES WELL</div>
+                  <div className="t-label font-bold text-lime">WHAT YOUR SITE DOES WELL</div>
                   <div className="flex flex-wrap gap-2">
                     {report.passedChecks.map((p, i) => (
                       <span
                         key={i}
-                        className="inline-flex items-center gap-2 bg-paper/5 border border-paper/15 px-3 py-1.5 text-xs text-paper/80"
+                        className="inline-flex items-center gap-2 border border-paper/15 bg-paper/5 px-3 py-1.5 text-xs text-paper/80"
                         title={p.detail}
                       >
-                        <Check className="w-3 h-3 text-lime" />
+                        <Check className="h-3 w-3 text-lime" />
                         {p.title}
                       </span>
                     ))}
@@ -775,30 +776,30 @@ export default function AuditBand() {
               )}
 
               {/* Actions Section */}
-              <div className="border-t-2 border-paper/20 pt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-paper/20 pt-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     onClick={toContactWithAudit}
-                    className="group flex items-center gap-3 bg-verm text-paper px-6 py-3.5 text-sm font-semibold tracking-wide hover:bg-lime hover:text-ink transition-colors hard-shadow-sm"
+                    className="group hard-shadow-sm flex items-center gap-3 bg-verm px-6 py-3.5 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-lime hover:text-ink"
                   >
                     Fix these issues with us
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
                   <button
                     onClick={shareViaWhatsApp}
-                    className="flex items-center gap-2.5 border-2 border-paper/20 bg-paper/10 px-5 py-3.5 text-sm font-semibold hover:border-lime hover:text-lime transition-colors"
+                    className="flex items-center gap-2.5 border-2 border-paper/20 bg-paper/10 px-5 py-3.5 text-sm font-semibold transition-colors hover:border-lime hover:text-lime"
                   >
-                    <MessageSquare className="w-4 h-4" />
+                    <MessageSquare className="h-4 w-4" />
                     Discuss on WhatsApp
                   </button>
                   <button
                     onClick={copyReport}
-                    className="flex items-center gap-2 border-2 border-paper/20 px-4 py-3.5 text-sm font-semibold text-paper/70 hover:text-paper hover:border-paper/40 transition-colors"
+                    className="flex items-center gap-2 border-2 border-paper/20 px-4 py-3.5 text-sm font-semibold text-paper/70 transition-colors hover:border-paper/40 hover:text-paper"
                   >
                     {copied ? (
-                      <Check className="w-4 h-4 text-lime" />
+                      <Check className="h-4 w-4 text-lime" />
                     ) : (
-                      <Copy className="w-4 h-4" />
+                      <Copy className="h-4 w-4" />
                     )}
                     {copied ? 'Report copied!' : 'Copy report'}
                   </button>
@@ -809,9 +810,9 @@ export default function AuditBand() {
                     setState('idle');
                     setUrl('');
                   }}
-                  className="t-label text-paper/50 hover:text-verm transition-colors flex items-center gap-1.5"
+                  className="t-label flex items-center gap-1.5 text-paper/50 transition-colors hover:text-verm"
                 >
-                  <RefreshCw className="w-3.5 h-3.5" /> Test another website
+                  <RefreshCw className="h-3.5 w-3.5" /> Test another website
                 </button>
               </div>
             </div>

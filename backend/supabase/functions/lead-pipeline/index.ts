@@ -4,6 +4,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.48.1';
 import { SECRETS } from '../_shared/secrets.ts';
+import { sendEmail } from '../_shared/mailer.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -277,6 +278,12 @@ async function analyzeLeadWithAI(lead: {
     const data = await res.json();
     const raw = data?.choices?.[0]?.message?.content ?? '{}';
     const cleaned = raw.replace(/```(?:json)?/g, '').trim();
+    let parsed: Record<string, unknown> = {};
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch {
+      parsed = {};
+    }
     const draftReply = String(parsed.draftReply || '')
       .replace(/<[^>]+>/g, '')
       .trim();
@@ -382,25 +389,18 @@ async function sendAcknowledgmentEmail(params: {
   const safeType = escapeHtml(params.projectType);
   const html = getBrandedEmailHtml(firstName, safeReply, safeType);
 
-  // If Resend API Key is configured, use Resend HTTP API
-  if (RESEND_API_KEY) {
-    try {
-      await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${RESEND_API_KEY}`,
-        },
-        body: JSON.stringify({
-          from: 'Md. Billal Hossain — Rymthos Dev <intake@rymthos.dev>',
-          to: params.email,
-          subject: `We received your brief, ${firstName} — what happens next`,
-          html,
-        }),
-      });
-    } catch (e) {
-      console.error('Resend mail error:', e);
+  try {
+    const result = await sendEmail({
+      to: params.email,
+      toName: params.name,
+      subject: `We received your brief, ${firstName} — what happens next`,
+      html,
+    });
+    if (!result.success) {
+      console.warn('Acknowledgment email not sent:', result.error || 'no credentials configured');
     }
+  } catch (e) {
+    console.error('sendAcknowledgmentEmail error:', e);
   }
 }
 

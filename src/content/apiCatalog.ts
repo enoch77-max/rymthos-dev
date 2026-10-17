@@ -131,7 +131,8 @@ export const OPENAPI_SPEC_MAIN = {
     '/.well-known/api-catalog': {
       get: {
         summary: 'RFC 9727 API Catalog Discovery Document',
-        description: 'Returns the machine-readable RFC 9727 linkset catalog listing all available APIs.',
+        description:
+          'Returns the machine-readable RFC 9727 linkset catalog listing all available APIs.',
         operationId: 'getApiCatalog',
         responses: {
           '200': {
@@ -196,9 +197,16 @@ export const OPENAPI_SPEC_MAIN = {
                   email: { type: 'string', format: 'email', example: 'jane@example.com' },
                   type: { type: 'string', example: 'Full-Stack Web App' },
                   budget: { type: 'string', example: '$999 (Scale Plan)' },
-                  message: { type: 'string', maxLength: 5000, example: 'Need a custom Next.js SaaS with Stripe integration.' },
+                  message: {
+                    type: 'string',
+                    maxLength: 5000,
+                    example: 'Need a custom Next.js SaaS with Stripe integration.',
+                  },
                   source: { type: 'string', example: 'api' },
-                  company: { type: 'string', description: 'Honeypot field — bots must leave blank' },
+                  company: {
+                    type: 'string',
+                    description: 'Honeypot field — bots must leave blank',
+                  },
                 },
               },
             },
@@ -282,7 +290,8 @@ export const OPENAPI_SPEC_LEAD = {
   openapi: '3.1.0',
   info: {
     title: 'Rymthos Dev — Lead Intake & AI Triage API',
-    description: 'API for submitting client project inquiries, AI triage, and founder notifications.',
+    description:
+      'API for submitting client project inquiries, AI triage, and founder notifications.',
     version: '1.0.0',
   },
   servers: [

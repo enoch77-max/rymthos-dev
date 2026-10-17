@@ -98,7 +98,11 @@ export function StripeLogo({ className = 'h-6 w-auto' }: { className?: string })
         clipRule="evenodd"
         d="M301.1,67.6c-9.8,0-16.1,4.6-19.6,7.8l-1.3-6.2h-22v116.6l25-5.3l0.1-28.3c3.6,2.6,8.9,6.3,17.7,6.3 c17.9,0,34.2-14.4,34.2-46.1C335.1,83.4,318.6,67.6,301.1,67.6z M295.1,136.5c-5.9,0-9.4-2.1-11.8-4.7l-0.1-37.1 c2.6-2.9,6.2-4.9,11.9-4.9c9.1,0,15.4,10.2,15.4,23.3C310.5,126.5,304.3,136.5,295.1,136.5z"
       />
-      <polygon fillRule="evenodd" clipRule="evenodd" points="223.8,61.7 248.9,56.3 248.9,36 223.8,41.3" />
+      <polygon
+        fillRule="evenodd"
+        clipRule="evenodd"
+        points="223.8,61.7 248.9,56.3 248.9,36 223.8,41.3"
+      />
       <rect fillRule="evenodd" clipRule="evenodd" x="223.8" y="69.3" width="25.1" height="87.5" />
       <path
         fillRule="evenodd"
@@ -281,10 +285,10 @@ export function GooglePayLogo({ className = 'h-6 w-auto' }: { className?: string
 export function SslCommerzLogo({ className = 'h-7 w-auto' }: { className?: string }) {
   return (
     <div className={`flex items-center gap-1.5 ${className}`}>
-      <span className="bg-[#00A9E0] text-white text-[11px] font-black px-1.5 py-0.5 rounded-[2px] tracking-tight">
+      <span className="rounded-[2px] bg-[#00A9E0] px-1.5 py-0.5 text-[11px] font-black tracking-tight text-white">
         SSL
       </span>
-      <span className="font-extrabold text-[1.15rem] text-[#0077B6] tracking-tight leading-none">
+      <span className="text-[1.15rem] leading-none font-extrabold tracking-tight text-[#0077B6]">
         COMMERZ
       </span>
     </div>
@@ -298,7 +302,7 @@ export function RocketLogo({ className = 'h-7 w-auto' }: { className?: string })
         <circle cx="12" cy="12" r="11" fill="#8C3494" />
         <polygon points="4,18 19,5 14,19 11,14" fill="#ffffff" />
       </svg>
-      <span className="font-extrabold text-[1.1rem] text-[#8C3494] tracking-tight leading-none">
+      <span className="text-[1.1rem] leading-none font-extrabold tracking-tight text-[#8C3494]">
         Rocket
       </span>
     </div>
@@ -316,12 +320,8 @@ export function BankTransferLogo({ className = 'h-7 w-auto' }: { className?: str
         <rect x="2.8" y="18.6" width="18.4" height="2.6" />
       </svg>
       <div className="flex flex-col text-left leading-tight">
-        <span className="font-extrabold text-xs tracking-wider uppercase text-ink">
-          Bank Wire
-        </span>
-        <span className="text-[10px] text-mut font-mono font-semibold">
-          SWIFT / BEFTN / NPSB
-        </span>
+        <span className="text-xs font-extrabold tracking-wider text-ink uppercase">Bank Wire</span>
+        <span className="font-mono text-[10px] font-semibold text-mut">SWIFT / BEFTN / NPSB</span>
       </div>
     </div>
   );
@@ -329,23 +329,38 @@ export function BankTransferLogo({ className = 'h-7 w-auto' }: { className?: str
 
 export function CryptoPaymentsLogo({ className = 'h-7 w-auto' }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2.5 ${className}`} title="Crypto Accepted: USDT, Bitcoin, Ethereum">
-      <div className="flex -space-x-1.5 items-center shrink-0">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 drop-shadow-sm" aria-label="Tether USDT">
+    <div
+      className={`flex items-center gap-2.5 ${className}`}
+      title="Crypto Accepted: USDT, Bitcoin, Ethereum"
+    >
+      <div className="flex shrink-0 items-center -space-x-1.5">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-6 w-6 shrink-0 drop-shadow-sm"
+          aria-label="Tether USDT"
+        >
           <circle cx="12" cy="12" r="11" fill="#26A17B" />
           <path
             fill="#fff"
             d="M13.2 8.7h3.1V7H7.7v1.7h3.1c-2.3.1-4.1.8-4.1 1.7 0 .8 1.4 1.5 3.5 1.7v5.3h1.6v-5.3c2.1-.2 3.5-.9 3.5-1.7 0-.9-1.8-1.6-4.1-1.7zm0 2.8c-1.8-.1-3.1-.6-3.1-1.1 0-.6 1.3-1 3.1-1.1v2.2z"
           />
         </svg>
-        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 drop-shadow-sm" aria-label="Bitcoin BTC">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-6 w-6 shrink-0 drop-shadow-sm"
+          aria-label="Bitcoin BTC"
+        >
           <circle cx="12" cy="12" r="11" fill="#F7931A" />
           <path
             fill="#fff"
             d="M15.4 10.3c.3-1.8-.9-2.8-2.6-3.4l.5-2.1-1.3-.3-.5 2.1c-.3-.1-.7-.2-1.1-.3l.5-2.1-1.3-.3-.5 2.1c-.3-.1-.6-.1-.9-.2l-1.8-.4-.4 1.4s1 .2 1 .2c.5.1.7.5.7.8l-.7 2.9c0 .1.1.1.1.2l-.1-.1-1 4.1c-.1.2-.3.4-.6.3 0 0-1-.2-1-.2l-.7 1.6 1.7.4c.3.1.6.2.9.2l-.5 2.2 1.3.3.5-2.1c.4.1.7.2 1.1.3l-.5 2.1 1.3.3.5-2.1c2.4.5 4.1.3 4.8-1.9.6-1.8 0-2.8-1.2-3.5 1-.2 1.6-.9 1.8-2.3zm-3.2 5.1c-.4 1.8-3.4.8-4.3.6l.8-3.1c1 .2 4.1.7 3.5 2.5zm.4-5.2c-.4 1.6-2.9.8-3.7.6l.7-2.9c.8.2 3.4.6 3 2.3z"
           />
         </svg>
-        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 drop-shadow-sm" aria-label="Ethereum ETH">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-6 w-6 shrink-0 drop-shadow-sm"
+          aria-label="Ethereum ETH"
+        >
           <circle cx="12" cy="12" r="11" fill="#627EEA" />
           <path fill="#fff" fillOpacity=".6" d="M12 4.5v5.8l4.9 2.2L12 4.5z" />
           <path fill="#fff" d="M12 4.5 7.1 12.5l4.9-2.2V4.5z" />
@@ -354,12 +369,10 @@ export function CryptoPaymentsLogo({ className = 'h-7 w-auto' }: { className?: s
         </svg>
       </div>
       <div className="flex flex-col text-left leading-tight">
-        <span className="font-extrabold text-xs text-ink tracking-tight uppercase">
+        <span className="text-xs font-extrabold tracking-tight text-ink uppercase">
           Crypto Accepted
         </span>
-        <span className="text-[10px] text-mut font-mono font-semibold">
-          USDT · BTC · ETH
-        </span>
+        <span className="font-mono text-[10px] font-semibold text-mut">USDT · BTC · ETH</span>
       </div>
     </div>
   );
@@ -507,7 +520,6 @@ export const globalLogos: PaymentLogo[] = [
   },
 ];
 
-export const allPaymentLogos = Array.from(
+export const allPaymentLogos: PaymentLogo[] = Array.from(
   new Map([...localLogos, ...globalLogos].map((item) => [item.name, item])).values()
 );
-

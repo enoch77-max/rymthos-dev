@@ -159,6 +159,7 @@ Rymthos Dev implements the official **Markdown for Agents** specification and **
 Rymthos Dev advertises its machine-readable endpoints via standard HTTP `Link` response headers per **RFC 8288** (Web Linking) and **RFC 9727 Section 3** (The api-catalog Link Relation):
 
 1. **Header Format**:
+
    ```http
    Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </api/openapi.json>; rel="service-desc"; type="application/json", </llms.txt>; rel="service-doc"; type="text/plain", </index.md>; rel="describedby"; type="text/markdown"
    ```
@@ -189,4 +190,3 @@ Rymthos Dev advertises its machine-readable endpoints via standard HTTP `Link` r
        -d '{"url": "https://rymthos.dev"}'
      ```
      Confirm `checks.discoverability.linkHeaders.status` is `"pass"`.
-

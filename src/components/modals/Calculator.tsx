@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
+import type { Currency } from '../../types';
 
 type TypeKey = 'website' | 'ecommerce' | 'mobile' | 'webapp';
 
@@ -102,8 +103,8 @@ const getAddonDisplayName = (name: string, curr: 'USD' | 'BDT') => {
 interface CalculatorProps {
   onClose: () => void;
   onContact: () => void;
-  currency?: 'USD' | 'BDT';
-  onCurrencyChange?: (c: 'USD' | 'BDT') => void;
+  currency?: Currency;
+  onCurrencyChange?: (c: Currency) => void;
 }
 
 export default function Calculator({
@@ -112,7 +113,7 @@ export default function Calculator({
   currency: externalCurrency,
   onCurrencyChange,
 }: CalculatorProps) {
-  const [internalCurrency, setInternalCurrency] = useState<'USD' | 'BDT'>('USD');
+  const [internalCurrency, setInternalCurrency] = useState<Currency>('USD');
   const currency = externalCurrency ?? internalCurrency;
   const setCurrency = onCurrencyChange ?? setInternalCurrency;
   const [type, setType] = useState<TypeKey>('website');
@@ -149,15 +150,15 @@ export default function Calculator({
   const running = billing === 'mo' ? monthly : yearly;
 
   return (
-    <div className="fixed inset-0 z-[80] bg-paper text-ink overflow-y-auto">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-paper text-ink">
       {/* header */}
-      <div className="sticky top-0 z-10 bg-paper/90 backdrop-blur-md border-b-2 border-ink">
-        <div className="max-w-[1200px] mx-auto px-5 lg:px-10 h-16 flex items-center justify-between">
+      <div className="sticky top-0 z-10 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 lg:px-10">
           <button
             onClick={onClose}
-            className="group flex items-center gap-2 text-sm font-semibold hover:text-verm transition-colors"
+            className="group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-verm"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Back to site
           </button>
           <div className="flex items-center gap-3">
@@ -172,17 +173,17 @@ export default function Calculator({
                 </button>
               ))}
             </div>
-            <span className="t-display text-lg hidden sm:block">COST CALCULATOR</span>
-            <span className="t-label bg-ink text-paper px-2 py-1 hidden md:block">
+            <span className="t-display hidden text-lg sm:block">COST CALCULATOR</span>
+            <span className="t-label hidden bg-ink px-2 py-1 text-paper md:block">
               Estimates only
             </span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-5 lg:px-10 py-12 grid lg:grid-cols-12 gap-10">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-12 lg:grid-cols-12 lg:px-10">
         {/* options */}
-        <div className="lg:col-span-7 space-y-12">
+        <div className="space-y-12 lg:col-span-7">
           {/* 1 type */}
           <div>
             <Step n="01" t="What are we building?" />
@@ -197,15 +198,15 @@ export default function Calculator({
                       setType(k);
                       setPlanIdx(0);
                     }}
-                    className={`text-left p-5 border-2 transition-all ${
+                    className={`border-2 p-5 text-left transition-all ${
                       active
-                        ? 'border-ink bg-ink text-paper hard-shadow-verm'
+                        ? 'hard-shadow-verm border-ink bg-ink text-paper'
                         : 'border-ink bg-card hover:-translate-y-0.5'
                     }`}
                   >
-                    <T.icon className={`w-5 h-5 mb-3 ${active ? 'text-lime' : 'text-verm'}`} />
+                    <T.icon className={`mb-3 h-5 w-5 ${active ? 'text-lime' : 'text-verm'}`} />
                     <div className="font-semibold">{T.label}</div>
-                    <div className={`text-xs mt-0.5 ${active ? 'text-paper/60' : 'text-mut'}`}>
+                    <div className={`mt-0.5 text-xs ${active ? 'text-paper/60' : 'text-mut'}`}>
                       {T.blurb}
                     </div>
                   </button>
@@ -217,18 +218,18 @@ export default function Calculator({
           {/* 2 plan */}
           <div>
             <Step n="02" t="Which tier?" />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {TYPES[type].plans.map((p, i) => (
                 <button
                   key={p.name}
                   onClick={() => setPlanIdx(i)}
-                  className={`p-4 border-2 text-left transition-all ${
+                  className={`border-2 p-4 text-left transition-all ${
                     planIdx === i
-                      ? 'border-ink bg-lime hard-shadow-sm'
+                      ? 'hard-shadow-sm border-ink bg-lime'
                       : 'border-ink bg-card hover:-translate-y-0.5'
                   }`}
                 >
-                  <div className="font-semibold text-sm mb-1">{p.name}</div>
+                  <div className="mb-1 text-sm font-semibold">{p.name}</div>
                   <div className="t-display text-xl">
                     {sym}
                     {getPrice(p.usd, p.bdt).toLocaleString()}
@@ -241,31 +242,31 @@ export default function Calculator({
           {/* 3 addons */}
           <div>
             <Step n="03" t="Anything extra?" hint="optional power-packs" />
-            <div className="grid sm:grid-cols-2 gap-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               {ADDONS.map((a, i) => {
                 const on = addons.includes(i);
                 return (
                   <button
                     key={a.name}
                     onClick={() => toggleAddon(i)}
-                    className={`group flex items-center gap-3 px-4 py-3 border-2 text-left transition-all ${
+                    className={`group flex items-center gap-3 border-2 px-4 py-3 text-left transition-all ${
                       on
                         ? 'border-ink bg-ink text-paper'
-                        : 'border-line-2 bg-card hover:border-ink hover:-translate-y-px'
+                        : 'border-line-2 bg-card hover:-translate-y-px hover:border-ink'
                     }`}
                   >
                     <span
-                      className={`w-[18px] h-[18px] border-2 flex items-center justify-center shrink-0 transition-colors ${
+                      className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center border-2 transition-colors ${
                         on ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
                       }`}
                     >
-                      {on && <Check className="w-3 h-3 text-paper" strokeWidth={3} />}
+                      {on && <Check className="h-3 w-3 text-paper" strokeWidth={3} />}
                     </span>
-                    <span className="flex-1 text-[13px] font-medium leading-snug">
+                    <span className="flex-1 text-[13px] leading-snug font-medium">
                       {getAddonDisplayName(a.name, currency)}
                     </span>
                     <span
-                      className={`t-mono text-[11px] shrink-0 tabular ${on ? 'text-lime' : 'text-mut-2'}`}
+                      className={`t-mono tabular shrink-0 text-[11px] ${on ? 'text-lime' : 'text-mut-2'}`}
                     >
                       +{sym}
                       {getPrice(a.usd, a.bdt).toLocaleString()}
@@ -279,19 +280,19 @@ export default function Calculator({
           {/* 4 care */}
           <div>
             <Step n="04" t="After-launch care" />
-            <div className="grid sm:grid-cols-3 gap-3">
+            <div className="grid gap-3 sm:grid-cols-3">
               {CARE.map((c, i) => (
                 <button
                   key={c.name}
                   onClick={() => setCare(i)}
-                  className={`p-4 border-2 text-left transition-all ${
+                  className={`border-2 p-4 text-left transition-all ${
                     care === i
-                      ? 'border-ink bg-ink text-paper hard-shadow-sm'
+                      ? 'hard-shadow-sm border-ink bg-ink text-paper'
                       : 'border-ink bg-card hover:-translate-y-0.5'
                   }`}
                 >
-                  <Wrench className={`w-4 h-4 mb-2 ${care === i ? 'text-lime' : 'text-verm'}`} />
-                  <div className="font-semibold text-sm flex items-baseline gap-1.5">
+                  <Wrench className={`mb-2 h-4 w-4 ${care === i ? 'text-lime' : 'text-verm'}`} />
+                  <div className="flex items-baseline gap-1.5 text-sm font-semibold">
                     {c.name}{' '}
                     {c.usd > 0 && (
                       <span className="t-mono text-xs text-verm">
@@ -300,7 +301,7 @@ export default function Calculator({
                       </span>
                     )}
                   </div>
-                  <div className={`text-[11px] mt-1 ${care === i ? 'text-paper/60' : 'text-mut'}`}>
+                  <div className={`mt-1 text-[11px] ${care === i ? 'text-paper/60' : 'text-mut'}`}>
                     {c.desc}
                   </div>
                 </button>
@@ -328,26 +329,26 @@ export default function Calculator({
                   <button
                     key={h.v}
                     onClick={() => setHosting(h.v)}
-                    className={`p-4 border-2 text-left transition-all ${
+                    className={`border-2 p-4 text-left transition-all ${
                       hosting === h.v
-                        ? 'border-ink bg-lime hard-shadow-sm'
+                        ? 'hard-shadow-sm border-ink bg-lime'
                         : 'border-ink bg-card hover:-translate-y-0.5'
                     }`}
                   >
-                    <Server className="w-4 h-4 mb-2" />
-                    <div className="font-semibold text-sm">{h.l}</div>
-                    <div className="text-[11px] text-mut mt-0.5">{h.d}</div>
+                    <Server className="mb-2 h-4 w-4" />
+                    <div className="text-sm font-semibold">{h.l}</div>
+                    <div className="mt-0.5 text-[11px] text-mut">{h.d}</div>
                   </button>
                 ))}
               </div>
               <button
                 onClick={() => setEmail(!email)}
-                className={`w-full flex items-center justify-between p-4 border-2 transition-all ${
+                className={`flex w-full items-center justify-between border-2 p-4 transition-all ${
                   email ? 'border-ink bg-ink text-paper' : 'border-line-2 bg-card hover:border-ink'
                 }`}
               >
                 <span className="flex items-center gap-3 text-sm font-medium">
-                  <Mail className={`w-4 h-4 ${email ? 'text-lime' : 'text-verm'}`} />
+                  <Mail className={`h-4 w-4 ${email ? 'text-lime' : 'text-verm'}`} />
                   Business email (you@yourbrand.com)
                 </span>
                 <span className="t-mono text-xs">
@@ -360,10 +361,10 @@ export default function Calculator({
 
         {/* summary */}
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-24 bg-ink text-paper border-2 border-ink hard-shadow-verm p-8">
-            <div className="t-label text-paper/50 mb-6">YOUR ESTIMATE ({currency})</div>
+          <div className="hard-shadow-verm border-2 border-ink bg-ink p-8 text-paper lg:sticky lg:top-24">
+            <div className="t-label mb-6 text-paper/50">YOUR ESTIMATE ({currency})</div>
 
-            <div className="flex items-end justify-between mb-1">
+            <div className="mb-1 flex items-end justify-between">
               <span className="text-sm text-paper/60">One-time build</span>
               <AnimatePresence mode="popLayout">
                 <motion.span
@@ -372,20 +373,20 @@ export default function Calculator({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
-                  className="t-display text-4xl lg:text-5xl text-lime"
+                  className="t-display text-4xl text-lime lg:text-5xl"
                 >
                   {sym}
                   {build.toLocaleString()}
                 </motion.span>
               </AnimatePresence>
             </div>
-            <div className="text-[11px] text-paper/40 mb-6">
+            <div className="mb-6 text-[11px] text-paper/40">
               {TYPES[type].plans[planIdx]?.name} {TYPES[type].label}
               {addons.length > 0 && ` + ${addons.length} add-on${addons.length > 1 ? 's' : ''}`}
             </div>
 
-            <div className="border-t border-dashed border-paper/20 pt-5 mb-6">
-              <div className="flex items-center justify-between mb-4">
+            <div className="mb-6 border-t border-dashed border-paper/20 pt-5">
+              <div className="mb-4 flex items-center justify-between">
                 <span className="text-sm text-paper/60">Running costs</span>
                 <div className="inline-flex border border-paper/20">
                   {(['mo', 'yr'] as const).map((b) => (
@@ -406,14 +407,14 @@ export default function Calculator({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
-                  className="t-display text-3xl lg:text-4xl text-paper block text-right"
+                  className="t-display block text-right text-3xl text-paper lg:text-4xl"
                 >
                   {sym}
                   {Math.round(running).toLocaleString()}
                   <span className="text-base text-paper/50">/{billing}</span>
                 </motion.span>
               </AnimatePresence>
-              <div className="text-[11px] text-paper/40 mt-2 space-y-1">
+              <div className="mt-2 space-y-1 text-[11px] text-paper/40">
                 <div>
                   Hosting + Care {CARE[care].usd > 0 && '(includes 2 months free on yearly)'}
                 </div>
@@ -423,14 +424,14 @@ export default function Calculator({
 
             <button
               onClick={onContact}
-              className="group w-full flex items-center justify-center gap-3 bg-verm text-paper py-3.5 text-sm font-semibold tracking-wide hover:bg-lime hover:text-ink transition-colors"
+              className="group flex w-full items-center justify-center gap-3 bg-verm py-3.5 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-lime hover:text-ink"
             >
               Get my exact quote
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
 
-            <div className="flex gap-2 mt-5 text-[11px] text-paper/40 leading-relaxed">
-              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+            <div className="mt-5 flex gap-2 text-[11px] leading-relaxed text-paper/40">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               Estimates only. Your final quote is fixed in writing before we build. Zero surprise
               fees, ever.
             </div>
@@ -443,7 +444,7 @@ export default function Calculator({
 
 function Step({ n, t, hint }: { n: string; t: string; hint?: string }) {
   return (
-    <div className="flex items-baseline gap-3 mb-4">
+    <div className="mb-4 flex items-baseline gap-3">
       <span className="t-mono text-xs text-verm">{n}</span>
       <h3 className="t-display text-2xl">{t}</h3>
       {hint && <span className="t-label text-mut-2">· {hint}</span>}

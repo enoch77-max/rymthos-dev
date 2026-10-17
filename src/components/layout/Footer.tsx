@@ -1,8 +1,7 @@
-import BrandIcon from './BrandIcon';
-import { heroChips } from '../data/tech';
-import { SA_PHONE_NUMBER, SA_PHONE_RAW, BD_PHONE_DISPLAY, WA_NUMBER, EMAIL } from '../lib/lead';
-
-type LegalDoc = 'terms' | 'privacy';
+import BrandIcon from '../ui/BrandIcon';
+import { heroChips } from '../../data/tech';
+import { SA_PHONE_NUMBER, SA_PHONE_RAW, BD_PHONE_DISPLAY, WA_NUMBER, EMAIL } from '../../lib/lead';
+import type { LegalDoc } from '../../types';
 
 export default function Footer({
   onOpenLegal,
@@ -27,11 +26,11 @@ export default function Footer({
   };
 
   return (
-    <footer className="bg-ink text-paper border-t-2 border-ink relative overflow-hidden">
+    <footer className="relative overflow-hidden border-t-2 border-ink bg-ink text-paper">
       {/* giant wordmark */}
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-10 pt-20 pb-8">
+      <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-8 lg:px-10">
         <div className="overflow-hidden select-none">
-          <div className="t-display text-[19vw] leading-[0.8] text-paper/[0.09] text-center whitespace-nowrap">
+          <div className="t-display text-center text-[19vw] leading-[0.8] whitespace-nowrap text-paper/[0.09]">
             RYMTHOS
           </div>
         </div>
@@ -39,12 +38,12 @@ export default function Footer({
 
       {/* tech strip */}
       <div className="border-t border-paper/10 py-6">
-        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 flex flex-wrap items-center justify-center gap-3">
-          {heroChips.map((n) => (
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-3 px-5 lg:px-10">
+          {heroChips.map((n: string) => (
             <span
               key={n}
               title={n}
-              className="bg-paper rounded-md p-1.5 opacity-70 hover:opacity-100 transition-opacity"
+              className="rounded-md bg-paper p-1.5 opacity-70 transition-opacity hover:opacity-100"
             >
               <BrandIcon name={n} size={20} />
             </span>
@@ -53,22 +52,22 @@ export default function Footer({
       </div>
 
       <div className="border-t border-paper/10">
-        <div className="max-w-[1440px] mx-auto px-5 lg:px-10 py-12 grid md:grid-cols-4 gap-10">
+        <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 md:grid-cols-4 lg:px-10">
           <div className="md:col-span-2">
             <button
               onClick={() => (onNavigateHome ? onNavigateHome('#home') : undefined)}
-              className="flex items-baseline gap-1 mb-4 text-left"
+              className="mb-4 flex items-baseline gap-1 text-left"
             >
               <span className="t-display text-2xl">RYMTHOS</span>
               <span className="t-mono text-[10px] text-verm">®DEV</span>
             </button>
-            <p className="text-sm text-paper/50 max-w-sm leading-relaxed">
+            <p className="max-w-sm text-sm leading-relaxed text-paper/50">
               Web, mobile, and commerce. Built to convert, hardened to last. Founded and run by Md.
               Billal Hossain.
             </p>
           </div>
           <div>
-            <div className="t-label text-paper/40 mb-4">Sitemap</div>
+            <div className="t-label mb-4 text-paper/40">Sitemap</div>
             <ul className="space-y-2 text-sm text-paper/60">
               {[
                 ['Services & Add-ons', '#services'],
@@ -81,7 +80,7 @@ export default function Footer({
                   <a
                     href={h}
                     onClick={(e) => handleNav(e, h)}
-                    className="hover:text-verm transition-colors"
+                    className="transition-colors hover:text-verm"
                   >
                     {l}
                   </a>
@@ -90,12 +89,12 @@ export default function Footer({
             </ul>
           </div>
           <div>
-            <div className="t-label text-paper/40 mb-4">Legal</div>
+            <div className="t-label mb-4 text-paper/40">Legal</div>
             <ul className="space-y-1.5 text-sm text-paper/60">
               <li>
                 <button
                   onClick={() => onOpenLegal('terms')}
-                  className="hover:text-verm transition-colors py-1 inline-block text-left"
+                  className="inline-block py-1 text-left transition-colors hover:text-verm"
                 >
                   Terms &amp; Conditions
                 </button>
@@ -103,18 +102,18 @@ export default function Footer({
               <li>
                 <button
                   onClick={() => onOpenLegal('privacy')}
-                  className="hover:text-verm transition-colors py-1 inline-block text-left"
+                  className="inline-block py-1 text-left transition-colors hover:text-verm"
                 >
                   Privacy Policy
                 </button>
               </li>
             </ul>
-            <div className="t-label text-paper/40 mb-4 mt-8">Direct</div>
+            <div className="t-label mt-8 mb-4 text-paper/40">Direct</div>
             <ul className="space-y-2 text-sm text-paper/60">
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="hover:text-verm transition-colors break-all py-0.5 block"
+                  className="block py-0.5 break-all transition-colors hover:text-verm"
                 >
                   {EMAIL}
                 </a>
@@ -122,7 +121,7 @@ export default function Footer({
               <li>
                 <a
                   href={`tel:+${SA_PHONE_RAW}`}
-                  className="hover:text-verm transition-colors py-0.5 block"
+                  className="block py-0.5 transition-colors hover:text-verm"
                 >
                   Direct Call (KSA): {SA_PHONE_NUMBER}
                 </a>
@@ -132,7 +131,7 @@ export default function Footer({
                   href={`https://wa.me/${SA_PHONE_RAW}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-verm transition-colors py-0.5 block"
+                  className="block py-0.5 transition-colors hover:text-verm"
                 >
                   WhatsApp (KSA): {SA_PHONE_NUMBER}
                 </a>
@@ -142,7 +141,7 @@ export default function Footer({
                   href={`https://wa.me/${WA_NUMBER}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-verm transition-colors py-0.5 block"
+                  className="block py-0.5 transition-colors hover:text-verm"
                 >
                   WhatsApp (BD): {BD_PHONE_DISPLAY}
                 </a>
@@ -152,7 +151,7 @@ export default function Footer({
                   href="https://100toolcrate.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-verm transition-colors py-0.5 block"
+                  className="block py-0.5 transition-colors hover:text-verm"
                 >
                   100toolcrate.com
                 </a>
@@ -161,11 +160,11 @@ export default function Footer({
           </div>
         </div>
         <div className="border-t border-paper/10">
-          <div className="max-w-[1440px] mx-auto px-5 lg:px-10 py-6 flex flex-col md:flex-row md:justify-between gap-3">
-            <span className="t-mono text-[10px] text-paper/30 tracking-widest">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-6 md:flex-row md:justify-between lg:px-10">
+            <span className="t-mono text-[10px] tracking-widest text-paper/30">
               © {new Date().getFullYear()} RYMTHOS DEV · ALL RIGHTS RESERVED
             </span>
-            <span className="t-mono text-[10px] text-paper/30 tracking-widest">
+            <span className="t-mono text-[10px] tracking-widest text-paper/30">
               DESIGNED & BUILT IN-HOUSE · ZERO TEMPLATES
             </span>
           </div>

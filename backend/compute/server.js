@@ -182,16 +182,29 @@ ${[
 <tr><td style="padding:18px 28px;color:#999;font-size:12px;line-height:1.6">Md. Billal Hossain &mdash; Founder, Rymthos Dev<br/><a href="mailto:rymthos.dev@gmail.com" style="color:#ff4d1c;text-decoration:none">rymthos.dev@gmail.com</a> &middot; <a href="https://wa.me/8801400788738" style="color:#ff4d1c;text-decoration:none">WhatsApp</a></td></tr>
 </table></div></body></html>`;
 
-// ---------- tiny in-memory rate limit (per IP, 10 req / 10 min) ----------
+// ---------- tiny in-memory rate limit (per IP, 10 req / 10 min with eviction) ----------
 const hits = new Map();
 function limited(ip) {
   const now = Date.now();
+  if (hits.size > 2000) {
+    for (const [k, v] of hits.entries()) {
+      if (!v.some((t) => now - t < 600_000)) hits.delete(k);
+    }
+  }
   const arr = (hits.get(ip) || []).filter((t) => now - t < 600_000);
   if (arr.length >= 10) return true;
   arr.push(now);
   hits.set(ip, arr);
   return false;
 }
+
+const sanitizeUrl = (u, fallback) => {
+  try {
+    const parsed = new URL(u);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return u;
+  } catch {}
+  return fallback;
+};
 
 const clean = (v, n) =>
   String(v ?? '')
@@ -212,7 +225,11 @@ http
     if (req.method === 'OPTIONS') return json(res, 204, {});
     if (url.pathname === '/health') return json(res, 200, { ok: true });
 
-    if ((req.method === 'GET' || req.method === 'HEAD') && (url.pathname === '/.well-known/api-catalog' || url.pathname === '/.well-known/api-catalog.json')) {
+    if (
+      (req.method === 'GET' || req.method === 'HEAD') &&
+      (url.pathname === '/.well-known/api-catalog' ||
+        url.pathname === '/.well-known/api-catalog.json')
+    ) {
       const catalogPath = new URL('../../public/.well-known/api-catalog', import.meta.url);
       try {
         const content = fs.readFileSync(catalogPath, 'utf8');
@@ -249,7 +266,6 @@ http
         }
       }
     }
-
 
     if (req.method === 'GET' && url.pathname === '/digest') {
       const auth = req.headers['authorization'] || '';
@@ -356,6 +372,12 @@ http
     }
 
     if (req.method === 'GET' && url.pathname === '/api/testers') {
+      const auth = req.headers['authorization'] || '';
+      const token = url.searchParams.get('token') || '';
+      if (!INSFORGE_KEY || (auth !== `Bearer ${INSFORGE_KEY}` && token !== INSFORGE_KEY)) {
+        return json(res, 401, { error: 'unauthorized' });
+      }
+
       return json(res, 200, {
         app_name: 'Salah Companion',
         internal_test_link: 'https://play.google.com/apps/internaltest/4701323272964099692',
@@ -372,6 +394,12 @@ http
     }
 
     if (req.method === 'POST' && url.pathname === '/api/testers/send') {
+      const auth = req.headers['authorization'] || '';
+      const token = url.searchParams.get('token') || '';
+      if (!INSFORGE_KEY || (auth !== `Bearer ${INSFORGE_KEY}` && token !== INSFORGE_KEY)) {
+        return json(res, 401, { error: 'unauthorized' });
+      }
+
       const b = await reqBody(req);
       const targetEmails =
         b?.emails ||
@@ -384,6 +412,14 @@ http
               'taraakter7@gmail.com',
               'mnimr.b@gmail.com',
             ]);
+
+      if (!Array.isArray(targetEmails) || targetEmails.length === 0) {
+        return json(res, 400, { error: 'no recipients provided' });
+      }
+      if (targetEmails.length > 10) {
+        return json(res, 400, { error: 'batch size exceeds maximum of 10 recipients' });
+      }
+
       const templatePath = new URL('../email-templates/tester-invite.html', import.meta.url);
       let rawHtml = '';
       try {
@@ -392,9 +428,24 @@ http
         rawHtml = '<p>Salah Companion Testing Invite</p>';
       }
 
+      const safeInternalLink = sanitizeUrl(
+        b?.internal_test_link,
+        'https://play.google.com/apps/internaltest/4701323272964099692'
+      );
+      const safeClosedLink = sanitizeUrl(
+        b?.closed_test_link,
+        'https://play.google.com/apps/testing/com.rymthos.salahcompanion'
+      );
+      const safePlaystoreLink = sanitizeUrl(
+        b?.playstore_link,
+        'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion'
+      );
+
       const results = [];
       for (const recipient of targetEmails) {
         const emailAddr = typeof recipient === 'string' ? recipient : recipient.email;
+        if (!emailAddr || !/^\S+@\S+\.\S+$/.test(emailAddr)) continue;
+
         const name =
           typeof recipient === 'string'
             ? recipient.split('@')[0]
@@ -408,26 +459,18 @@ http
               b?.note || 'You have been selected as an exclusive early tester for Salah Companion.'
             )
           )
-          .replace(
-            /\{\{INTERNAL_TEST_LINK\}\}/g,
-            b?.internal_test_link || 'https://play.google.com/apps/internaltest/4701323272964099692'
-          )
-          .replace(
-            /\{\{CLOSED_TEST_LINK\}\}/g,
-            b?.closed_test_link || 'https://play.google.com/apps/testing/com.rymthos.salahcompanion'
-          )
-          .replace(
-            /\{\{PLAYSTORE_LINK\}\}/g,
-            b?.playstore_link ||
-              'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion'
-          );
+          .replace(/\{\{INTERNAL_TEST_LINK\}\}/g, safeInternalLink)
+          .replace(/\{\{CLOSED_TEST_LINK\}\}/g, safeClosedLink)
+          .replace(/\{\{PLAYSTORE_LINK\}\}/g, safePlaystoreLink);
 
         if (GMAIL_APP_PASSWORD) {
           try {
             await mail().sendMail({
               from: '"Md. Billal Hossain — Rymthos Dev" <rymthos.dev@gmail.com>',
               to: emailAddr,
-              subject: b?.subject || 'Exclusive Access: Test the new Salah Companion on Android',
+              subject:
+                clean(b?.subject, 150) ||
+                'Exclusive Access: Test the new Salah Companion on Android',
               html: personalizedHtml,
             });
             results.push({ email: emailAddr, status: 'sent' });

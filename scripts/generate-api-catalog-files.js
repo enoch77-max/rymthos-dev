@@ -54,9 +54,21 @@ function writeArtifactsTo(baseDir) {
   fs.writeFileSync(path.join(wellKnownDir, 'api-catalog.json'), catalogJson, 'utf-8');
 
   // 2. OpenAPI specs
-  fs.writeFileSync(path.join(apiDir, 'openapi.json'), JSON.stringify(OPENAPI_SPEC_MAIN, null, 2), 'utf-8');
-  fs.writeFileSync(path.join(apiDir, 'openapi-lead.json'), JSON.stringify(OPENAPI_SPEC_LEAD, null, 2), 'utf-8');
-  fs.writeFileSync(path.join(apiDir, 'openapi-audit.json'), JSON.stringify(OPENAPI_SPEC_AUDIT, null, 2), 'utf-8');
+  fs.writeFileSync(
+    path.join(apiDir, 'openapi.json'),
+    JSON.stringify(OPENAPI_SPEC_MAIN, null, 2),
+    'utf-8'
+  );
+  fs.writeFileSync(
+    path.join(apiDir, 'openapi-lead.json'),
+    JSON.stringify(OPENAPI_SPEC_LEAD, null, 2),
+    'utf-8'
+  );
+  fs.writeFileSync(
+    path.join(apiDir, 'openapi-audit.json'),
+    JSON.stringify(OPENAPI_SPEC_AUDIT, null, 2),
+    'utf-8'
+  );
 
   // 3. Health status probes
   fs.writeFileSync(path.join(apiDir, 'health'), healthJson, 'utf-8');

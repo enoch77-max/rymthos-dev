@@ -1,124 +1,33 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Marquee from './components/Marquee';
-import Services from './components/Services';
-import ServicesPage from './components/ServicesPage';
-import Outcomes from './components/Outcomes';
-import WhyUs from './components/WhyUs';
-import Process from './components/Process';
-import Projects from './components/Projects';
-import Payments from './components/Payments';
-import Pricing from './components/Pricing';
-import FeatureStore from './components/FeatureStore';
-import Care from './components/Care';
-import SmallBusiness from './components/SmallBusiness';
-import Assurance from './components/Assurance';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import Calculator from './components/Calculator';
-import Legal from './components/Legal';
-import CallToAction, { FloatingTalk, MobileCTA } from './components/CallToAction';
-import AuditBand from './components/AuditBand';
-
-import { detectIsBangladesh, checkRemoteIsBangladesh } from './lib/geo';
-
-type LegalDoc = 'terms' | 'privacy';
+import { Navbar, Footer } from './components/layout';
+import {
+  Hero,
+  Services,
+  Outcomes,
+  WhyUs,
+  Process,
+  Projects,
+  AuditBand,
+  Payments,
+  Pricing,
+  SmallBusiness,
+  FeatureStore,
+  Care,
+  Assurance,
+  Contact,
+} from './components/sections';
+import { ServicesPage } from './components/views';
+import { Calculator, Legal } from './components/modals';
+import { Marquee, CallToAction, FloatingTalk, MobileCTA } from './components/ui';
+import { useCurrency, useRoute } from './hooks';
+import type { LegalDoc } from './types';
 
 export default function App() {
-  const [view, setView] = useState<'home' | 'services'>('home');
+  const { currency, setCurrency } = useCurrency();
+  const { view, navigateToServices, navigateToHome } = useRoute();
   const [calc, setCalc] = useState(false);
   const [legal, setLegal] = useState<LegalDoc | null>(null);
-  const [currency, setCurrencyState] = useState<'USD' | 'BDT'>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('rymthos_currency');
-        if (saved === 'USD' || saved === 'BDT') return saved;
-      } catch {
-        // ignore
-      }
-      return detectIsBangladesh() ? 'BDT' : 'USD';
-    }
-    return 'USD';
-  });
-
-  const setCurrency = (c: 'USD' | 'BDT') => {
-    setCurrencyState(c);
-    try {
-      localStorage.setItem('rymthos_currency', c);
-    } catch {
-      // ignore
-    }
-  };
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('rymthos_currency');
-      if (!saved && currency !== 'BDT') {
-        checkRemoteIsBangladesh().then((isBD) => {
-          if (isBD) {
-            setCurrencyState('BDT');
-          }
-        });
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  useEffect(() => {
-    const handleRoute = () => {
-      const hash = window.location.hash;
-      const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
-      const isServices =
-        pathname === '/services' ||
-        pathname.startsWith('/services/') ||
-        hash === '#/services' ||
-        hash.startsWith('#/services');
-
-      if (isServices) {
-        setView('services');
-        document.title = 'Services & Architecture Solutions — Rymthos Dev';
-        updateMeta('description', 'Explore custom web applications, mobile engineering in Flutter, React Native, and Android Kotlin, cloud architecture, and AI integrations by Rymthos Dev.');
-        updateCanonical('https://rymthos.dev/services');
-        window.scrollTo(0, 0);
-      } else {
-        setView('home');
-        document.title = 'Rymthos Dev — Bespoke Web, Mobile & Cloud Systems Architecture';
-        updateMeta('description', 'Rymthos Dev is an elite software engineering studio founded by Md. Billal Hossain. We build bespoke web applications, mobile apps (Flutter, React Native, Android Kotlin), and cloud systems engineered to scale and convert.');
-        updateCanonical('https://rymthos.dev/');
-      }
-    };
-
-    const updateMeta = (name: string, content: string) => {
-      let tag = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.name = name;
-        document.head.appendChild(tag);
-      }
-      tag.content = content;
-    };
-
-    const updateCanonical = (href: string) => {
-      let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (!link) {
-        link = document.createElement('link');
-        link.rel = 'canonical';
-        document.head.appendChild(link);
-      }
-      link.href = href;
-    };
-
-    handleRoute();
-    window.addEventListener('hashchange', handleRoute);
-    window.addEventListener('popstate', handleRoute);
-    return () => {
-      window.removeEventListener('hashchange', handleRoute);
-      window.removeEventListener('popstate', handleRoute);
-    };
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = calc || legal ? 'hidden' : '';
@@ -126,33 +35,6 @@ export default function App() {
       document.body.style.overflow = '';
     };
   }, [calc, legal]);
-
-  const navigateToServices = () => {
-    if (window.location.pathname !== '/services') {
-      window.history.pushState(null, '', '/services');
-    }
-    window.location.hash = '';
-    setView('services');
-    document.title = 'Services & Architecture Solutions — Rymthos Dev';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const navigateToHome = (anchor?: string) => {
-    setView('home');
-    document.title = 'Rymthos Dev — Bespoke Web, Mobile & Cloud Systems Architecture';
-    if (window.location.pathname !== '/') {
-      window.history.pushState(null, '', '/');
-    }
-    if (anchor && anchor !== '#home') {
-      window.location.hash = anchor;
-      setTimeout(() => {
-        document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-    } else {
-      window.location.hash = '';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
 
   const toContact = (inquiryContext?: string) => {
     setCalc(false);
@@ -171,10 +53,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen w-full max-w-full bg-paper text-ink noise overflow-x-hidden">
+      <div className="noise relative min-h-screen w-full max-w-full overflow-x-hidden bg-paper text-ink">
         <a
           href="#home"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-4 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
         >
           Skip to content
         </a>

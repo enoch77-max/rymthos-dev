@@ -26,10 +26,22 @@ try {
 
   // Verify Link headers on HTML response
   const browserLink = browserRes.headers.get('link') || '';
-  assert(browserLink.includes('rel="api-catalog"'), 'Missing rel="api-catalog" in HTML Link header');
-  assert(browserLink.includes('rel="service-desc"'), 'Missing rel="service-desc" in HTML Link header');
-  assert(browserLink.includes('rel="service-doc"'), 'Missing rel="service-doc" in HTML Link header');
-  assert(browserLink.includes('rel="describedby"'), 'Missing rel="describedby" in HTML Link header');
+  assert(
+    browserLink.includes('rel="api-catalog"'),
+    'Missing rel="api-catalog" in HTML Link header'
+  );
+  assert(
+    browserLink.includes('rel="service-desc"'),
+    'Missing rel="service-desc" in HTML Link header'
+  );
+  assert(
+    browserLink.includes('rel="service-doc"'),
+    'Missing rel="service-doc" in HTML Link header'
+  );
+  assert(
+    browserLink.includes('rel="describedby"'),
+    'Missing rel="describedby" in HTML Link header'
+  );
   console.log('   ✓ Standard browser request returned HTML with full RFC 8288 Link headers');
 
   // Test 2: Agent GET / with Accept: text/markdown
@@ -44,13 +56,25 @@ try {
   assert(agentType.includes('text/markdown'), `Expected text/markdown, got ${agentType}`);
   assert.strictEqual(agentRes.headers.get('vary'), 'Accept');
   assert(agentRes.headers.has('x-markdown-tokens'), 'Expected x-markdown-tokens header');
-  
+
   // Verify Link headers on Markdown response
   const agentLink = agentRes.headers.get('link') || '';
-  assert(agentLink.includes('rel="api-catalog"'), 'Missing rel="api-catalog" in Markdown Link header');
-  assert(agentLink.includes('rel="service-desc"'), 'Missing rel="service-desc" in Markdown Link header');
-  assert(agentLink.includes('rel="service-doc"'), 'Missing rel="service-doc" in Markdown Link header');
-  assert(agentLink.includes('rel="describedby"'), 'Missing rel="describedby" in Markdown Link header');
+  assert(
+    agentLink.includes('rel="api-catalog"'),
+    'Missing rel="api-catalog" in Markdown Link header'
+  );
+  assert(
+    agentLink.includes('rel="service-desc"'),
+    'Missing rel="service-desc" in Markdown Link header'
+  );
+  assert(
+    agentLink.includes('rel="service-doc"'),
+    'Missing rel="service-doc" in Markdown Link header'
+  );
+  assert(
+    agentLink.includes('rel="describedby"'),
+    'Missing rel="describedby" in Markdown Link header'
+  );
   console.log('   ✓ Agent request returned pure Markdown with x-markdown-tokens & Link headers');
 
   // Test 3: RFC 9727 /.well-known/api-catalog
@@ -58,7 +82,10 @@ try {
   const catalogRes = await fetch(`${baseUrl}/.well-known/api-catalog`);
   assert.strictEqual(catalogRes.status, 200);
   const catalogType = catalogRes.headers.get('content-type') || '';
-  assert(catalogType.includes('application/linkset+json'), `Expected linkset+json, got ${catalogType}`);
+  assert(
+    catalogType.includes('application/linkset+json'),
+    `Expected linkset+json, got ${catalogType}`
+  );
   const catalogJson = await catalogRes.json();
   assert(Array.isArray(catalogJson.linkset), 'Expected linkset array');
   console.log('   ✓ /.well-known/api-catalog returned valid linkset document');

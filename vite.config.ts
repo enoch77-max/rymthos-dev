@@ -33,7 +33,10 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
     if (pathname.startsWith('/api') || pathname.startsWith('/.well-known')) {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, HEAD, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Accept, x-visitor-token');
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Content-Type, Authorization, Accept, x-visitor-token'
+      );
 
       if (method === 'OPTIONS') {
         res.statusCode = 204;
@@ -199,7 +202,12 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
     }
 
     // 6. Homepage & HTML Agent Discovery Headers (RFC 8288 & RFC 9727)
-    if (pathname === '/' || pathname === '/index.html' || pathname === '' || !pathname.includes('.')) {
+    if (
+      pathname === '/' ||
+      pathname === '/index.html' ||
+      pathname === '' ||
+      !pathname.includes('.')
+    ) {
       res.setHeader('Link', LINK_HEADER_VALUE);
       res.setHeader('Vary', 'Accept');
       res.setHeader('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
@@ -212,7 +220,6 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
     }
 
     next();
-
   };
 
   return {

@@ -26,11 +26,16 @@ export function generateTesterEmailHtml(opts: TesterEmailOptions): string {
   const safeName = opts.testerName ? escapeHtml(opts.testerName) : '';
   const greetingSuffix = safeName ? ', ' + safeName : '';
   const safeAppName = escapeHtml(opts.appName || 'Salah Companion');
-  const playstoreLink = opts.playstoreLink || 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion';
-  const closedLink = opts.closedTestLink || 'https://play.google.com/apps/testing/com.rymthos.salahcompanion';
+  const playstoreLink =
+    opts.playstoreLink ||
+    'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion';
+  const closedLink =
+    opts.closedTestLink || 'https://play.google.com/apps/testing/com.rymthos.salahcompanion';
   const safeNote = opts.personalizedNote
     ? escapeHtml(opts.personalizedNote)
-    : 'Please help us test <b>' + safeAppName + '</b> on Android. Google Play requires 12 testers to keep the app installed for <b>14 continuous days</b> to approve our release.';
+    : 'Please help us test <b>' +
+      safeAppName +
+      '</b> on Android. Google Play requires 12 testers to keep the app installed for <b>14 continuous days</b> to approve our release.';
 
   return `<!doctype html>
 <html lang="en">

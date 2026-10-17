@@ -67,12 +67,20 @@ export const allServices: ServiceItem[] = [
     category: 'Mobile Apps',
     title: 'Native Android Apps (Kotlin & Jetpack Compose)',
     tag: 'ANDROID KOTLIN',
-    shortDesc: 'Pure Kotlin and Jetpack Compose. Fast, memory-efficient, offline-first with Room database, and engineered to ace Google Play requirements.',
+    shortDesc:
+      'Pure Kotlin and Jetpack Compose. Fast, memory-efficient, offline-first with Room database, and engineered to ace Google Play requirements.',
     fullDesc:
       'When you need serious Android performance, clunky cross-platform wrappers just don’t cut it. We write native Android apps in pure Kotlin using modern Jetpack Compose. Your app opens instantly, stays buttery-smooth at 60fps, and doesn’t chew through user batteries. We set up reliable background workers with WorkManager, offline Room databases so your app never crashes offline, and guide you through Google Play Store approval, including the 14-day closed testing gauntlet.',
     startingPrice: { usd: 399, bdt: 44990 },
     timeline: '10–21 days',
-    stack: ['Kotlin', 'Jetpack Compose', 'Room Database', 'Coroutines', 'WorkManager', 'Material 3'],
+    stack: [
+      'Kotlin',
+      'Jetpack Compose',
+      'Room Database',
+      'Coroutines',
+      'WorkManager',
+      'Material 3',
+    ],
     deliverables: [
       'Production-ready signed Android App Bundle (AAB) & APK',
       'Fluid Material 3 Jetpack Compose UI (60fps guaranteed)',
@@ -138,7 +146,8 @@ export const allServices: ServiceItem[] = [
     category: 'Mobile Apps',
     title: 'Cross-Platform Mobile Apps (Flutter & Dart)',
     tag: 'FLUTTER',
-    shortDesc: 'One unified codebase for both iOS and Android. Silky 60fps animations, offline SQLite caching, and turnkey store publishing.',
+    shortDesc:
+      'One unified codebase for both iOS and Android. Silky 60fps animations, offline SQLite caching, and turnkey store publishing.',
     fullDesc:
       'Want to launch on both Apple App Store and Google Play without paying for two separate engineering teams? We build cross-platform mobile apps in Flutter and Dart that look, feel, and respond like true native software. No laggy webviews, no clunky compromises. We build offline-first SQLite local caching, push notification infrastructure, and smooth custom widgets so your MVP ships fast and scales cleanly.',
     startingPrice: { usd: 349, bdt: 39990 },
@@ -199,7 +208,8 @@ export const allServices: ServiceItem[] = [
     category: 'Web & SaaS',
     title: 'Custom Web Apps & Brand Hubs',
     tag: 'WEB',
-    shortDesc: 'Bespoke web applications, marketing sites, and brand hubs. Engineered for sub-second load times and high conversions.',
+    shortDesc:
+      'Bespoke web applications, marketing sites, and brand hubs. Engineered for sub-second load times and high conversions.',
     fullDesc:
       'Hand-crafted web applications and high-conversion marketing engines built with React, Next.js, and TypeScript. No template bloat, no unneeded dependencies. Fully accessible, SEO-structured from day one, and tuned to score 95+ on Google PageSpeed.',
     startingPrice: { usd: 179, bdt: 19990 },
@@ -270,7 +280,8 @@ export const allServices: ServiceItem[] = [
     category: 'E-Commerce & POS',
     title: 'Headless E-Commerce & Storefronts',
     tag: 'SHOP',
-    shortDesc: 'Online stores built to sell: tokenized checkouts, live inventory, automated order flows, and a custom merchant admin dashboard.',
+    shortDesc:
+      'Online stores built to sell: tokenized checkouts, live inventory, automated order flows, and a custom merchant admin dashboard.',
     fullDesc:
       'High-velocity commerce engines combining Next.js with PostgreSQL and Stripe. Supports credit cards, Apple Pay, Google Pay, PayPal, plus local Bangladeshi rails (bKash & Nagad) with zero third-party platform percentage cuts.',
     startingPrice: { usd: 449, bdt: 49990 },
@@ -341,7 +352,8 @@ export const allServices: ServiceItem[] = [
     category: 'E-Commerce & POS',
     title: 'Cloud Restaurant & Retail POS + Auto-Token Kit',
     tag: 'TURNKEY POS',
-    shortDesc: 'Wireless waiter ordering on any phone/tablet + automatic kitchen token thermal printing. Shipped with a 5-min zero-cabling self-setup guide.',
+    shortDesc:
+      'Wireless waiter ordering on any phone/tablet + automatic kitchen token thermal printing. Shipped with a 5-min zero-cabling self-setup guide.',
     fullDesc:
       'A practical, 100% cloud-based restaurant software suite that eliminates expensive legacy POS boxes. Waiters take orders from table-side on any mobile browser (PWA). Orders sync instantly (<50ms) to a kitchen display tablet and fire automatic print commands to standard ESC/POS thermal printers over local WiFi/LAN. Client purchases an affordable $45 standard printer from Amazon/Daraz via our pre-tested link; Rymthos delivers the pre-configured software, print bridge, and 5-minute setup guide.',
     startingPrice: { usd: 499, bdt: 54990 },
@@ -363,20 +375,24 @@ export const allServices: ServiceItem[] = [
         {
           step: '01',
           title: 'Unbox Any Standard ESC/POS Thermal Printer',
-          detail: 'Client buys any standard 58mm/80mm thermal printer (e.g. Xprinter, Epson, Sunmi, or MUNBYN — $40–$75 on Amazon/Daraz). Plug into power and connect to WiFi or plug one cable into their router.',
+          detail:
+            'Client buys any standard 58mm/80mm thermal printer (e.g. Xprinter, Epson, Sunmi, or MUNBYN — $40–$75 on Amazon/Daraz). Plug into power and connect to WiFi or plug one cable into their router.',
         },
         {
           step: '02',
           title: 'Open the Cloud POS URL on Any Device',
-          detail: 'The owner opens their private URL on their counter tablet, phone, or laptop. The system automatically detects printers on the local network or pairs via 1-click Bluetooth.',
+          detail:
+            'The owner opens their private URL on their counter tablet, phone, or laptop. The system automatically detects printers on the local network or pairs via 1-click Bluetooth.',
         },
         {
           step: '03',
           title: 'Waiters Take Orders → Kitchen Automatically Prints',
-          detail: 'Waiters log into their waiter link on their own phones. Whenever they tap "Send Order", the kitchen thermal printer immediately cuts a ticket with table number, modifiers, and time stamp.',
+          detail:
+            'Waiters log into their waiter link on their own phones. Whenever they tap "Send Order", the kitchen thermal printer immediately cuts a ticket with table number, modifiers, and time stamp.',
         },
       ],
-      hardwareRecommendation: 'Recommended Printers: Xprinter XP-N160II (Network/LAN) or Sunmi V2 / MP58 (Bluetooth Handheld). 100% plug-and-play compatible.',
+      hardwareRecommendation:
+        'Recommended Printers: Xprinter XP-N160II (Network/LAN) or Sunmi V2 / MP58 (Bluetooth Handheld). 100% plug-and-play compatible.',
     },
     addons: [
       {
@@ -437,7 +453,8 @@ export const allServices: ServiceItem[] = [
     category: 'AI & Autonomous Systems',
     title: 'Autonomous AI Voice Agents & Phone Receptionists',
     tag: 'VOICE AI',
-    shortDesc: 'Natural conversational voice AI connected to your telephone line. Answers calls in <600ms, qualifies leads, and books appointments 24/7.',
+    shortDesc:
+      'Natural conversational voice AI connected to your telephone line. Answers calls in <600ms, qualifies leads, and books appointments 24/7.',
     fullDesc:
       'Never miss a revenue-generating phone lead again. We engineer low-latency conversational voice agents that answer your business phone line, handle inquiries, negotiate booking slots, and collect customer details with human-grade clarity. Configured directly on your own Twilio/Vapi account (you fund your own carrier balance at cost with zero developer markup). Rymthos builds the conversation engine, calendar sync webhooks, and strict guardrails.',
     startingPrice: { usd: 599, bdt: 69990 },
@@ -509,7 +526,8 @@ export const allServices: ServiceItem[] = [
     category: 'AI & Autonomous Systems',
     title: 'Private Enterprise AI Knowledge Hub & Secure RAG',
     tag: 'PRIVATE RAG',
-    shortDesc: 'Private internal company brain. Ingests SOPs, manuals, and contracts with strict Row-Level Security (RLS) and zero data leaks.',
+    shortDesc:
+      'Private internal company brain. Ingests SOPs, manuals, and contracts with strict Row-Level Security (RLS) and zero data leaks.',
     fullDesc:
       'Stop employees from wasting hours searching internal folders and chat histories. We deploy private retrieval-augmented generation (RAG) engines powered by Supabase pgvector and Claude 3.5. Queries are answered with exact document page citations. With strict PostgreSQL Row-Level Security, an intern will never receive answers derived from confidential executive files.',
     startingPrice: { usd: 899, bdt: 99990 },
@@ -580,7 +598,8 @@ export const allServices: ServiceItem[] = [
     category: 'AI & Autonomous Systems',
     title: 'Intelligent Document Processing (IDP) & OCR Pipelines',
     tag: 'DOC AI',
-    shortDesc: 'Multimodal vision pipelines extracting 100% structured JSON from messy invoices, receipts, and handwritten forms into your database.',
+    shortDesc:
+      'Multimodal vision pipelines extracting 100% structured JSON from messy invoices, receipts, and handwritten forms into your database.',
     fullDesc:
       'Manual data entry is slow and error-prone. We build automated document ingestion pipelines using multimodal vision AI (Claude 3.5 Sonnet Vision & Gemini 2.0 Flash) with strict Zod/Pydantic validation. Parse complex tables, handwriting, and non-standard invoices directly into clean PostgreSQL records or ERP platforms.',
     startingPrice: { usd: 699, bdt: 79990 },
@@ -641,7 +660,8 @@ export const allServices: ServiceItem[] = [
     category: 'AI & Autonomous Systems',
     title: 'Autonomous Agentic Workflows & CRM Orchestration',
     tag: 'AGENTS',
-    shortDesc: 'Self-hosted agentic automation linking web forms, WhatsApp, CRMs, and email. Automates lead research and client proposals.',
+    shortDesc:
+      'Self-hosted agentic automation linking web forms, WhatsApp, CRMs, and email. Automates lead research and client proposals.',
     fullDesc:
       'Replace brittle Zapier connections with high-performance, self-hosted n8n or custom agentic architectures. Whenever a lead arrives, autonomous agents research the prospect’s domain, detect their business model, draft hyper-personalized proposals, and notify your sales team with 1-click approve buttons.',
     startingPrice: { usd: 549, bdt: 59990 },
@@ -702,7 +722,8 @@ export const allServices: ServiceItem[] = [
     category: 'Backend & Cloud',
     title: 'Full-Stack SaaS & Scalable Backend Architectures',
     tag: 'SYSTEMS',
-    shortDesc: 'Production backends, PostgreSQL/Supabase database architecture, custom REST & GraphQL APIs, and connection pooling.',
+    shortDesc:
+      'Production backends, PostgreSQL/Supabase database architecture, custom REST & GraphQL APIs, and connection pooling.',
     fullDesc:
       'Backend infrastructure engineered for massive concurrency and fault tolerance. We design relational schemas, enforce database constraints, implement Redis semantic caching, and configure connection pooling (PgBouncer) so your application never buckles during viral traffic spikes.',
     startingPrice: { usd: 799, bdt: 89990 },
@@ -763,7 +784,8 @@ export const allServices: ServiceItem[] = [
     category: 'Security & Audits',
     title: 'Enterprise Security Hardening & Zero-Downtime Migration',
     tag: 'RESCUE',
-    shortDesc: 'Local penetration audits, secret leak remediation, and rescue migration from bloated, insecure WordPress/PHP to modern Next.js.',
+    shortDesc:
+      'Local penetration audits, secret leak remediation, and rescue migration from bloated, insecure WordPress/PHP to modern Next.js.',
     fullDesc:
       'Burned by unreliable dev agencies or inheriting vulnerable legacy code? We perform adversarial local static application security testing (SAST), purge exposed API secrets, patch SQL injection/XSS flaws, and migrate your database to modern, lightning-fast Next.js architecture with zero SEO loss.',
     startingPrice: { usd: 399, bdt: 44990 },

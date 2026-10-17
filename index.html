@@ -16,7 +16,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f4f4f0" />
     <link rel="canonical" href="https://rymthos.dev/" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
 
     <!-- Google Search Console Verification Placeholder -->
     <meta name="google-site-verification" content="ENTER_YOUR_GOOGLE_SEARCH_CONSOLE_CODE_HERE" />
@@ -33,7 +36,10 @@
     <meta property="og:site_name" content="Rymthos Dev" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://rymthos.dev/" />
-    <meta property="og:title" content="Rymthos Dev — Bespoke Web, Mobile &amp; Cloud Systems Architecture" />
+    <meta
+      property="og:title"
+      content="Rymthos Dev — Bespoke Web, Mobile &amp; Cloud Systems Architecture"
+    />
     <meta
       property="og:description"
       content="Bespoke websites, full-stack backends, and mobile apps in Flutter, React Native, and Android Kotlin. Handcrafted from scratch to convert."
@@ -44,14 +50,20 @@
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Md. Billal Hossain — Founder and Lead Systems Architect at Rymthos Dev" />
+    <meta
+      property="og:image:alt"
+      content="Md. Billal Hossain — Founder and Lead Systems Architect at Rymthos Dev"
+    />
 
     <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@rymthos" />
     <meta name="twitter:creator" content="@rymthos" />
     <meta name="twitter:url" content="https://rymthos.dev/" />
-    <meta name="twitter:title" content="Rymthos Dev — Bespoke Web, Mobile &amp; Cloud Systems Architecture" />
+    <meta
+      name="twitter:title"
+      content="Rymthos Dev — Bespoke Web, Mobile &amp; Cloud Systems Architecture"
+    />
     <meta
       name="twitter:description"
       content="Bespoke websites, full-stack backends, and mobile apps in Flutter, React Native, and Android Kotlin. Engineered from scratch to convert."
@@ -88,10 +100,7 @@
               "name": "Md. Billal Hossain",
               "jobTitle": "Principal Systems Architect & Founder",
               "url": "https://rymthos.dev/",
-              "sameAs": [
-                "https://github.com/enoch77-max",
-                "https://wa.me/966571876846"
-              ]
+              "sameAs": ["https://github.com/enoch77-max", "https://wa.me/966571876846"]
             },
             "email": "rymthos.dev@gmail.com",
             "telephone": "+966571876846",
@@ -223,92 +232,172 @@
       href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --color-paper: #f4f4f0;
+        --color-ink: #101013;
+      }
+      html,
+      body {
+        background-color: #f4f4f0;
+        color: #101013;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      /* Keep semantic crawler fallback accessible to search engines without flashing unstyled layout */
+      .crawler-fallback {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
   </head>
-  <body>
+  <body style="background-color: #f4f4f0; color: #101013; margin: 0">
     <!-- Pre-rendered semantic crawler fallback (Instantly replaced by React on client hydration) -->
     <div id="root">
-      <header style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto;">
-        <nav aria-label="Main Navigation">
-          <a href="/"><strong>Rymthos Dev</strong></a> |
-          <a href="/services">Services Catalog</a> |
-          <a href="#projects">Work &amp; Case Studies</a> |
-          <a href="#pricing">Pricing Plans</a> |
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+      <div class="crawler-fallback">
+        <header style="padding: 2rem 1rem; max-width: 1200px; margin: 0 auto">
+          <nav aria-label="Main Navigation">
+            <a href="/"><strong>Rymthos Dev</strong></a> |
+            <a href="/services">Services Catalog</a> |
+            <a href="#projects">Work &amp; Case Studies</a> | <a href="#pricing">Pricing Plans</a> |
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
 
-      <main style="padding: 1rem; max-width: 1200px; margin: 0 auto; line-height: 1.6;">
-        <article>
-          <h1>Rymthos Dev — Bespoke Web, Mobile &amp; Cloud Systems Architecture</h1>
-          <p>
-            Founded by <strong>Md. Billal Hossain</strong>, Rymthos Dev is an international digital production studio.
-            We build bespoke web applications, full-stack backends, and mobile apps in Flutter, React Native, and Android Kotlin — handcrafted to scale and convert.
-          </p>
-
-          <section>
-            <h2>Proven Engineering Guarantees</h2>
-            <ul>
-              <li><strong>Sub-Second Load Times:</strong> Page load under 1.2s with 95+ PageSpeed scores.</li>
-              <li><strong>Security Hardened:</strong> Row-Level Security (RLS) PostgreSQL architecture with zero data leaks.</li>
-              <li><strong>Offline-First Mobile:</strong> 60fps applications with SQLite caching and instant startup.</li>
-              <li><strong>Unified Payment Rails:</strong> Global checkout (Stripe, PayPal) plus local Bangladeshi gateways (bKash, Nagad) with zero commission cuts.</li>
-              <li><strong>100% IP Ownership:</strong> Complete source code, schemas, and assets transferred to you upon completion.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2>Core Engineering Services</h2>
-            <ol>
-              <li>
-                <h3>Custom Web Applications &amp; Brand Hubs</h3>
-                <p>Starting at $179 USD (৳19,990 BDT) · 7–14 days delivery. Built with React 19, Next.js, and TypeScript.</p>
-              </li>
-              <li>
-                <h3>Mobile Application Engineering</h3>
-                <p>Starting at $399 USD (৳44,990 BDT) · 14–21 days delivery. Flutter, React Native, and native Android Kotlin with offline sync.</p>
-              </li>
-              <li>
-                <h3>Headless E-Commerce &amp; Retail POS</h3>
-                <p>Starting at $449 USD (৳49,990 BDT) · 10–14 days delivery. High-speed tokenized checkout, inventory management, and invoice generation.</p>
-              </li>
-              <li>
-                <h3>Custom Backend &amp; Cloud Microservices</h3>
-                <p>Starting at $299 USD (৳32,990 BDT) · 7–14 days delivery. Supabase Edge Functions, PostgreSQL connection pooling, and resilient REST/GraphQL APIs.</p>
-              </li>
-              <li>
-                <h3>Autonomous AI &amp; Agentic Integrations</h3>
-                <p>Starting at $349 USD (৳38,990 BDT) · 7–14 days delivery. Vector search, RAG pipelines, and automated customer support agents.</p>
-              </li>
-            </ol>
-          </section>
-
-          <section>
-            <h2>Frequently Asked Questions</h2>
-            <dl>
-              <dt><strong>How much does a custom website or mobile app cost?</strong></dt>
-              <dd>Web apps start at $179 USD (৳19,990 BDT) and mobile apps start at $399 USD (৳44,990 BDT). All pricing is fixed and transparent with zero hidden fees.</dd>
-              <dt><strong>How fast can an MVP be delivered?</strong></dt>
-              <dd>Standard web applications are delivered in 7 to 14 days. Mobile applications are delivered in 14 to 28 days with full milestone tracking.</dd>
-              <dt><strong>Do you support local Bangladeshi payment gateways?</strong></dt>
-              <dd>Yes, we support bKash, Nagad, Rocket, and SSLCommerz alongside global Stripe and PayPal rails.</dd>
-            </dl>
-          </section>
-
-          <section>
-            <h2>Contact &amp; Free Systems Consultation</h2>
+        <main style="padding: 1rem; max-width: 1200px; margin: 0 auto; line-height: 1.6">
+          <article>
+            <h1>Rymthos Dev — Bespoke Web, Mobile &amp; Cloud Systems Architecture</h1>
             <p>
-              Email: <a href="mailto:rymthos.dev@gmail.com">rymthos.dev@gmail.com</a> |
-              WhatsApp: <a href="https://wa.me/966571876846">+966 57 187 6846</a>
+              Founded by <strong>Md. Billal Hossain</strong>, Rymthos Dev is an international
+              digital production studio. We build bespoke web applications, full-stack backends, and
+              mobile apps in Flutter, React Native, and Android Kotlin — handcrafted to scale and
+              convert.
             </p>
-          </section>
-        </article>
-      </main>
+
+            <section>
+              <h2>Proven Engineering Guarantees</h2>
+              <ul>
+                <li>
+                  <strong>Sub-Second Load Times:</strong> Page load under 1.2s with 95+ PageSpeed
+                  scores.
+                </li>
+                <li>
+                  <strong>Security Hardened:</strong> Row-Level Security (RLS) PostgreSQL
+                  architecture with zero data leaks.
+                </li>
+                <li>
+                  <strong>Offline-First Mobile:</strong> 60fps applications with SQLite caching and
+                  instant startup.
+                </li>
+                <li>
+                  <strong>Unified Payment Rails:</strong> Global checkout (Stripe, PayPal) plus
+                  local Bangladeshi gateways (bKash, Nagad) with zero commission cuts.
+                </li>
+                <li>
+                  <strong>100% IP Ownership:</strong> Complete source code, schemas, and assets
+                  transferred to you upon completion.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Core Engineering Services</h2>
+              <ol>
+                <li>
+                  <h3>Custom Web Applications &amp; Brand Hubs</h3>
+                  <p>
+                    Starting at $179 USD (৳19,990 BDT) · 7–14 days delivery. Built with React 19,
+                    Next.js, and TypeScript.
+                  </p>
+                </li>
+                <li>
+                  <h3>Mobile Application Engineering</h3>
+                  <p>
+                    Starting at $399 USD (৳44,990 BDT) · 14–21 days delivery. Flutter, React Native,
+                    and native Android Kotlin with offline sync.
+                  </p>
+                </li>
+                <li>
+                  <h3>Headless E-Commerce &amp; Retail POS</h3>
+                  <p>
+                    Starting at $449 USD (৳49,990 BDT) · 10–14 days delivery. High-speed tokenized
+                    checkout, inventory management, and invoice generation.
+                  </p>
+                </li>
+                <li>
+                  <h3>Custom Backend &amp; Cloud Microservices</h3>
+                  <p>
+                    Starting at $299 USD (৳32,990 BDT) · 7–14 days delivery. Supabase Edge
+                    Functions, PostgreSQL connection pooling, and resilient REST/GraphQL APIs.
+                  </p>
+                </li>
+                <li>
+                  <h3>Autonomous AI &amp; Agentic Integrations</h3>
+                  <p>
+                    Starting at $349 USD (৳38,990 BDT) · 7–14 days delivery. Vector search, RAG
+                    pipelines, and automated customer support agents.
+                  </p>
+                </li>
+              </ol>
+            </section>
+
+            <section>
+              <h2>Frequently Asked Questions</h2>
+              <dl>
+                <dt><strong>How much does a custom website or mobile app cost?</strong></dt>
+                <dd>
+                  Web apps start at $179 USD (৳19,990 BDT) and mobile apps start at $399 USD
+                  (৳44,990 BDT). All pricing is fixed and transparent with zero hidden fees.
+                </dd>
+                <dt><strong>How fast can an MVP be delivered?</strong></dt>
+                <dd>
+                  Standard web applications are delivered in 7 to 14 days. Mobile applications are
+                  delivered in 14 to 28 days with full milestone tracking.
+                </dd>
+                <dt><strong>Do you support local Bangladeshi payment gateways?</strong></dt>
+                <dd>
+                  Yes, we support bKash, Nagad, Rocket, and SSLCommerz alongside global Stripe and
+                  PayPal rails.
+                </dd>
+              </dl>
+            </section>
+
+            <section>
+              <h2>Contact &amp; Free Systems Consultation</h2>
+              <p>
+                Email: <a href="mailto:rymthos.dev@gmail.com">rymthos.dev@gmail.com</a> | WhatsApp:
+                <a href="https://wa.me/966571876846">+966 57 187 6846</a>
+              </p>
+            </section>
+          </article>
+        </main>
+      </div>
     </div>
 
     <noscript>
-      <div style="padding: 2rem; text-align: center; font-family: sans-serif; background: #fff; color: #111;">
+      <div
+        style="
+          padding: 2rem;
+          text-align: center;
+          font-family: sans-serif;
+          background: #f4f4f0;
+          color: #101013;
+        "
+      >
         <h2>JavaScript is disabled</h2>
-        <p>You can still reach Rymthos Dev for bespoke software engineering by email at <a href="mailto:rymthos.dev@gmail.com">rymthos.dev@gmail.com</a> or WhatsApp at <a href="https://wa.me/966571876846">+966571876846</a>.</p>
+        <p>
+          You can still reach Rymthos Dev for bespoke software engineering by email at
+          <a href="mailto:rymthos.dev@gmail.com">rymthos.dev@gmail.com</a> or WhatsApp at
+          <a href="https://wa.me/966571876846">+966571876846</a>.
+        </p>
       </div>
     </noscript>
 
