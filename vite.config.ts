@@ -263,4 +263,18 @@ export default defineConfig(({ isSsrBuild }) => ({
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  server: {
+    host: '0.0.0.0',
+    // Allow proxied preview hosts (e.g. *.e2b.app sandboxes) to reach the dev server.
+    allowedHosts: true,
+    hmr: {
+      // The preview is served over HTTPS on a proxied domain, so HMR must use wss/443.
+      clientPort: 443,
+      protocol: 'wss',
+    },
+  },
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: true,
+  },
 }));
