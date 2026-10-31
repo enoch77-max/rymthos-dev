@@ -2,12 +2,13 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronsLeftRight } from 'lucide-react';
 
+// Locally hosted product art. These used to be hotlinked from images.pexels.com,
+// which made the demo section render as empty black boxes whenever the external
+// host was slow or blocked, and added two third-party connections per visit.
 const BUDS = {
-  hero: 'https://images.pexels.com/photos/30981655/pexels-photo-30981655.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600',
-  alt: 'https://images.pexels.com/photos/6867258/pexels-photo-6867258.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600',
-  case: 'https://images.pexels.com/photos/36625733/pexels-photo-36625733.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600',
-  plain:
-    'https://images.pexels.com/photos/28582648/pexels-photo-28582648.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600',
+  alt: '/catalog_alt.jpg',
+  case: '/catalog_case.jpg',
+  plain: '/catalog_buds.jpg',
 };
 
 const STAGE_W = 640;

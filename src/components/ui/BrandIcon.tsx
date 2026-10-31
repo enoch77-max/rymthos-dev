@@ -324,31 +324,24 @@ export interface BrandIconProps {
 export default function BrandIcon({ name, size = 40, className = '', color }: BrandIconProps) {
   const simple = SIMPLE[name];
   if (simple) {
-    const url = `https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${simple.slug}.svg`;
+    // Rendered from the inlined sprite via <use>, so no external request is made
+    // and the logo paints with the first frame instead of after a CDN round-trip.
     return (
-      <span
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        className={className}
         role="img"
         aria-label={name}
-        title={name}
-        className={className}
-        style={{
-          display: 'inline-block',
-          width: size,
-          height: size,
-          flexShrink: 0,
-          backgroundColor: color ?? simple.color,
-          WebkitMaskImage: `url(${url})`,
-          maskImage: `url(${url})`,
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          WebkitMaskPosition: 'center',
-          maskPosition: 'center',
-          WebkitMaskSize: 'contain',
-          maskSize: 'contain',
-        }}
-      />
+        style={{ display: 'inline-block', flexShrink: 0, fill: color ?? simple.color }}
+      >
+        <title>{name}</title>
+        <use href={`#b-${simple.slug}`} />
+      </svg>
     );
   }
+
 
   const custom = CUSTOM[name];
   if (custom) {

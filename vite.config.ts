@@ -222,6 +222,17 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
     next();
   };
 
+  // Hashed build output never changes in place, so it can be cached forever.
+  // Cloudflare Pages gets this from public/_headers; `vite preview` needs it
+  // set explicitly, otherwise every reload re-downloads the whole bundle.
+  const previewCacheHeaders = (req: any, res: any, next: any) => {
+    const pathname = (req.url || '/').split('?')[0];
+    if (pathname.startsWith('/assets/') || pathname.startsWith('/fonts/')) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+    next();
+  };
+
   return {
     name: 'vite-api-discovery-negotiation',
     configureServer(server) {
@@ -229,6 +240,7 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
     },
     configurePreviewServer(server) {
       server.middlewares.use(handleNegotiation);
+      server.middlewares.use(previewCacheHeaders);
     },
   };
 }

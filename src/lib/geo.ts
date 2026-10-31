@@ -47,8 +47,14 @@ export async function checkRemoteIsBangladesh(): Promise<boolean> {
   if (typeof window === 'undefined') return false;
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 1800);
-    const res = await fetch('https://api.country.is', { signal: controller.signal });
+    // Short timeout: this is a nice-to-have currency guess, never worth stalling
+    // the UI. In sandboxed/offline previews the request fails fast and we keep USD.
+    const timeout = setTimeout(() => controller.abort(), 1200);
+    const res = await fetch('https://api.country.is', {
+      signal: controller.signal,
+      // Third-party geo guess: never attach cookies or credentials.
+      credentials: 'omit',
+    });
     clearTimeout(timeout);
     if (!res.ok) return false;
     const data = await res.json();

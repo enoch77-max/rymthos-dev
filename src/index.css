@@ -508,6 +508,23 @@ body {
   animation-delay: var(--d, 0s);
 }
 
+/* Navigation entrance, also CSS-driven so the bar is painted from the
+   prerendered HTML instead of appearing once React hydrates. */
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-drop {
+  animation: navDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .hero-fade {
   animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--d, 0s);
@@ -515,7 +532,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
-  .hero-fade {
+  .hero-fade,
+  .nav-drop {
     animation: none;
   }
 }

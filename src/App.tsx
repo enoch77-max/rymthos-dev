@@ -21,6 +21,7 @@ import { ServicesPage } from './components/views';
 import Seo from './components/seo/Seo';
 import { Calculator, Legal } from './components/modals';
 import { Marquee, CallToAction, FloatingTalk, MobileCTA } from './components/ui';
+import { BrandIconSprite } from './components/ui/BrandIconSprite';
 import { useCurrency, useRoute } from './hooks';
 import type { LegalDoc } from './types';
 
@@ -54,6 +55,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <BrandIconSprite />
       <Seo view={view} />
       <div className="noise relative min-h-screen w-full max-w-full overflow-x-hidden bg-paper text-ink">
         <a

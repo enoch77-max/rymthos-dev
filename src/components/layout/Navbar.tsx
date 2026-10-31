@@ -176,11 +176,10 @@ export default function Navbar({
 
       <ScrollProgress />
 
-      <motion.nav
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-8 right-0 left-0 z-[65] transition-all duration-500 ${
+      {/* Entrance is a CSS animation (see .nav-drop) so the navigation is
+          visible in the prerendered HTML and never waits on hydration. */}
+      <nav
+        className={`nav-drop fixed top-8 right-0 left-0 z-[65] transition-all duration-500 ${
           scrolled ? 'border-b border-line bg-paper/90 backdrop-blur-md' : ''
         }`}
       >
@@ -261,7 +260,7 @@ export default function Navbar({
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* full-screen menu */}
       <AnimatePresence>
