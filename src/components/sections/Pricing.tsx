@@ -338,7 +338,9 @@ export default function Pricing({
               )}
               <div className="mb-1 flex items-baseline justify-between">
                 <h3 className="t-display text-3xl">{p.name}</h3>
-                <span className="t-mono text-xs text-mut line-through">
+                <span
+                  className={`t-mono text-xs line-through ${p.featured ? 'text-paper/60' : 'text-mut'}`}
+                >
                   {activeCurrency === 'USD' ? p.market : p.bdtMarket}
                 </span>
               </div>
@@ -354,7 +356,7 @@ export default function Pricing({
                   one-time
                 </span>
               </div>
-              <div className="t-label mb-7 flex items-center gap-2 text-verm">
+              <div className={`t-label mb-7 flex items-center gap-2 ${p.featured ? 'text-verm-bright' : 'text-verm'}`}>
                 <Clock className="h-3.5 w-3.5" /> {p.days}
               </div>
 
@@ -366,7 +368,10 @@ export default function Pricing({
                   </li>
                 ))}
                 {p.cut.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm opacity-50">
+                  <li
+                    key={f}
+                    className={`flex items-start gap-2.5 text-sm ${p.featured ? 'text-paper/60' : 'text-mut'}`}
+                  >
                     <X className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{f}</span>
                   </li>
@@ -400,7 +405,7 @@ export default function Pricing({
                 className={`grid grid-cols-3 items-center gap-2 px-3 py-3.5 text-xs sm:px-6 sm:py-4 sm:text-sm ${i === 3 ? 'bg-ink text-paper' : ''}`}
               >
                 <span
-                  className={`min-w-0 font-semibold break-words ${i === 3 ? 'text-verm' : 'text-ink'}`}
+                  className={`min-w-0 font-semibold break-words ${i === 3 ? 'text-verm-bright' : 'text-ink'}`}
                 >
                   {who}
                 </span>
@@ -587,7 +592,7 @@ export default function Pricing({
                     <span className="text-sm font-extrabold tracking-tight text-ink">
                       Crypto Payments Accepted
                     </span>
-                    <span className="bg-[#26A17B] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-white uppercase">
+                    <span className="bg-[#1b7a5c] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-white uppercase">
                       0% Fees
                     </span>
                   </div>

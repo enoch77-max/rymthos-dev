@@ -174,7 +174,7 @@ function BeforeStore() {
             000133
           </span>
         </span>
-        <span className="text-[6.5px] text-[#777] italic">
+        <span className="text-[6.5px] text-[#6b6b6b] italic">
           Best viewed in Internet Explorer at 1024 x 768 · Last updated: March 2011
         </span>
       </div>
@@ -457,7 +457,7 @@ export default function WhyUs() {
                 {m.label}
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
-                <span className="text-xs font-bold text-mut line-through decoration-red-400/60 sm:text-sm">
+                <span className="text-xs font-bold text-paper/60 line-through decoration-red-400/60 sm:text-sm">
                   {m.from}
                 </span>
                 <span className="t-display text-xl text-emerald-600 sm:text-2xl lg:text-4xl">

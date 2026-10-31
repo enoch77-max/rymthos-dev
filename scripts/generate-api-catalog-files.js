@@ -102,7 +102,10 @@ console.log('Writing RFC 9727 API Catalog and OpenAPI artifacts to public/...');
 writeArtifactsTo(publicDir);
 
 // Configure Cloudflare Pages _headers in public/_headers
-const headersContent = `/.well-known/api-catalog
+const headersContent = `/*
+  Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+/.well-known/api-catalog
   Content-Type: application/linkset+json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
@@ -132,6 +135,28 @@ const headersContent = `/.well-known/api-catalog
 /api/web-audit/health
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+
+# Hashed build assets and versioned font files never change in place.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+# Static images and social previews: cache for a week, revalidate after.
+/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# HTML documents revalidate so new deploys are picked up immediately.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
 `;
 
 fs.writeFileSync(path.join(publicDir, '_headers'), headersContent, 'utf-8');

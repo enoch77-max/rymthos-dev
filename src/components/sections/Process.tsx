@@ -162,7 +162,7 @@ export default function Process() {
               <div className="space-y-2 border-t border-paper/20 pt-2">
                 {[
                   'Sub-second load times & 100/100 mobile touch ergonomics',
-                  'PostgreSQL/Supabase backend with strict Row-Level Security via MCP',
+                  'PostgreSQL/Supabase backend with strict Row-Level Security',
                   'Native mobile in Flutter, React Native, or Android Native Kotlin',
                   'You own 100% of your source code, domain, and repo forever',
                 ].map((pt, i) => (

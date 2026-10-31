@@ -10,7 +10,7 @@ import {
   ArrowUpRight,
   Check,
 } from 'lucide-react';
-import founderPhoto from '../../assets/founder.jpg';
+import founderPhoto from '../../assets/founder.webp';
 import type { LegalDoc } from '../../types';
 
 import {
@@ -441,7 +441,10 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                   if (t.src !== '/photo.jpg') t.src = '/photo.jpg';
                 }}
                 alt="Md. Billal Hossain"
+                width={640}
+                height={800}
                 loading="lazy"
+                decoding="async"
                 style={{ objectPosition: '50% 18%' }}
                 className="h-12 w-12 border-2 border-paper/20 object-cover grayscale"
               />

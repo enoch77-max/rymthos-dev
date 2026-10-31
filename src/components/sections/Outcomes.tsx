@@ -87,7 +87,6 @@ export default function Outcomes() {
               key={r.note}
               onClick={() => go(r.to)}
               className="group hover-raise w-full cursor-pointer border-2 border-ink bg-card p-6 text-left"
-              aria-label={`${r.after} — ${r.cta}`}
             >
               <div className="mb-6 flex items-center justify-between">
                 <span className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-paper-2 transition-colors group-hover:bg-lime">

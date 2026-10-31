@@ -388,7 +388,7 @@ export default function AuditBand() {
                   ? 'border-lime/40 bg-lime/10 text-lime'
                   : remainingAudits === 1
                     ? 'border-amber-400/40 bg-amber-400/10 text-amber-400'
-                    : 'border-verm/40 bg-verm/10 text-verm'
+                    : 'border-verm/40 bg-verm/10 text-verm-bright'
               }`}
             >
               <Zap className="h-3.5 w-3.5 shrink-0" />
@@ -401,7 +401,7 @@ export default function AuditBand() {
           <h2 className="t-display max-w-4xl text-4xl leading-[0.95] md:text-6xl lg:text-7xl">
             Audit your website.
             <br />
-            <span className="text-verm">Find what's hurting your customers &amp; sales.</span>
+            <span className="text-verm-bright">Find what's hurting your customers &amp; sales.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/60 md:text-base">
             Enter your website address. Our system scans mobile screen cutoffs, font readability,
@@ -421,7 +421,7 @@ export default function AuditBand() {
             <form onSubmit={runAudit} className="space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="relative flex-1">
-                  <div className="t-mono absolute top-1/2 left-4 -translate-y-1/2 text-sm text-paper/40">
+                  <div className="t-mono absolute top-1/2 left-4 -translate-y-1/2 text-sm text-paper/70">
                     https://
                   </div>
                   <input
@@ -447,7 +447,7 @@ export default function AuditBand() {
               </div>
 
               {err && (
-                <div className="flex items-center gap-2 border border-verm/30 bg-verm/10 p-3 text-xs text-verm">
+                <div className="flex items-center gap-2 border border-verm/30 bg-verm/10 p-3 text-xs text-verm-bright">
                   <XCircle className="h-4 w-4 shrink-0" />
                   <span>{err}</span>
                 </div>
@@ -463,7 +463,7 @@ export default function AuditBand() {
                   Customer Safety &amp; Protection
                 </div>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-verm" />
+                  <TrendingUp className="h-4 w-4 text-verm-bright" />
                   Plain-Language Revenue Impact
                 </div>
               </div>
@@ -486,7 +486,7 @@ export default function AuditBand() {
               </div>
               <div className="space-y-4">
                 <div>
-                  <span className="t-label font-bold text-verm">
+                  <span className="t-label font-bold text-verm-bright">
                     COMPLIMENTARY DAILY LIMIT REACHED
                   </span>
                   <h3 className="t-display mt-1 text-2xl text-paper lg:text-3xl">
@@ -569,7 +569,7 @@ export default function AuditBand() {
                     {isDone ? (
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-lime" />
                     ) : isCurrent ? (
-                      <RefreshCw className="h-4 w-4 shrink-0 animate-spin text-verm" />
+                      <RefreshCw className="h-4 w-4 shrink-0 animate-spin text-verm-bright" />
                     ) : (
                       <span className="h-4 w-4 shrink-0 rounded-full border border-paper/20" />
                     )}
@@ -587,7 +587,7 @@ export default function AuditBand() {
                 transition={{ duration: 0.4 }}
               />
             </div>
-            <div className="t-label mt-2 text-right text-paper/40">
+            <div className="t-label mt-2 text-right text-paper/60">
               Evaluating responsive viewport, layout cutoff &amp; customer friction...
             </div>
           </motion.div>
@@ -622,7 +622,7 @@ export default function AuditBand() {
                   )}
                 </div>
                 <h3 className="t-display flex min-w-0 items-center gap-3 text-2xl break-all sm:text-3xl lg:text-4xl">
-                  <Globe className="h-6 w-6 shrink-0 text-verm" />
+                  <Globe className="h-6 w-6 shrink-0 text-verm-bright" />
                   <span className="truncate">{report.domain}</span>
                 </h3>
               </div>
@@ -642,7 +642,7 @@ export default function AuditBand() {
                 <div
                   className={`t-display text-5xl font-black ${
                     report.score < 50
-                      ? 'text-verm'
+                      ? 'text-verm-bright'
                       : report.score < 75
                         ? 'text-amber-400'
                         : 'text-lime'
@@ -662,7 +662,7 @@ export default function AuditBand() {
                     <TrendingDown className="h-5 w-5" />
                   </div>
                   <div className="flex-1 space-y-2">
-                    <div className="t-label font-bold text-verm">
+                    <div className="t-label font-bold text-verm-bright">
                       WHAT THIS MEANS FOR YOUR BUSINESS
                     </div>
                     <p className="text-sm leading-relaxed text-paper/90 md:text-base">
@@ -696,7 +696,7 @@ export default function AuditBand() {
                   <div className="t-label font-bold text-paper/70">
                     SPECIFIC BOTTLENECKS FOUND ({report.issues.length})
                   </div>
-                  <span className="text-xs text-paper/40">Zero jargon · Real solutions</span>
+                  <span className="text-xs text-paper/60">Zero jargon · Real solutions</span>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -714,7 +714,7 @@ export default function AuditBand() {
                           <span
                             className={`t-label inline-block px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase ${
                               issue.category === 'Security & Protection'
-                                ? 'bg-verm/20 text-verm'
+                                ? 'bg-verm/10 text-verm-bright'
                                 : issue.category === 'Visual Design & Mobile Layout'
                                   ? 'bg-amber-400/20 text-amber-400'
                                   : 'bg-lime/20 text-lime'
@@ -729,7 +729,7 @@ export default function AuditBand() {
                         <span
                           className={`px-2 py-0.5 font-mono text-[10px] ${
                             issue.severity === 'Critical'
-                              ? 'border border-verm/40 text-verm'
+                              ? 'border border-verm/40 text-verm-bright'
                               : 'border border-paper/20 text-paper/60'
                           }`}
                         >
@@ -739,11 +739,11 @@ export default function AuditBand() {
 
                       <div className="space-y-2 text-xs leading-relaxed">
                         <div>
-                          <span className="block font-medium text-paper/40">The Issue:</span>
+                          <span className="block font-medium text-paper/60">The Issue:</span>
                           <p className="text-paper/80">{issue.whatIsWrong}</p>
                         </div>
                         <div>
-                          <span className="block font-medium text-verm/80">The Cost:</span>
+                          <span className="block font-medium text-verm-bright">The Cost:</span>
                           <p className="text-paper/70">{issue.whatItCostsYou}</p>
                         </div>
                         <div className="border-t border-paper/10 pt-2">
@@ -810,7 +810,7 @@ export default function AuditBand() {
                     setState('idle');
                     setUrl('');
                   }}
-                  className="t-label flex items-center gap-1.5 text-paper/50 transition-colors hover:text-verm"
+                  className="t-label flex items-center gap-1.5 text-paper/50 transition-colors hover:text-verm-bright"
                 >
                   <RefreshCw className="h-3.5 w-3.5" /> Test another website
                 </button>

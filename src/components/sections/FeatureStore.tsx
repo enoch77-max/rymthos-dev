@@ -449,7 +449,7 @@ export default function FeatureStore({
               </div>
               <h3 className="mb-1.5 font-semibold text-paper">{a.name}</h3>
               <p className="text-xs leading-relaxed text-paper/50">{a.desc}</p>
-              <div className="t-label mt-3 text-paper/30">{a.cat} · one-time</div>
+              <div className="t-label mt-3 text-paper/60">{a.cat} · one-time</div>
             </motion.div>
           ))}
         </motion.div>
@@ -493,7 +493,7 @@ export default function FeatureStore({
 
           <div className="lg:col-span-7">
             <div className="divide-y divide-paper/10 border border-paper/15">
-              <div className="t-label grid grid-cols-3 px-6 py-3.5 text-paper/40">
+              <div className="t-label grid grid-cols-3 px-6 py-3.5 text-paper/60">
                 <span>Connector</span>
                 <span>Our setup fee</span>
                 <span className="text-right">Covers</span>

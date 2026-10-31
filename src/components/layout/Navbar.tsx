@@ -14,7 +14,7 @@ import { SA_PHONE_NUMBER, SA_PHONE_RAW, BD_PHONE_DISPLAY, WA_NUMBER, EMAIL } fro
 import type { Currency } from '../../types';
 
 const links = [
-  { label: 'Services', href: '#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Work', href: '#projects' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Care', href: '#care' },
@@ -65,7 +65,10 @@ export default function Navbar({
             return;
           }
 
-          const ids = [...links.map((l) => l.href.slice(1)), 'contact'];
+          const ids = [
+            ...links.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)),
+            'contact',
+          ];
           let currentActive = '';
           for (let i = ids.length - 1; i >= 0; i--) {
             const el = document.getElementById(ids[i]);
@@ -109,7 +112,10 @@ export default function Navbar({
       if (window.scrollY < 200) {
         setActive('');
       } else {
-        const ids = [...links.map((l) => l.href.slice(1)), 'contact'];
+        const ids = [
+          ...links.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)),
+          'contact',
+        ];
         let currentActive = '';
         for (let i = ids.length - 1; i >= 0; i--) {
           const el = document.getElementById(ids[i]);
@@ -134,12 +140,14 @@ export default function Navbar({
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (h === '#services') {
+    if (h === '/services') {
       setActive('services');
       if (onNavigateServices) {
         onNavigateServices();
-        return;
+      } else {
+        window.location.assign('/services');
       }
+      return;
     }
     if (isServicesPage && onNavigateHome) {
       onNavigateHome(h);
@@ -198,7 +206,7 @@ export default function Navbar({
             <div className="hidden items-center gap-7 md:flex">
               {links.map((l) => {
                 const isActive = isServicesPage
-                  ? l.href === '#services'
+                  ? l.href === '/services'
                   : active === l.href.slice(1);
                 return (
                   <a
@@ -277,7 +285,7 @@ export default function Navbar({
                 }}
                 className="t-display text-left text-xl"
               >
-                RYMTHOS<span className="t-mono ml-1 text-[10px] text-verm">®DEV</span>
+                RYMTHOS<span className="t-mono ml-1 text-[10px] text-verm-bright">®DEV</span>
               </button>
               <button
                 onClick={() => setOpen(false)}
@@ -290,7 +298,7 @@ export default function Navbar({
 
             <div className="mx-auto grid w-full max-w-[1440px] flex-1 gap-10 overflow-y-auto px-5 pb-10 lg:grid-cols-12 lg:px-10">
               <div className="lg:col-span-7">
-                <div className="t-label mb-6 text-paper/40">Navigate</div>
+                <div className="t-label mb-6 text-paper/60">Navigate</div>
                 <nav className="space-y-1">
                   {[
                     { label: 'Home', href: '#home' },
@@ -314,10 +322,10 @@ export default function Navbar({
                       transition={{ delay: 0.05 + i * 0.04 }}
                       className="group flex items-center justify-between border-b border-paper/10 py-2.5"
                     >
-                      <span className="t-display text-3xl transition-all group-hover:translate-x-2 group-hover:text-verm lg:text-5xl">
+                      <span className="t-display text-3xl transition-all group-hover:translate-x-2 group-hover:text-verm-bright lg:text-5xl">
                         {l.label}
                       </span>
-                      <ArrowUpRight className="h-5 w-5 text-paper/30 transition-all group-hover:rotate-45 group-hover:text-verm" />
+                      <ArrowUpRight className="h-5 w-5 text-paper/30 transition-all group-hover:rotate-45 group-hover:text-verm-bright" />
                     </motion.a>
                   ))}
                 </nav>
@@ -378,16 +386,16 @@ export default function Navbar({
                   transition={{ delay: 0.4 }}
                   className="space-y-3 border border-paper/15 p-6"
                 >
-                  <div className="t-label mb-2 text-paper/40">Direct</div>
+                  <div className="t-label mb-2 text-paper/60">Direct</div>
                   <a
                     href={`mailto:${EMAIL}`}
-                    className="flex items-center gap-3 text-sm text-paper/80 transition-colors hover:text-verm"
+                    className="flex items-center gap-3 text-sm text-paper/80 transition-colors hover:text-verm-bright"
                   >
                     <Mail className="h-4 w-4" /> {EMAIL}
                   </a>
                   <a
                     href={`tel:+${SA_PHONE_RAW}`}
-                    className="flex items-center justify-between text-sm text-paper/80 transition-colors hover:text-verm"
+                    className="flex items-center justify-between text-sm text-paper/80 transition-colors hover:text-verm-bright"
                   >
                     <span className="flex items-center gap-3">
                       <Phone className="h-4 w-4 text-lime" /> {SA_PHONE_NUMBER}
@@ -400,7 +408,7 @@ export default function Navbar({
                     href={`https://wa.me/${SA_PHONE_RAW}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between text-sm text-paper/80 transition-colors hover:text-verm"
+                    className="flex items-center justify-between text-sm text-paper/80 transition-colors hover:text-verm-bright"
                   >
                     <span className="flex items-center gap-3">
                       <MessageCircle className="h-4 w-4 text-emerald-400" /> {SA_PHONE_NUMBER}
@@ -413,12 +421,12 @@ export default function Navbar({
                     href={`https://wa.me/${WA_NUMBER}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between text-sm text-paper/80 transition-colors hover:text-verm"
+                    className="flex items-center justify-between text-sm text-paper/80 transition-colors hover:text-verm-bright"
                   >
                     <span className="flex items-center gap-3">
                       <MessageCircle className="h-4 w-4 text-paper/70" /> {BD_PHONE_DISPLAY}
                     </span>
-                    <span className="border border-paper/20 px-1.5 py-0.5 font-mono text-[10px] text-paper/40">
+                    <span className="border border-paper/20 px-1.5 py-0.5 font-mono text-[10px] text-paper/60">
                       WhatsApp (BD)
                     </span>
                   </a>

@@ -18,6 +18,7 @@ import {
   Contact,
 } from './components/sections';
 import { ServicesPage } from './components/views';
+import Seo from './components/seo/Seo';
 import { Calculator, Legal } from './components/modals';
 import { Marquee, CallToAction, FloatingTalk, MobileCTA } from './components/ui';
 import { useCurrency, useRoute } from './hooks';
@@ -53,9 +54,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Seo view={view} />
       <div className="noise relative min-h-screen w-full max-w-full overflow-x-hidden bg-paper text-ink">
         <a
-          href="#home"
+          href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
         >
           Skip to content
@@ -70,7 +72,7 @@ export default function App() {
         />
 
         {view === 'services' ? (
-          <main className="relative z-10 pt-24 lg:pt-28">
+          <main id="main" className="relative z-10 pt-24 lg:pt-28">
             <ServicesPage
               currency={currency}
               onBackHome={() => navigateToHome('#home')}
@@ -79,7 +81,7 @@ export default function App() {
             />
           </main>
         ) : (
-          <main className="relative z-10">
+          <main id="main" className="relative z-10">
             <Hero />
             <Marquee />
             <Services currency={currency} onOpenAllServices={navigateToServices} />

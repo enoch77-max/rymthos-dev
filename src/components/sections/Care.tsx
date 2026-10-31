@@ -157,7 +157,7 @@ export default function Care({
                   RECOMMENDED
                 </span>
               )}
-              <div className={`t-label mb-2 ${p.tone === 'light' ? 'text-mut' : 'text-paper/60'}`}>
+              <div className={`t-label mb-2 ${p.tone === 'light' ? 'text-mut' : 'text-paper/90'}`}>
                 {p.tag}
               </div>
               <div className="mb-2 flex items-baseline gap-2">
@@ -167,11 +167,11 @@ export default function Care({
                 >
                   {currency === 'USD' ? p.price : 'bdt' in p ? p.bdt : p.price}
                 </span>
-                <span className={`text-sm ${p.tone === 'light' ? 'text-mut' : 'text-paper/60'}`}>
+                <span className={`text-sm ${p.tone === 'light' ? 'text-mut' : 'text-paper/90'}`}>
                   {p.period}
                 </span>
               </div>
-              <p className={`mb-6 text-sm ${p.tone === 'light' ? 'text-mut' : 'text-paper/70'}`}>
+              <p className={`mb-6 text-sm ${p.tone === 'light' ? 'text-mut' : 'text-paper/90'}`}>
                 {p.desc}
               </p>
               <ul className="mb-7 flex-1 space-y-2.5">

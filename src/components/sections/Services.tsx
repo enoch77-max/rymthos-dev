@@ -151,17 +151,21 @@ export default function Services({
                   capability to see what's under the hood, or explore our dedicated modular catalog.
                 </p>
 
-                {onOpenAllServices && (
-                  <div className="mb-8">
-                    <button
-                      onClick={onOpenAllServices}
-                      className="group inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-xs font-bold text-paper transition-colors hover:bg-verm"
-                    >
-                      <span>Explore Dedicated Services &amp; Add-Ons Showcase</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </button>
-                  </div>
-                )}
+                <div className="mb-8">
+                  <a
+                    href="/services"
+                    onClick={(e) => {
+                      if (onOpenAllServices) {
+                        e.preventDefault();
+                        onOpenAllServices();
+                      }
+                    }}
+                    className="group inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-xs font-bold text-paper transition-colors hover:bg-verm"
+                  >
+                    <span>Explore Dedicated Services &amp; Add-Ons Showcase</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </div>
 
                 {/* desktop live detail */}
                 <div className="hard-shadow-sm hidden border-2 border-ink bg-card p-6 lg:block">
@@ -244,27 +248,31 @@ export default function Services({
               );
             })}
 
-            {onOpenAllServices && (
-              <button
-                onClick={onOpenAllServices}
-                className="group hard-shadow-sm mt-4 flex w-full items-center justify-between border-2 border-ink bg-card p-5 text-left transition-all hover:bg-ink hover:text-paper"
-              >
-                <div>
-                  <span className="t-label mb-1 block text-verm">
-                    FULL DIRECTORY · 10 DISCIPLINES &amp; ADD-ONS
-                  </span>
-                  <span className="t-display block text-xl text-ink transition-colors group-hover:text-paper lg:text-2xl">
-                    View All Services &amp; Modular Add-Ons
-                  </span>
-                  <span className="text-xs text-mut transition-colors group-hover:text-paper/70">
-                    Filter by category, toggle strictly related add-ons, and configure custom specs
-                  </span>
-                </div>
-                <span className="ml-4 flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-paper transition-colors group-hover:bg-verm">
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <a
+              href="/services"
+              onClick={(e) => {
+                if (onOpenAllServices) {
+                  e.preventDefault();
+                  onOpenAllServices();
+                }
+              }}
+              className="group hard-shadow-sm mt-4 flex w-full items-center justify-between border-2 border-ink bg-card p-5 text-left transition-all hover:bg-ink hover:text-paper"
+            >
+              <div>
+                <span className="t-label mb-1 block text-verm">
+                  FULL DIRECTORY · 10 DISCIPLINES &amp; ADD-ONS
                 </span>
-              </button>
-            )}
+                <span className="t-display block text-xl text-ink transition-colors group-hover:text-paper lg:text-2xl">
+                  View All Services &amp; Modular Add-Ons
+                </span>
+                <span className="text-xs text-mut transition-colors group-hover:text-paper/70">
+                  Filter by category, toggle strictly related add-ons, and configure custom specs
+                </span>
+              </div>
+              <span className="ml-4 flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-paper transition-colors group-hover:bg-verm">
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
 
             <a
               href="#pricing"

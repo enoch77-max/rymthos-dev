@@ -16,7 +16,7 @@ import {
   Layers,
 } from 'lucide-react';
 import BrandIcon from '../ui/BrandIcon';
-import salahCompanionPreview from '../../assets/salah-companion-preview.png';
+import salahCompanionPreview from '../../assets/salah-companion-preview.webp';
 
 /* Faithful replica of 100toolcrate.com (the live site blocks iframe embedding) */
 function ToolCratePreview() {
@@ -59,9 +59,9 @@ function ToolCratePreview() {
 
       {/* hero */}
       <div className="px-6 pt-4 text-center">
-        <h4 className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-[21px] leading-[1.08] font-extrabold tracking-tight text-transparent">
+        <div className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-[21px] leading-[1.08] font-extrabold tracking-tight text-transparent">
           The Utility Crate for Modern Creators
-        </h4>
+        </div>
         <p className="mx-auto mt-1.5 max-w-[340px] text-[7px] leading-snug text-white/45">
           100+ free online tools for developers, designers, and students. No bloat, no ads, just
           precision engineering.
@@ -69,7 +69,7 @@ function ToolCratePreview() {
 
         {/* search */}
         <div className="mx-auto mt-3 flex h-8 max-w-[360px] items-center rounded-full border border-white/10 bg-[#141926] pr-1 pl-4">
-          <span className="flex-1 text-left text-[7px] text-white/35">
+          <span className="flex-1 text-left text-[7px] text-white/60">
             Search for a tool... (e.g., 'JSON Format', 'Compress JPG')
           </span>
           <span className="pulse-dot flex h-6 w-6 items-center justify-center rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.6)]">
@@ -91,7 +91,7 @@ function ToolCratePreview() {
       <div className="mt-3 px-4">
         <div className="mb-1.5 flex items-center justify-between">
           <span className="text-[10px] font-bold">Most Used Modules</span>
-          <span className="text-[7px] text-white/40">View All →</span>
+          <span className="text-[7px] text-white/60">View All →</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <div className="rounded-lg border border-white/8 bg-[#11151f] p-2.5">
@@ -104,7 +104,7 @@ function ToolCratePreview() {
               </span>
             </div>
             <div className="text-[8.5px] font-bold">Image Compressor</div>
-            <div className="mt-0.5 text-[6px] leading-snug text-white/40">
+            <div className="mt-0.5 text-[6px] leading-snug text-white/60">
               Lossless & lossy compression for PNG, JPEG, and WebP.
             </div>
           </div>
@@ -118,7 +118,7 @@ function ToolCratePreview() {
               </span>
             </div>
             <div className="text-[8.5px] font-bold">JSON Formatter</div>
-            <div className="mt-0.5 text-[6px] leading-snug text-white/40">
+            <div className="mt-0.5 text-[6px] leading-snug text-white/60">
               Validate, format, and beautify your JSON data instantly.
             </div>
           </div>
@@ -138,6 +138,8 @@ function SalahCompanionPreview() {
       <img
         src={salahCompanionPreview}
         alt="Salah Companion Early Access on Google Play"
+        width={800}
+        height={823}
         className="h-full w-full object-contain"
         loading="lazy"
         decoding="async"
@@ -169,7 +171,7 @@ function FullStackArchitecturePreview() {
       </div>
 
       <div className="my-auto space-y-1 overflow-hidden rounded border border-white/10 bg-black/50 p-2.5 font-mono text-[10px] leading-relaxed text-emerald-300/90">
-        <div className="text-white/40">// Zero leaked keys · 100% Row-Level Security</div>
+        <div className="text-white/60">// Zero leaked keys · 100% Row-Level Security</div>
         <div>
           <span className="text-purple-400">ALTER TABLE</span> public.orders{' '}
           <span className="text-purple-400">ENABLE ROW LEVEL SECURITY</span>;
@@ -188,7 +190,7 @@ function FullStackArchitecturePreview() {
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           Zero Leaked Secrets · Strict RLS
         </span>
-        <span className="text-white/40">Zod-Validated Server Actions</span>
+        <span className="text-white/60">Zod-Validated Server Actions</span>
       </div>
     </div>
   );
@@ -331,7 +333,7 @@ const projects = [
 ];
 
 const statusStyle: Record<string, string> = {
-  Live: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/40',
+  Live: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/40',
   'Open Source': 'bg-cobalt/10 text-cobalt border-cobalt/40',
   'Production Core': 'bg-lime/20 text-ink border-lime font-bold',
   'Core Discipline': 'bg-cobalt/10 text-cobalt border-cobalt/40',

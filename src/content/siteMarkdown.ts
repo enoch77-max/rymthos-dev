@@ -27,7 +27,7 @@ export function estimateTokens(text: string): number {
 export const HOME_MARKDOWN = `---
 title: Rymthos Dev — Premium Web & Mobile Development
 description: Custom websites, mobile apps, e-commerce, and AI integrations. Built by Md. Billal Hossain. Secure, fast, and engineered to convert.
-image: https://i.postimg.cc/7LmBHj90/Man-wearing-structured-coat-2K-202608122133-1.jpg
+image: https://rymthos.dev/og-image.jpg
 url: https://rymthos.dev/
 ---
 

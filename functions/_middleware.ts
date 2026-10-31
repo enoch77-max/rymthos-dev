@@ -302,27 +302,8 @@ export async function onRequest(context: EventContext): Promise<Response> {
     }
   }
 
-  // Rewrite SEO metadata on edge if serving HTML for /services
-  if (pathname === '/services' || pathname === '/services.html') {
-    const contentType = response.headers.get('Content-Type') || '';
-    if (contentType.includes('text/html')) {
-      let html = await response.text();
-      html = html.replace(
-        /<title>.*?<\/title>/i,
-        '<title>Services &amp; Architecture Solutions — Rymthos Dev</title>'
-      );
-      html = html.replace(
-        /<link rel="canonical" href="https:\/\/rymthos\.dev\/" \/>/i,
-        '<link rel="canonical" href="https://rymthos.dev/services" />'
-      );
-      return new Response(html, {
-        status: response.status,
-        statusText: response.statusText,
-        headers: newHeaders,
-      });
-    }
-  }
-
+  // HTML metadata (title, canonical, Open Graph, JSON-LD) is generated at build
+  // time by vite-react-ssg, so no edge rewriting is needed here.
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

@@ -285,7 +285,7 @@ export default function SmallBusiness({ currency = 'USD', onContact }: SmallBusi
                   <span className="t-bangla-display text-3xl font-extrabold tracking-tight text-lime sm:text-4xl lg:text-5xl xl:text-6xl">
                     Starts with ৳5,000
                   </span>
-                  <span className="t-mono text-lg text-paper/40 line-through">৳25,000</span>
+                  <span className="t-mono text-lg text-paper/60 line-through">৳25,000</span>
                 </div>
                 <div className="t-bangla-body mt-2 text-xs leading-relaxed text-paper/75 sm:text-[13px]">
                   কাজের শুরুতে ৫০% অগ্রিম (৳২,৫০০) এবং ওয়েবসাইট পুরোপুরি লাইভ হওয়ার পর সন্তুষ্ট হয়ে
@@ -362,7 +362,7 @@ export default function SmallBusiness({ currency = 'USD', onContact }: SmallBusi
                   <span className="t-bangla-display font-bold">এখনই অফারটি বুক করুন</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                <div className="t-mono mt-1 text-center text-[10px] tracking-widest text-paper/40">
+                <div className="t-mono mt-1 text-center text-[10px] tracking-widest text-paper/60">
                   OFFER VALID FOR FIRST 5 BUSINESSES THIS MONTH
                 </div>
               </div>

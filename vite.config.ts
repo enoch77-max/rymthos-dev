@@ -3,7 +3,7 @@ import { fileURLToPath } from 'url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
-import { viteSingleFile } from 'vite-plugin-singlefile';
+import type { ViteReactSSGOptions } from 'vite-react-ssg';
 import {
   getMarkdownRepresentation,
   ESTIMATED_ORIGINAL_HTML_TOKENS,
@@ -233,12 +233,34 @@ function apiDiscoveryAndNegotiationPlugin(): Plugin {
   };
 }
 
+const ssgOptions: ViteReactSSGOptions = {
+  entry: 'src/main.tsx',
+  dirStyle: 'nested',
+  script: 'defer',
+  formatting: 'none',
+};
+
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile(), apiDiscoveryAndNegotiationPlugin()],
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), tailwindcss(), apiDiscoveryAndNegotiationPlugin()],
+  ssgOptions,
+  build: {
+    rollupOptions: {
+      // Only split the browser bundle. The SSR build keeps React external.
+      output: isSsrBuild
+        ? {}
+        : {
+            manualChunks: {
+              'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+              motion: ['framer-motion'],
+              icons: ['lucide-react'],
+            },
+          },
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
     },
   },
-});
+}));

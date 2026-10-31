@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowDown, Play, MessageCircle } from 'lucide-react';
 import Counter from '../ui/Counter';
-import founderPhoto from '../../assets/founder.jpg';
+import founderPhoto from '../../assets/founder.webp';
 
 const WORDS = ['websites', 'mobile apps', 'e-commerce', 'AI products', 'brands'];
 
@@ -17,14 +17,9 @@ const TICKS = [
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
     <span className="reveal-mask">
-      <motion.span
-        initial={{ y: '110%' }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-        className="reveal-word"
-      >
+      <span className="reveal-word hero-rise" style={{ '--d': `${delay}s` } as React.CSSProperties}>
         {children}
-      </motion.span>
+      </span>
     </span>
   );
 }
@@ -59,17 +54,15 @@ export default function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
           {/* ===== Left: type ===== */}
           <div className="relative z-10 lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-2"
+            <div
+              className="hero-fade mb-8 flex flex-wrap items-center gap-x-3 gap-y-2"
+              style={{ '--d': '0.1s' } as React.CSSProperties}
             >
               <span className="t-label bg-ink px-2.5 py-1.5 text-paper">RYMTHOS DEV</span>
               <span className="t-label text-mut">
                 Web · Mobile (Flutter/RN/Kotlin) · Full-Stack Backend
               </span>
-            </motion.div>
+            </div>
 
             <h1 className="t-display text-[clamp(2.1rem,9.5vw,7.4rem)] text-ink sm:text-7xl md:text-8xl xl:text-[7.4rem]">
               <span className="block">
@@ -94,22 +87,18 @@ export default function Hero() {
               </span>
             </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.65 }}
-              className="mt-8 max-w-lg text-base leading-relaxed text-mut lg:text-lg"
+            <p
+              className="hero-fade mt-8 max-w-lg text-base leading-relaxed text-mut lg:text-lg"
+              style={{ '--d': '0.65s', '--hero-y': '12px' } as React.CSSProperties}
             >
               Custom web, mobile, and full-stack products engineered from scratch for your brand.
               Fast, secure, and built to turn visitors into revenue.{' '}
               <span className="font-semibold text-ink">No recycled templates. No shortcuts.</span>
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="mt-10 flex flex-wrap items-center gap-4"
+            <div
+              className="hero-fade mt-10 flex flex-wrap items-center gap-4"
+              style={{ '--d': '0.8s' } as React.CSSProperties}
             >
               <button
                 onClick={() => go('#contact')}
@@ -127,18 +116,16 @@ export default function Hero() {
                 <Play className="h-3.5 w-3.5 fill-current" />
                 View work
               </button>
-            </motion.div>
+            </div>
 
-            <motion.a
+            <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 go('#contact');
               }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1 }}
-              className="group mt-7 inline-flex items-center gap-2.5 text-sm text-mut transition-colors hover:text-verm"
+              className="hero-fade group mt-7 inline-flex items-center gap-2.5 text-sm text-mut transition-colors hover:text-verm"
+              style={{ '--d': '1s', '--hero-y': '0px' } as React.CSSProperties}
             >
               <span className="flex h-8 w-8 items-center justify-center border-2 border-line-2 transition-colors group-hover:border-verm">
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -148,23 +135,19 @@ export default function Hero() {
                 Tell us your vision
               </span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </motion.a>
+            </a>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1.15 }}
-              className="t-label mt-5 flex items-center gap-2 text-mut"
+            <p
+              className="hero-fade t-label mt-5 flex items-center gap-2 text-mut"
+              style={{ '--d': '1.15s', '--hero-y': '0px' } as React.CSSProperties}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-lime" />
               Free 30-min strategy call. No deposit, no obligation.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.1, duration: 0.8 }}
-              className="mt-12 flex flex-wrap gap-x-12 gap-y-6"
+            <div
+              className="hero-fade mt-12 flex flex-wrap gap-x-12 gap-y-6"
+              style={{ '--d': '1.1s', '--hero-y': '0px' } as React.CSSProperties}
             >
               {[
                 { v: <Counter to={15} suffix="+" />, l: 'Projects built' },
@@ -183,16 +166,14 @@ export default function Hero() {
                   <div className="t-label mt-1 text-mut">{s.l}</div>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* ===== Right: founder dossier — a personnel file, not a poster ===== */}
           <div className="relative flex lg:col-span-5 lg:self-start">
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="hard-shadow relative flex w-full flex-col border-2 border-ink bg-card"
+            <div
+              className="hero-fade hard-shadow relative flex w-full flex-col border-2 border-ink bg-card"
+              style={{ '--d': '0.4s', '--hero-y': '28px' } as React.CSSProperties}
             >
               {/* crop marks */}
               <span
@@ -235,6 +216,9 @@ export default function Hero() {
                         if (t.src !== '/photo.jpg') t.src = '/photo.jpg';
                       }}
                       alt="Md. Billal Hossain"
+                      width={640}
+                      height={800}
+                      decoding="async"
                       style={{ objectPosition: '50% 18%' }}
                       className="block aspect-[4/5] w-full object-cover contrast-110 grayscale transition-all duration-700 group-hover:grayscale-0"
                     />
@@ -263,18 +247,16 @@ export default function Hero() {
 
               {/* the note — first person, said nowhere else on the page */}
               <div className="space-y-4 border-t-2 border-ink px-5 py-5 lg:px-6">
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7, duration: 0.6 }}
-                  className="text-sm leading-relaxed text-mut lg:text-[0.95rem]"
+                <p
+                  className="hero-fade text-sm leading-relaxed text-mut lg:text-[0.95rem]"
+                  style={{ '--d': '0.7s', '--hero-y': '12px' } as React.CSSProperties}
                 >
                   What we build isn't a page. It's your front door at 2 a.m., the first handshake
                   with every customer who finds you before they ever meet you. Rented land ends;{' '}
                   <span className="font-semibold text-ink underline decoration-verm decoration-2 underline-offset-4">
                     this address is permanently yours.
                   </span>
-                </motion.p>
+                </p>
               </div>
 
               {/* rotating promise ticker */}
@@ -284,9 +266,9 @@ export default function Hero() {
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={ti}
-                      initial={{ y: 14, opacity: 0 }}
+                      initial={{ y: 14 }}
                       animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -14, opacity: 0 }}
+                      exit={{ y: -14 }}
                       transition={{ duration: 0.3 }}
                       className="t-label block text-mut"
                     >
@@ -299,14 +281,12 @@ export default function Hero() {
               {/* signature footer */}
               <div className="mt-auto flex items-end justify-between gap-4 border-t-2 border-ink bg-ink px-5 py-4 text-paper lg:px-6">
                 <div>
-                  <motion.div
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.15, duration: 0.5 }}
-                    className="t-serif text-2xl leading-none italic"
+                  <div
+                    className="hero-fade t-serif text-2xl leading-none italic"
+                    style={{ '--d': '1.15s', '--hero-y': '0px' } as React.CSSProperties}
                   >
                     Billal
-                  </motion.div>
+                  </div>
                   <div className="t-label mt-1.5 text-paper/50">Founder, Rymthos Dev</div>
                 </div>
                 <div className="text-right">
@@ -326,7 +306,7 @@ export default function Hero() {
                   />
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
