@@ -38,7 +38,7 @@ export default function Footer({
             <span className="font-display text-[1.15rem] leading-none font-extrabold tracking-[-0.045em] text-ink">
               RYMTHOS
             </span>
-            <span className="mt-[1px] font-mono text-[7px] leading-none tracking-[0.08em] text-mut">
+            <span className="mt-[1px] font-mono text-[9px] leading-none tracking-[0.08em] text-mut">
               ®DEV
             </span>
           </div>

@@ -88,11 +88,14 @@ export default function Navbar({
               className="flex shrink-0 items-start gap-0.5"
               aria-label="Rymthos Dev — home"
             >
-              <span className="font-display text-[1.28rem] leading-none font-extrabold tracking-[-0.05em] text-ink">
+              <span className="font-display text-[1.28rem] leading-none font-extrabold tracking-[-0.035em] text-ink">
                 RYMTHOS
               </span>
-              <span className="mt-[2px] font-mono text-[8px] leading-none tracking-[0.08em] text-mut">
-                ®DEV
+              <span className="flex items-start">
+                <span className="mt-[1px] font-mono text-[7px] leading-none text-mut-2">®</span>
+                <span className="mt-[4px] font-mono text-[9px] leading-none tracking-[0.12em] text-mut">
+                  DEV
+                </span>
               </span>
             </a>
 

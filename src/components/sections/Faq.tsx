@@ -76,7 +76,7 @@ export default function Faq() {
                       </span>
                     </button>
                     <div
-                      className={`grid transition-[grid-template-rows] duration-400 ease-out ${
+                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
                         isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                       }`}
                     >
