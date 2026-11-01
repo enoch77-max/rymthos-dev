@@ -180,7 +180,9 @@ export default function Navbar({
           visible in the prerendered HTML and never waits on hydration. */}
       <nav
         className={`nav-drop fixed top-8 right-0 left-0 z-[65] transition-all duration-500 ${
-          scrolled ? 'border-b border-line bg-paper/90 backdrop-blur-md' : ''
+          scrolled
+            ? 'border-b border-line bg-paper/85 shadow-[0_8px_32px_-20px_rgba(16,16,19,0.4)] backdrop-blur-xl'
+            : ''
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
@@ -219,7 +221,9 @@ export default function Navbar({
                   >
                     {l.label}
                     <span
-                      className={`absolute -bottom-0.5 left-0 h-[2px] bg-verm transition-all duration-300 ${isActive ? 'w-full' : 'w-0'}`}
+                      className={`absolute -bottom-0.5 left-0 h-px bg-verm transition-all duration-300 ${
+                        isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
+                      }`}
                     />
                   </a>
                 );
@@ -245,15 +249,15 @@ export default function Navbar({
               )}
               <button
                 onClick={() => go('#contact')}
-                className="group hidden items-center gap-2 bg-ink px-5 py-2.5 text-xs font-semibold tracking-wide text-paper transition-colors hover:bg-verm md:flex"
+                className="group elev-1 hidden items-center gap-2 bg-ink px-5 py-2.5 text-xs font-semibold tracking-wide text-paper transition-colors hover:bg-verm md:flex"
               >
                 Start a project
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:rotate-45" />
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" />
               </button>
               <button
                 onClick={() => setOpen(true)}
                 aria-label="Open menu"
-                className="flex h-11 w-11 items-center justify-center border-2 border-ink transition-colors hover:bg-ink hover:text-paper"
+                className="flex h-11 w-11 items-center justify-center border border-ink/20 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
               >
                 <Menu className="h-4 w-4" />
               </button>

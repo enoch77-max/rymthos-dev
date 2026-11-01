@@ -208,20 +208,27 @@ export default function Services({
                     onMouseEnter={() => setActive(i)}
                     onClick={() => setActive(on && window.innerWidth < 1024 ? -1 : i)}
                     aria-expanded={on}
-                    className={`w-full border-2 text-left transition-all duration-200 active:scale-[0.99] ${
+                    className={`relative w-full overflow-hidden border text-left transition-all duration-300 active:scale-[0.995] ${
                       on
-                        ? 'translate-x-0 border-ink bg-card'
-                        : 'border-line bg-transparent hover:border-ink/40'
+                        ? 'elev-2 border-ink/20 bg-card'
+                        : 'border-line-soft bg-transparent hover:border-ink/20 hover:bg-card/60'
                     }`}
                   >
+                    {/* active rail: a vermilion rule that grows from the top */}
+                    <span
+                      aria-hidden
+                      className={`absolute top-0 left-0 w-[3px] origin-top bg-verm transition-transform duration-300 ${
+                        on ? 'h-full scale-y-100' : 'h-full scale-y-0'
+                      }`}
+                    />
                     <div className="flex items-center gap-4 px-5 py-4 lg:py-5">
                       <span
-                        className={`t-mono text-xs transition-colors ${on ? 'text-verm' : 'text-mut-2'}`}
+                        className={`t-mono text-xs transition-colors duration-300 ${on ? 'text-verm' : 'text-mut-2'}`}
                       >
                         /{s.num}
                       </span>
                       <span
-                        className={`t-display flex-1 text-xl tracking-tight transition-colors lg:text-3xl ${on ? 'text-ink' : 'text-mut'}`}
+                        className={`t-display flex-1 text-xl tracking-tight transition-colors duration-300 lg:text-3xl ${on ? 'text-ink' : 'text-mut'}`}
                       >
                         {s.title}
                       </span>
@@ -259,7 +266,7 @@ export default function Services({
                   onOpenAllServices();
                 }
               }}
-              className="group hard-shadow-sm mt-4 flex w-full items-center justify-between border-2 border-ink bg-card p-5 text-left transition-all hover:bg-ink hover:text-paper"
+              className="group shadow-layered mt-4 flex w-full items-center justify-between border-2 border-ink bg-card p-5 text-left transition-all hover:bg-ink hover:text-paper"
             >
               <div>
                 <span className="t-label mb-1 block text-verm">

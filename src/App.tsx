@@ -21,6 +21,7 @@ import { ServicesPage } from './components/views';
 import Seo from './components/seo/Seo';
 import { Calculator, Legal } from './components/modals';
 import { Marquee, CallToAction, FloatingTalk, MobileCTA } from './components/ui';
+import SectionRule from './components/ui/SectionRule';
 import { BrandIconSprite } from './components/ui/BrandIconSprite';
 import { useCurrency, useRoute } from './hooks';
 import type { LegalDoc } from './types';
@@ -87,11 +88,13 @@ export default function App() {
             <Hero />
             <Marquee />
             <Services currency={currency} onOpenAllServices={navigateToServices} />
+            <SectionRule />
             <Outcomes />
             <WhyUs />
             <Process />
             <Projects />
             <AuditBand />
+            <SectionRule />
             <Payments />
             <Pricing
               currency={currency}
