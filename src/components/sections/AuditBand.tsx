@@ -367,7 +367,7 @@ export default function AuditBand() {
   return (
     <section
       id="audit"
-      className="relative w-full max-w-full overflow-hidden bg-ink py-24 text-paper lg:py-32"
+      className="surface-ink relative w-full max-w-full overflow-hidden py-24 text-paper lg:py-32"
     >
       {/* Background radial glow */}
       <div className="absolute top-0 -left-28 h-[420px] w-[420px] rounded-full bg-verm/15 blur-[140px]" />

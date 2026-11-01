@@ -44,8 +44,26 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="grid-paper relative min-h-[100svh] w-full max-w-full overflow-hidden pt-16"
+      className="relative min-h-[100svh] w-full max-w-full overflow-hidden pt-16"
     >
+      {/* Backdrop: damped 24px grid over a warm radial spotlight, then a
+          bottom fade into paper so the section resolves rather than stops. */}
+      <div className="grid-fine pointer-events-none absolute inset-0" aria-hidden />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(78% 62% at 22% 34%, rgba(255,90,36,0.11) 0%, rgba(255,90,36,0.03) 42%, transparent 72%)',
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
+        style={{
+          backgroundImage: 'linear-gradient(180deg, transparent, #f4f4f0 92%)',
+        }}
+      />
       <div className="t-label absolute top-28 right-5 hidden text-mut-2 [writing-mode:vertical-rl] lg:right-10 lg:block">
         RYMTHOS<span className="text-verm">®</span>DEV · EST. 2024
       </div>
@@ -59,12 +77,13 @@ export default function Hero() {
               style={{ '--d': '0.1s' } as React.CSSProperties}
             >
               <span className="t-label bg-ink px-2.5 py-1.5 text-paper">RYMTHOS DEV</span>
+              <span className="h-px w-8 bg-line-2" aria-hidden />
               <span className="t-label text-mut">
                 Web · Mobile (Flutter/RN/Kotlin) · Full-Stack Backend
               </span>
             </div>
 
-            <h1 className="t-display text-[clamp(2.1rem,9.5vw,7.4rem)] text-ink sm:text-7xl md:text-8xl xl:text-[7.4rem]">
+            <h1 className="t-display display-tight text-[clamp(2.1rem,9.5vw,7.4rem)] text-ink sm:text-7xl md:text-8xl xl:text-[7.4rem]">
               <span className="block">
                 <Reveal delay={0.15}>We build</Reveal>
               </span>
@@ -76,7 +95,7 @@ export default function Hero() {
                     animate={{ y: '0%', opacity: 1 }}
                     exit={{ y: '-100%', opacity: 0 }}
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="block leading-[1.05] text-verm"
+                    className="t-accent-serif block leading-[1.02] text-verm"
                   >
                     {word}
                   </motion.span>
@@ -161,9 +180,11 @@ export default function Hero() {
                   l: 'Sprint staging',
                 },
               ].map((s, i) => (
-                <div key={i} className="border-l-2 border-ink pl-4">
-                  <div className="t-display text-4xl text-ink">{s.v}</div>
-                  <div className="t-label mt-1 text-mut">{s.l}</div>
+                <div key={i} className="group/stat border-t border-line-2 pt-3 transition-colors hover:border-ink">
+                  <div className="t-serif-display text-[2.75rem] leading-none text-ink transition-colors group-hover/stat:text-verm">
+                    {s.v}
+                  </div>
+                  <div className="t-label mt-2 text-mut-2">{s.l}</div>
                 </div>
               ))}
             </div>
@@ -172,7 +193,7 @@ export default function Hero() {
           {/* ===== Right: founder dossier — a personnel file, not a poster ===== */}
           <div className="relative flex lg:col-span-5 lg:self-start">
             <div
-              className="hero-fade hard-shadow relative flex w-full flex-col border-2 border-ink bg-card"
+              className="hero-fade shadow-layered relative flex w-full flex-col border-2 border-ink bg-card"
               style={{ '--d': '0.4s', '--hero-y': '28px' } as React.CSSProperties}
             >
               {/* crop marks */}

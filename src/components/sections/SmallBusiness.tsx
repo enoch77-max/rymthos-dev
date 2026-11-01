@@ -101,7 +101,7 @@ export default function SmallBusiness({ currency = 'USD', onContact }: SmallBusi
   return (
     <section
       id="offer"
-      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-24 lg:py-32"
+      className="surface-paper relative w-full max-w-full overflow-hidden border-y border-line-2 py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         {/* Top Eyebrow Header */}

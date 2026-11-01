@@ -325,6 +325,27 @@
 
 @import 'tailwindcss';
 
+/* Instrument Serif — the editorial counter-voice to Bricolage Grotesque.
+   Self-hosted (latin, 400 + italic) so no request leaves the origin. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/instrument-serif-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/instrument-serif-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -347,6 +368,14 @@
   --color-verm-bright: #ff5a24;
   --color-cobalt: #2545ff;
   --color-lime: #b8e62e;
+
+  /* Editorial serif — used for accents, pull quotes and numerals. */
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+  /* Warm-neutral ink ramp for hairline detail and secondary surfaces. */
+  --color-line-soft: #edede7;
+  --color-ink-3: #2a2a31;
+  --color-ink-soft: #3d3d45;
 }
 
 /* Smooth scrolling for anchor focus without fighting mobile touch momentum */
@@ -719,4 +748,216 @@ body {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   EDITORIAL POLISH LAYER
+   Adds depth and typographic contrast on top of the brutalist base:
+   a serif accent voice, hairline rules, soft elevation and gradient ink.
+   Everything here is CSS-only, so it paints without waiting on hydration.
+   ========================================================================== */
+
+/* --- Serif accent ------------------------------------------------------- */
+.t-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.t-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+/* Optical sizing for the serif: it needs more room than the grotesque. */
+.t-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+/* Vermilion word inside a heavy display line — swaps weight for contrast
+   instead of shouting in the same voice. */
+.t-accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding-right: 0.06em;
+}
+
+/* --- Section headers ---------------------------------------------------- */
+/* Shared eyebrow rule: index number, hairline, label. Replaces the bare
+   "(04) · HOW WE WORK" text with a composed editorial mark. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-verm);
+}
+.eyebrow::after {
+  content: '';
+  height: 1px;
+  width: clamp(1.5rem, 6vw, 4.5rem);
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0.55;
+}
+.eyebrow--ink {
+  color: var(--color-ink);
+}
+.eyebrow--paper {
+  color: rgba(244, 244, 240, 0.72);
+}
+
+/* --- Section divider ---------------------------------------------------- */
+/* Full-bleed hairline with a centred tick, used between major sections. */
+.section-rule {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-2) 18%,
+    var(--color-line-2) 82%,
+    transparent
+  );
+}
+.section-rule::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: var(--color-verm);
+}
+
+/* --- Soft elevation ----------------------------------------------------- */
+/* Pairs with the existing hard-shadow-* primitives for a layered, less
+   uniformly flat page. */
+.elev-1 {
+  box-shadow:
+    0 1px 2px rgba(16, 16, 19, 0.04),
+    0 8px 24px -12px rgba(16, 16, 19, 0.12);
+}
+.elev-2 {
+  box-shadow:
+    0 2px 4px rgba(16, 16, 19, 0.05),
+    0 18px 48px -20px rgba(16, 16, 19, 0.22);
+}
+.elev-3 {
+  box-shadow:
+    0 4px 8px rgba(16, 16, 19, 0.06),
+    0 32px 72px -28px rgba(16, 16, 19, 0.32);
+}
+/* Hard shadow that stays crisp but gains a soft ambient pass underneath. */
+.shadow-layered {
+  box-shadow:
+    8px 8px 0 0 #101013,
+    0 28px 60px -32px rgba(16, 16, 19, 0.45);
+}
+.shadow-layered-verm {
+  box-shadow:
+    8px 8px 0 0 #ff4d1c,
+    0 28px 60px -32px rgba(184, 51, 6, 0.4);
+}
+
+/* --- Surfaces ----------------------------------------------------------- */
+/* Paper with a faint top-to-bottom warm wash, so large light sections stop
+   reading as one flat fill. */
+.surface-paper {
+  background-image: linear-gradient(180deg, #f7f7f3 0%, #f1f1ec 100%);
+}
+.surface-ink {
+  background-image:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 90, 36, 0.1) 0%, transparent 55%),
+    linear-gradient(180deg, #131318 0%, #0c0c0f 100%);
+}
+/* Hairline grid, damped to sit under type rather than compete with it. */
+.grid-fine {
+  background-image:
+    linear-gradient(rgba(16, 16, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 16, 19, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.grid-fine-ink {
+  background-image:
+    linear-gradient(rgba(244, 244, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 244, 240, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* --- Interaction -------------------------------------------------------- */
+/* Underline that draws in from the left on hover — replaces plain colour
+   swaps on text links. */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Card lift: small transform, shadow deepens in step. */
+.card-lift {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* --- Display type refinements ------------------------------------------ */
+/* Big headings get slightly tighter tracking and optical margins so the
+   counters at 8xl don't collide with the section edge. */
+.display-tight {
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.balance {
+  text-wrap: balance;
+}
+.pretty {
+  text-wrap: pretty;
+}
+
+/* Scrim for imagery so overlaid type keeps contrast. */
+.scrim-b {
+  background-image: linear-gradient(180deg, transparent 35%, rgba(8, 8, 11, 0.82) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-underline::after {
+    transition: none;
+  }
+  .card-lift {
+    transition: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
 }

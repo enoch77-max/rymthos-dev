@@ -199,11 +199,14 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
     >
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-16">
-          <div className="t-label mb-5 text-verm">(12) · CONTACT</div>
+          <div className="mb-5 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">12</span>
+            <span className="eyebrow">CONTACT</span>
+          </div>
           <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-9xl">
             Let's make
             <br />
-            something <span className="text-verm">worth shipping.</span>
+            something <span className="t-accent-serif text-verm">worth shipping.</span>
           </h2>
         </div>
 

@@ -87,15 +87,18 @@ export default function Assurance() {
   return (
     <section
       id="assurance"
-      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-28 lg:py-36"
+      className="surface-paper relative w-full max-w-full overflow-hidden border-y border-line-2 py-28 lg:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-14">
-          <div className="t-label mb-5 text-verm">(11) · NO SURPRISES</div>
+          <div className="mb-5 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">11</span>
+            <span className="eyebrow">NO SURPRISES</span>
+          </div>
           <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-8xl">
             Easy to start.
             <br />
-            <span className="text-verm">Easier to stay.</span>
+            <span className="t-accent-serif text-verm">Easier to stay.</span>
           </h2>
         </div>
 

@@ -30,7 +30,10 @@ export default function Payments() {
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="t-label mb-5 text-verm">(06) · PAYMENT RAILS</div>
+            <div className="mb-5 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">06</span>
+            <span className="eyebrow">PAYMENT RAILS</span>
+          </div>
             <h2 className="t-display text-4xl leading-[0.95] text-ink sm:text-6xl md:text-7xl lg:text-8xl">
               Wherever they pay,
               <br />

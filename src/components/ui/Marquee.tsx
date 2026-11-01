@@ -45,7 +45,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 
 export default function Marquee() {
   return (
-    <div className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-ink py-6 text-paper contain-paint">
+    <div className="relative w-full max-w-full overflow-hidden border-y border-ink/80 bg-ink py-6 text-paper contain-paint">
       <div className="animate-marquee flex w-max">
         <Row />
         <Row hidden />

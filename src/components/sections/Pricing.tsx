@@ -209,11 +209,14 @@ export default function Pricing({
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="t-label mb-5 text-verm">(07) · PRICING</div>
+            <div className="mb-5 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">07</span>
+            <span className="eyebrow">PRICING</span>
+          </div>
             <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-8xl">
               Agency craft.
               <br />
-              <span className="text-verm">Startup price.</span>
+              <span className="t-accent-serif text-verm">Startup price.</span>
             </h2>
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
@@ -325,10 +328,10 @@ export default function Pricing({
           {plans.map((p) => (
             <div
               key={p.name}
-              className={`relative flex flex-col border-2 p-6 transition-transform hover:-translate-y-1 sm:p-8 ${
+              className={`card-lift relative flex flex-col overflow-hidden border-2 p-6 sm:p-8 ${
                 p.featured
-                  ? 'hard-shadow-verm border-ink bg-ink text-paper'
-                  : 'hard-shadow-sm border-ink bg-card'
+                  ? 'surface-ink shadow-layered-verm border-ink text-paper'
+                  : 'shadow-layered border-ink bg-card'
               }`}
             >
               {p.featured && (
@@ -349,7 +352,7 @@ export default function Pricing({
               </p>
 
               <div className="mb-1 flex items-end gap-2">
-                <span className="t-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">
+                <span className="t-serif-display text-[3.25rem] leading-none sm:text-6xl lg:text-[4.25rem]">
                   {activeCurrency === 'USD' ? `$${p.price}` : `৳${p.bdtPrice.toLocaleString()}`}
                 </span>
                 <span className={`mb-2 text-sm ${p.featured ? 'text-paper/50' : 'text-mut'}`}>
@@ -362,8 +365,11 @@ export default function Pricing({
 
               <ul className="mb-7 flex-1 space-y-2.5">
                 {getPlanFeatures(p, activeCurrency).map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-verm" />
+                  <li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed">
+                    <Check
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${p.featured ? 'text-verm-bright' : 'text-verm'}`}
+                      strokeWidth={2.5}
+                    />
                     <span className={p.featured ? 'text-paper/90' : 'text-ink'}>{f}</span>
                   </li>
                 ))}

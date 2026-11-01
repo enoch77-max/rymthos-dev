@@ -347,11 +347,14 @@ export default function Projects() {
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="t-label mb-5 text-verm">(05) · SELECTED WORK</div>
+            <div className="mb-5 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">05</span>
+            <span className="eyebrow">SELECTED WORK</span>
+          </div>
             <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-8xl">
               Proof,
               <br />
-              not promises.
+              <span className="t-accent-serif">not promises.</span>
             </h2>
           </div>
           <p className="max-w-sm leading-relaxed text-mut">

@@ -140,11 +140,14 @@ export default function Services({
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div>
-                <div className="t-label mb-5 text-verm">(01) · SERVICES</div>
+                <div className="mb-5 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">01</span>
+            <span className="eyebrow">SERVICES</span>
+          </div>
                 <h2 className="t-display mb-5 text-5xl text-ink lg:text-7xl">
                   Built to
                   <br />
-                  <span className="text-verm">convert.</span>
+                  <span className="t-accent-serif text-verm">convert.</span>
                 </h2>
                 <p className="mb-6 max-w-md leading-relaxed text-mut">
                   Eight core disciplines, one standard: software that pays for itself. Pick a

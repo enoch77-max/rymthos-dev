@@ -29,11 +29,24 @@ export default function Footer({
   };
 
   return (
-    <footer className="relative overflow-hidden border-t-2 border-ink bg-ink text-paper">
-      {/* giant wordmark */}
-      <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-8 lg:px-10">
-        <div className="overflow-hidden select-none">
-          <div className="t-display text-center text-[19vw] leading-[0.8] whitespace-nowrap text-paper/40">
+    <footer className="surface-ink relative overflow-hidden border-t border-paper/10 text-paper">
+      {/* giant wordmark — gradient knockout with a vermilion glow behind it */}
+      <div className="relative mx-auto max-w-[1440px] px-5 pt-20 pb-8 lg:px-10">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-1/2 h-56 w-[70%] -translate-x-1/2 rounded-full bg-verm/20 blur-[100px]"
+        />
+        <div className="relative overflow-hidden select-none">
+          <div
+            className="t-display text-center text-[19vw] leading-[0.8] whitespace-nowrap"
+            style={{
+              backgroundImage:
+                'linear-gradient(180deg, rgba(244,244,240,0.62) 0%, rgba(244,244,240,0.16) 62%, rgba(244,244,240,0.05) 100%)',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              color: 'transparent',
+            }}
+          >
             RYMTHOS
           </div>
         </div>

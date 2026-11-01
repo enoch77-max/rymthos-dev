@@ -372,15 +372,18 @@ export default function WhyUs() {
     <section
       id="why-us"
       ref={ref}
-      className="relative w-full max-w-full overflow-hidden border-y-2 border-ink bg-paper-2 py-24 lg:py-32"
+      className="surface-paper relative w-full max-w-full overflow-hidden border-y border-line-2 py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
         <div className="mb-10 text-center">
-          <div className="t-label mb-4 text-verm">(03) · HARD TRUTHS</div>
+          <div className="mb-4 flex items-center gap-3">
+            <span className="t-serif text-2xl leading-none text-verm/40">03</span>
+            <span className="eyebrow">HARD TRUTHS</span>
+          </div>
           <h2 className="t-display text-3xl leading-[0.95] text-ink sm:text-5xl md:text-6xl lg:text-7xl">
             Same earbuds.
             <br />
-            Two <span className="text-verm">fates.</span>
+            Two <span className="t-accent-serif text-verm">fates.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm text-mut">
             One struggling gadget shop, rebuilt from the ground up. Drag the handle: left is the
