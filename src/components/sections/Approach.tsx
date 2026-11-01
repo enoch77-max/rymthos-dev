@@ -62,8 +62,7 @@ export default function Approach({ onContact }: { onContact?: () => void }) {
           {/* promise card */}
           <div className="lg:col-span-5">
             <div className="relative">
-              <span aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 bg-ink" />
-              <div className="relative border border-ink bg-paper-2 p-8 lg:p-10">
+              <div className="relative rounded-[18px] border-[2.5px] border-ink bg-paper-2 p-8 shadow-[9px_9px_0_0_var(--color-ink)] lg:p-10">
                 <p className="t-label text-mut">The partnership standard</p>
                 <p className="mt-8 font-display text-[clamp(2rem,3.6vw,2.9rem)] leading-[1.05] font-extrabold tracking-[-0.04em] text-ink">
                   Your

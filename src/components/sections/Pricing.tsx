@@ -335,7 +335,7 @@ export default function Pricing({
         </div>
 
         {/* comparison table */}
-        <div className="mt-14 border border-line-3 bg-white">
+        <div className="stick-lg mt-14 rounded-[18px] bg-white">
           <div className="t-label border-b border-line-3 bg-paper-2 px-4 py-3 text-mut sm:px-6">
             Market comparison · average business software &amp; website
           </div>

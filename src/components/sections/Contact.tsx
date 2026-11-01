@@ -192,8 +192,8 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
           {/* right: the form, framed like the reference */}
           <div className="lg:col-span-7">
             <div className="relative">
-              <span aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 bg-ink" />
-              <div className="relative border border-ink bg-white p-6 sm:p-8 lg:p-10">
+              
+              <div className="relative rounded-[18px] border-[2.5px] border-ink bg-white p-6 shadow-[9px_9px_0_0_var(--color-ink)] sm:p-8 lg:p-10">
                 {status === 'sent' ? (
                   <div className="py-8 text-center">
                     <span className="mx-auto flex h-12 w-12 items-center justify-center border border-ink bg-red text-white">

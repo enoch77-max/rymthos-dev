@@ -59,7 +59,7 @@ export default function Work() {
             <article key={p.title} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               {/* visual */}
               <div className="lg:col-span-7">
-                <div className="border border-line-3 bg-paper-2 p-4 sm:p-6">
+                <div className="stick-lg rounded-[18px] bg-paper-2 p-4 sm:p-5">
                   <div className="mb-3 flex items-center justify-between">
                     <span className="t-label text-mut-2">{p.kind}</span>
                     <span className="t-label flex items-center gap-1.5 text-red">
@@ -93,7 +93,7 @@ export default function Work() {
                   href={p.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-6 inline-flex items-center gap-2 pb-1.5 font-semibold tracking-[-0.01em] text-ink transition-colors hover:text-red"
+                  className="stick group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-mono text-[11px] font-bold tracking-[0.1em] text-ink uppercase transition-colors hover:bg-red hover:text-white"
                   style={{ borderBottom: '1.5px solid currentColor' }}
                 >
                   {p.actionLabel}
@@ -127,7 +127,7 @@ function ToolCrateVisual() {
     { name: 'QR Tools', note: 'Open tool' },
   ];
   return (
-    <div className="border border-ink/70 bg-white">
+    <div className="stick overflow-hidden rounded-[10px] bg-white">
       {/* browser chrome */}
       <div className="flex items-center gap-1.5 border-b border-line-2 px-3 py-2">
         <span className="h-2 w-2 rounded-full border border-line-3" />
@@ -178,7 +178,7 @@ function ToolCrateVisual() {
 
 function SalahVisual() {
   return (
-    <div className="bg-ink-2">
+    <div className="overflow-hidden rounded-[10px] border-2 border-ink bg-ink-2">
       {/* The real Play Store listing, shown at full frame width — the asset is
           800px wide, so at this size it renders close to 1:1 and every line of
           type stays legible. Nothing is nested, cropped, or scaled down. */}

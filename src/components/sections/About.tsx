@@ -13,8 +13,8 @@ export default function About() {
           {/* portrait */}
           <div className="mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:col-span-5 lg:max-w-none">
             <div className="relative">
-              <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-red" />
-              <div className="relative bg-ink">
+              <span aria-hidden className="absolute inset-0 translate-x-[10px] translate-y-[10px] rounded-[2px] bg-red" />
+              <div className="relative overflow-hidden rounded-[2px] border-[2.5px] border-ink bg-ink">
                 <img
                   src="/photo.jpg"
                   alt="Md. Billal Hossain, founder of Rymthos Dev"

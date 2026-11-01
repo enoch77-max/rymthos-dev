@@ -23,7 +23,7 @@ export default function CtaBand() {
     <section id="contact-cta" className="bg-red text-white">
       <div className="shell py-16 lg:py-24">
         <div className="flex items-baseline justify-between gap-6 border-b border-white/25 pb-4">
-          <span className="t-label text-white/80">06 / Your next chapter</span>
+          <span className="pill bg-white text-[#E33225] shadow-[3px_3px_0_0_#181818]">06 / Your next chapter</span>
           <span className="t-label hidden text-white/60 sm:block">
             Let&apos;s build something that matters.
           </span>
