@@ -174,13 +174,13 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 lg:px-8">
           <button
             onClick={onClose}
-            className="group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-verm"
+            className="group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-red"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Back
           </button>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center bg-ink text-lime">
+            <span className="flex h-7 w-7 items-center justify-center bg-ink text-white">
               <Icon className="h-3.5 w-3.5" />
             </span>
             <span className="t-display text-base lg:text-lg">{title}</span>
@@ -191,7 +191,7 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
 
       <div className="mx-auto max-w-3xl px-5 py-12 lg:px-8">
         <div className="mb-10">
-          <div className="t-label mb-3 text-verm">
+          <div className="t-label mb-3 text-red">
             {doc === 'terms' ? 'The agreement between us' : 'Your data, your rules'}
           </div>
           <h1 className="t-display mb-4 text-4xl lg:text-6xl">{title}</h1>
@@ -206,7 +206,7 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
           {sections.map((s) => (
             <section
               key={s.t}
-              className="border-l-2 border-line-2 pl-6 transition-colors hover:border-verm"
+              className="border-l-2 border-line-2 pl-6 transition-colors hover:border-red"
             >
               <h2 className="mb-2 text-lg font-semibold">{s.t}</h2>
               {s.p?.map((para, i) => (
@@ -218,7 +218,7 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
                 <ul className="space-y-2">
                   {s.bullets.map((b, i) => (
                     <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-mut">
-                      <span className="mt-0.5 shrink-0 text-verm">·</span>
+                      <span className="mt-0.5 shrink-0 text-red">·</span>
                       {b}
                     </li>
                   ))}
@@ -228,14 +228,14 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
           ))}
         </div>
 
-        <div className="mt-12 bg-ink p-6 text-paper">
-          <p className="text-sm leading-relaxed text-paper/70">
+        <div className="mt-12 bg-ink p-6 text-white">
+          <p className="text-sm leading-relaxed text-white/70">
             Questions about anything here? Message us before you commit. A two-minute answer now
             saves everyone a headache later.
           </p>
           <a
             href="mailto:rymthos.dev@gmail.com"
-            className="mt-3 inline-block text-sm font-semibold text-lime transition-colors hover:text-verm"
+            className="mt-3 inline-block text-sm font-semibold text-white transition-colors hover:text-red"
           >
             rymthos.dev@gmail.com →
           </a>

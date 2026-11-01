@@ -1,31 +1,26 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
 import { Navbar, Footer } from './components/layout';
-import {
-  Hero,
-  Services,
-  Outcomes,
-  WhyUs,
-  Process,
-  Projects,
-  AuditBand,
-  Payments,
-  Pricing,
-  SmallBusiness,
-  FeatureStore,
-  Care,
-  Assurance,
-  Contact,
-} from './components/sections';
-import { ServicesPage } from './components/views';
+import Hero from './components/sections/Hero';
+import Work from './components/sections/Work';
+import Capabilities from './components/sections/Capabilities';
+import Approach from './components/sections/Approach';
+import About from './components/sections/About';
+import Faq from './components/sections/Faq';
+import Pricing from './components/sections/Pricing';
+import CtaBand from './components/sections/CtaBand';
+import Contact from './components/sections/Contact';
+import ServicesPage from './components/views/ServicesPage';
 import Seo from './components/seo/Seo';
 import { Calculator, Legal } from './components/modals';
-import { Marquee, CallToAction, FloatingTalk, MobileCTA } from './components/ui';
-import SectionRule from './components/ui/SectionRule';
 import { BrandIconSprite } from './components/ui/BrandIconSprite';
 import { useCurrency, useRoute } from './hooks';
 import type { LegalDoc } from './types';
 
+/**
+ * Page composition, in the order of the reference design:
+ *   01 hero → 01 selected work → 02 capabilities (ink) → 03 approach →
+ *   04 about → 05 good questions → 07 pricing → 06 next chapter (red) → contact
+ */
 export default function App() {
   const { currency, setCurrency } = useCurrency();
   const { view, navigateToServices, navigateToHome } = useRoute();
@@ -39,105 +34,93 @@ export default function App() {
     };
   }, [calc, legal]);
 
-  const toContact = (inquiryContext?: string) => {
+  const toContact = () => {
     setCalc(false);
     setLegal(null);
     navigateToHome('#contact');
-    if (inquiryContext) {
-      setTimeout(() => {
-        const textarea = document.querySelector<HTMLTextAreaElement>('#contact textarea');
-        if (textarea) {
-          textarea.value = inquiryContext;
-          textarea.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      }, 150);
+  };
+
+  const goSection = (anchor: string) => {
+    if (view === 'services') {
+      navigateToHome(anchor);
+      return;
     }
+    document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <BrandIconSprite />
       <Seo view={view} />
-      <div className="noise relative min-h-screen w-full max-w-full overflow-x-hidden bg-paper text-ink">
+      <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-paper text-ink">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-20 focus:left-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
         >
           Skip to content
         </a>
+
         <Navbar
           currency={currency}
           onToggleCurrency={setCurrency}
-          onOpenCalc={() => setCalc(true)}
           onNavigateServices={navigateToServices}
           onNavigateHome={navigateToHome}
           isServicesPage={view === 'services'}
         />
 
-        {view === 'services' ? (
-          <main id="main" className="relative z-10 pt-24 lg:pt-28">
-            <ServicesPage
-              currency={currency}
-              onBackHome={() => navigateToHome('#home')}
-              onOpenCalc={() => setCalc(true)}
-              onContact={toContact}
-            />
-          </main>
-        ) : (
-          <main id="main" className="relative z-10">
-            <Hero />
-            <Marquee />
-            <Services currency={currency} onOpenAllServices={navigateToServices} />
-            <SectionRule />
-            <Outcomes />
-            <WhyUs />
-            <Process />
-            <Projects />
-            <AuditBand />
-            <SectionRule />
-            <Payments />
-            <Pricing
-              currency={currency}
-              onCurrencyChange={setCurrency}
-              onEstimate={() => setCalc(true)}
-            />
-            <SmallBusiness currency={currency} onContact={toContact} />
-            <FeatureStore
-              currency={currency}
-              onContact={() =>
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-              }
-            />
-            <Care
-              currency={currency}
-              onEstimate={() => setCalc(true)}
-              onContact={() =>
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-              }
-            />
-            <Assurance />
-            <CallToAction />
-            <Contact onOpenLegal={setLegal} />
-          </main>
-        )}
+        <main id="main">
+          {view === 'services' ? (
+            <div className="pt-12">
+              <ServicesPage
+                currency={currency}
+                onBackHome={() => navigateToHome('#home')}
+                onOpenCalc={() => setCalc(true)}
+                onContact={toContact}
+              />
+            </div>
+          ) : (
+            <>
+          <Hero currency={currency} onNavigate={goSection} />
+
+          <Work />
+
+          <Capabilities currency={currency} onContact={toContact} />
+
+          <Approach onContact={toContact} />
+
+          <About />
+
+          <Faq />
+
+          <Pricing
+            currency={currency}
+            onCurrencyChange={setCurrency}
+            onEstimate={() => setCalc(true)}
+          />
+
+          <CtaBand />
+
+          <Contact onOpenLegal={setLegal} />
+            </>
+          )}
+        </main>
 
         <Footer
           onOpenLegal={setLegal}
           onNavigateServices={navigateToServices}
           onNavigateHome={navigateToHome}
         />
-        <FloatingTalk />
-        <MobileCTA />
+
         {calc && (
           <Calculator
             currency={currency}
             onCurrencyChange={setCurrency}
             onClose={() => setCalc(false)}
-            onContact={() => toContact()}
+            onContact={toContact}
           />
         )}
         {legal && <Legal doc={legal} onClose={() => setLegal(null)} />}
       </div>
-    </MotionConfig>
+    </>
   );
 }

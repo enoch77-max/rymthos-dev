@@ -1,344 +1,311 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowDown, Play, MessageCircle } from 'lucide-react';
-import Counter from '../ui/Counter';
-import founderPhoto from '../../assets/founder.webp';
+import { useCurrency } from '../../hooks';
+import type { Currency } from '../../types';
 
-const WORDS = ['websites', 'mobile apps', 'e-commerce', 'AI products', 'brands'];
+/**
+ * HERO
+ * Rebuilt to match the reference design exactly:
+ *   · mono index strip, hairline, then the two-line display headline
+ *   · accent asterisk to the left of the first line
+ *   · red filled primary CTA with hard ink offset, underlined secondary CTA
+ *   · three product cards below, staggered for depth
+ *   · mono footer strip with a scroll cue
+ */
+export default function Hero({
+  currency,
+  onNavigate,
+}: {
+  currency?: Currency;
+  onNavigate?: (anchor: string) => void;
+}) {
+  const { currency: cur } = useCurrency();
+  const active = currency ?? cur;
 
-// the promises we rotate through the dossier, in our own words
-const TICKS = [
-  '7-day speed lock guarantee',
-  'Fixed quote before we start',
-  '30-day free defect fixes',
-  'You own 100% of the code',
-];
-
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  return (
-    <span className="reveal-mask">
-      <span className="reveal-word hero-rise" style={{ '--d': `${delay}s` } as React.CSSProperties}>
-        {children}
-      </span>
-    </span>
-  );
-}
-
-export default function Hero() {
-  const [idx, setIdx] = useState(0);
-  const [ti, setTi] = useState(0);
-
-  useEffect(() => {
-    const t = setInterval(() => setTi((i) => (i + 1) % TICKS.length), 3000);
-    return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % WORDS.length), 2800);
-    return () => clearInterval(t);
-  }, []);
-
-  const go = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
-  const word = WORDS[idx];
+  const go = (anchor: string) => {
+    if (onNavigate) {
+      onNavigate(anchor);
+      return;
+    }
+    document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section
-      id="home"
-      className="relative min-h-[100svh] w-full max-w-full overflow-hidden pt-16"
-    >
-      {/* Backdrop: damped 24px grid over a warm radial spotlight, then a
-          bottom fade into paper so the section resolves rather than stops. */}
-      <div className="grid-fine pointer-events-none absolute inset-0" aria-hidden />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            'radial-gradient(78% 62% at 22% 34%, rgba(255,90,36,0.11) 0%, rgba(255,90,36,0.03) 42%, transparent 72%)',
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
-        style={{
-          backgroundImage: 'linear-gradient(180deg, transparent, #f4f4f0 92%)',
-        }}
-      />
-      <div className="t-label absolute top-28 right-5 hidden text-mut-2 [writing-mode:vertical-rl] lg:right-10 lg:block">
-        RYMTHOS<span className="text-verm">®</span>DEV · EST. 2024
-      </div>
+    <section id="home" className="relative w-full pt-6 lg:pt-8">
+      <div className="shell">
+        {/* ---- index strip ---- */}
+        <div className="flex items-baseline justify-between gap-6 border-b border-line pb-4">
+          <span className="t-label flex items-center gap-2 text-mut">
+            <span className="h-2 w-2 shrink-0 bg-red" aria-hidden />
+            Independent design &amp; engineering
+          </span>
+          <span className="t-label hidden text-mut-2 sm:block">Bangladesh &nbsp;/&nbsp; Worldwide</span>
+        </div>
 
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col justify-center px-5 pt-12 pb-24 lg:px-10 lg:pt-8">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-          {/* ===== Left: type ===== */}
-          <div className="relative z-10 lg:col-span-7">
-            <div
-              className="hero-fade mb-8 flex flex-wrap items-center gap-x-3 gap-y-2"
-              style={{ '--d': '0.1s' } as React.CSSProperties}
-            >
-              <span className="t-label bg-ink px-2.5 py-1.5 text-paper">RYMTHOS DEV</span>
-              <span className="h-px w-8 bg-line-2" aria-hidden />
-              <span className="t-label text-mut">
-                Web · Mobile (Flutter/RN/Kotlin) · Full-Stack Backend
+        {/* ---- headline ---- */}
+        <div className="pt-12 pb-10 lg:pt-16 lg:pb-14">
+          <h1 className="t-display relative text-[clamp(2.6rem,7.4vw,6.5rem)]">
+            <span className="clip-mask block pl-10 sm:pl-16 lg:pl-24">
+              <span className="clip-line" style={{ '--d': '0.05s' } as React.CSSProperties}>
+                Not just built.
               </span>
-            </div>
-
-            <h1 className="t-display display-tight text-[clamp(2.1rem,9.5vw,7.4rem)] text-ink sm:text-7xl md:text-8xl xl:text-[7.4rem]">
-              <span className="block">
-                <Reveal delay={0.15}>We build</Reveal>
-              </span>
-              <span className="relative block h-[1.08em] w-full max-w-full overflow-hidden contain-paint">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={idx}
-                    initial={{ y: '100%', opacity: 0 }}
-                    animate={{ y: '0%', opacity: 1 }}
-                    exit={{ y: '-100%', opacity: 0 }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="t-accent-serif block leading-[1.02] text-verm"
-                  >
-                    {word}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-              <span className="block">
-                <Reveal delay={0.4}>that perform.</Reveal>
-              </span>
-            </h1>
-
-            <p
-              className="hero-fade mt-8 max-w-lg text-base leading-relaxed text-mut lg:text-lg"
-              style={{ '--d': '0.65s', '--hero-y': '12px' } as React.CSSProperties}
-            >
-              Custom web, mobile, and full-stack products engineered from scratch for your brand.
-              Fast, secure, and built to turn visitors into revenue.{' '}
-              <span className="font-semibold text-ink">No recycled templates. No shortcuts.</span>
-            </p>
-
-            <div
-              className="hero-fade mt-10 flex flex-wrap items-center gap-4"
-              style={{ '--d': '0.8s' } as React.CSSProperties}
-            >
-              <button
-                onClick={() => go('#contact')}
-                className="group hard-shadow-sm flex items-center gap-3 bg-ink py-2.5 pr-2 pl-6 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-verm"
+            </span>
+            <span className="clip-mask block">
+              <span
+                className="clip-line text-red"
+                style={{ '--d': '0.15s' } as React.CSSProperties}
               >
-                Start a project
-                <span className="flex h-9 w-9 items-center justify-center bg-paper text-ink transition-transform group-hover:rotate-45">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </button>
-              <button
-                onClick={() => go('#projects')}
-                className="group flex items-center gap-3 border-2 border-ink px-6 py-3 text-sm font-semibold tracking-wide transition-colors hover:bg-ink hover:text-paper"
+                Built to work.
+              </span>
+            </span>
+            {/* accent asterisk, optically centred on the first line */}
+            <span
+              aria-hidden
+              className="absolute top-[0.1em] left-0 text-red"
+              style={{ lineHeight: 0 }}
+            >
+              <svg
+                width="clamp(18px,2.4vw,34px)"
+                height="clamp(18px,2.4vw,34px)"
+                viewBox="0 0 24 24"
+                className="animate-spin-slow"
               >
-                <Play className="h-3.5 w-3.5 fill-current" />
-                View work
-              </button>
-            </div>
+                <path
+                  d="M12 0c.5 6.2 5.3 11 11.5 11.5C17.3 12 12.5 16.8 12 23c-.5-6.2-5.3-11-11.5-11.5C6.7 11 11.5 6.2 12 0z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </h1>
 
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                go('#contact');
-              }}
-              className="hero-fade group mt-7 inline-flex items-center gap-2.5 text-sm text-mut transition-colors hover:text-verm"
-              style={{ '--d': '1s', '--hero-y': '0px' } as React.CSSProperties}
-            >
-              <span className="flex h-8 w-8 items-center justify-center border-2 border-line-2 transition-colors group-hover:border-verm">
-                <MessageCircle className="h-3.5 w-3.5" />
-              </span>
-              Prefer to talk first?{' '}
-              <span className="underline decoration-verm/60 decoration-2 underline-offset-4 group-hover:decoration-verm">
-                Tell us your vision
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </a>
-
+          <div className="mt-8 grid gap-8 md:grid-cols-12">
             <p
-              className="hero-fade t-label mt-5 flex items-center gap-2 text-mut"
-              style={{ '--d': '1.15s', '--hero-y': '0px' } as React.CSSProperties}
+              className="rise t-body max-w-[52ch] text-[1.0625rem] leading-[1.62] md:col-span-8 lg:text-[1.1875rem]"
+              style={{ '--d': '0.25s' } as React.CSSProperties}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-              Free 30-min strategy call. No deposit, no obligation.
+              Custom websites, mobile apps, and the systems behind them. One engineering partner.
+              From the first idea to a product you own.
             </p>
-
-            <div
-              className="hero-fade mt-12 flex flex-wrap gap-x-12 gap-y-6"
-              style={{ '--d': '1.1s', '--hero-y': '0px' } as React.CSSProperties}
-            >
-              {[
-                { v: <Counter to={15} suffix="+" />, l: 'Projects built' },
-                { v: <Counter to={30} suffix="+" />, l: 'Technologies' },
-                {
-                  v: (
-                    <span>
-                      7–10<span className="text-verm">d</span>
-                    </span>
-                  ),
-                  l: 'Sprint staging',
-                },
-              ].map((s, i) => (
-                <div key={i} className="group/stat border-t border-line-2 pt-3 transition-colors hover:border-ink">
-                  <div className="t-serif-display text-[2.75rem] leading-none text-ink transition-colors group-hover/stat:text-verm">
-                    {s.v}
-                  </div>
-                  <div className="t-label mt-2 text-mut-2">{s.l}</div>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* ===== Right: founder dossier — a personnel file, not a poster ===== */}
-          <div className="relative flex lg:col-span-5 lg:self-start">
-            <div
-              className="hero-fade shadow-layered relative flex w-full flex-col border-2 border-ink bg-card"
-              style={{ '--d': '0.4s', '--hero-y': '28px' } as React.CSSProperties}
-            >
-              {/* crop marks */}
-              <span
-                className="absolute -top-1.5 -left-1.5 h-3 w-3 border-t-2 border-l-2 border-ink"
-                aria-hidden
-              />
-              <span
-                className="absolute -top-1.5 -right-1.5 h-3 w-3 border-t-2 border-r-2 border-ink"
-                aria-hidden
-              />
-              <span
-                className="absolute -bottom-1.5 -left-1.5 h-3 w-3 border-b-2 border-l-2 border-ink"
-                aria-hidden
-              />
-              <span
-                className="absolute -right-1.5 -bottom-1.5 h-3 w-3 border-r-2 border-b-2 border-ink"
-                aria-hidden
-              />
-
-              {/* file header */}
-              <div className="flex items-center justify-between border-b-2 border-ink bg-paper-2 px-5 py-3">
-                <span className="t-label text-mut">A note from the founder</span>
-                <span className="t-label text-ink">
-                  RYMTHOS<span className="text-verm">®</span>DEV
-                </span>
-              </div>
-
-              {/* identity row: photo left, name right */}
-              <div className="flex items-start gap-5 p-5 lg:gap-6 lg:p-6">
-                <div className="group relative shrink-0 self-start">
-                  <span
-                    className="absolute inset-0 translate-x-2 translate-y-2 bg-verm"
-                    aria-hidden
-                  />
-                  <div className="relative w-28 overflow-hidden border-2 border-ink bg-ink lg:w-36">
-                    <img
-                      src={founderPhoto}
-                      onError={(e) => {
-                        const t = e.currentTarget as HTMLImageElement;
-                        if (t.src !== '/photo.jpg') t.src = '/photo.jpg';
-                      }}
-                      alt="Md. Billal Hossain"
-                      width={640}
-                      height={800}
-                      decoding="async"
-                      style={{ objectPosition: '50% 18%' }}
-                      className="block aspect-[4/5] w-full object-cover contrast-110 grayscale transition-all duration-700 group-hover:grayscale-0"
-                    />
-                  </div>
-                  <span className="t-label absolute -bottom-3 left-1/2 -translate-x-1/2 bg-ink px-2 py-0.5 whitespace-nowrap text-paper">
-                    Founder
-                  </span>
-                </div>
-
-                <div className="flex min-w-0 flex-col justify-center">
-                  <div className="t-label mb-2 flex items-center gap-2 text-mut">
-                    <span className="h-px w-5 bg-verm" />
-                    You'll work directly with
-                  </div>
-                  <h2 className="t-display mb-3 text-3xl leading-[0.95] text-ink lg:text-[2.6rem]">
-                    Md. Billal
-                    <br />
-                    Hossain<span className="text-verm">.</span>
-                  </h2>
-                  <p className="text-sm leading-relaxed text-mut">
-                    Design, code, security, launch. Engineering for founders worldwide, rooted in
-                    Bangladesh. All handled directly with zero middlemen.
-                  </p>
-                </div>
-              </div>
-
-              {/* the note — first person, said nowhere else on the page */}
-              <div className="space-y-4 border-t-2 border-ink px-5 py-5 lg:px-6">
-                <p
-                  className="hero-fade text-sm leading-relaxed text-mut lg:text-[0.95rem]"
-                  style={{ '--d': '0.7s', '--hero-y': '12px' } as React.CSSProperties}
-                >
-                  What we build isn't a page. It's your front door at 2 a.m., the first handshake
-                  with every customer who finds you before they ever meet you. Rented land ends;{' '}
-                  <span className="font-semibold text-ink underline decoration-verm decoration-2 underline-offset-4">
-                    this address is permanently yours.
-                  </span>
-                </p>
-              </div>
-
-              {/* rotating promise ticker */}
-              <div className="flex items-center gap-2.5 overflow-hidden border-t-2 border-ink bg-paper-2 px-5 py-2.5 lg:px-6">
-                <span className="h-1.5 w-1.5 shrink-0 bg-verm" aria-hidden />
-                <div className="h-4 overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={ti}
-                      initial={{ y: 14 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -14 }}
-                      transition={{ duration: 0.3 }}
-                      className="t-label block text-mut"
-                    >
-                      {TICKS[ti]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              {/* signature footer */}
-              <div className="mt-auto flex items-end justify-between gap-4 border-t-2 border-ink bg-ink px-5 py-4 text-paper lg:px-6">
-                <div>
-                  <div
-                    className="hero-fade t-serif text-2xl leading-none italic"
-                    style={{ '--d': '1.15s', '--hero-y': '0px' } as React.CSSProperties}
-                  >
-                    Billal
-                  </div>
-                  <div className="t-label mt-1.5 text-paper/50">Founder, Rymthos Dev</div>
-                </div>
-                <div className="text-right">
-                  <div className="mb-1.5 flex items-center justify-end gap-2">
-                    <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" />
-                    <span className="t-label text-paper/70">
-                      Fastest: WhatsApp · Rapid Response
-                    </span>
-                  </div>
-                  <div
-                    className="ml-auto h-1.5 w-20"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(90deg, #f4f4f0 0 2px, transparent 2px 4px, #f4f4f0 4px 5px, transparent 5px 9px, #f4f4f0 9px 12px, transparent 12px 14px)',
-                    }}
-                    aria-hidden
-                  />
-                </div>
-              </div>
-            </div>
+          {/* ---- CTAs ---- */}
+          <div
+            className="rise mt-10 flex flex-wrap items-center gap-x-10 gap-y-6"
+            style={{ '--d': '0.35s' } as React.CSSProperties}
+          >
+            <button onClick={() => go('#work')} className="btn-primary group">
+              See the work
+              <span className="btn-primary__arrow">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" aria-hidden>
+                  <path d="M8 3v10M4 9l4 4 4-4" />
+                </svg>
+              </span>
+            </button>
+            <button onClick={() => go('#contact')} className="btn-ghost group">
+              Tell me what you&apos;re building
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden>
+                <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* scroll cue */}
-      <div className="absolute bottom-5 left-5 z-10 flex items-center gap-3 lg:left-10">
-        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
-          <ArrowDown className="h-4 w-4 text-ink" />
-        </motion.div>
-        <span className="t-label text-mut">Scroll to explore</span>
+      {/* ---- product cards: full-bleed row, staggered ---- */}
+      <div className="shell">
+        <div className="grid gap-4 pb-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <ProductCard
+            index="01"
+            eyebrow="Web"
+            label="100ToolCrate"
+            delay="0.45s"
+            tilt="-0.6deg"
+          >
+            {/* mini browser render */}
+            <div className="border border-line-2 bg-white">
+              <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-line-3" />
+                <span className="h-1.5 w-1.5 rounded-full bg-line-3" />
+                <span className="h-1.5 w-1.5 rounded-full bg-line-3" />
+                <span className="ml-auto font-mono text-[8px] tracking-wide text-mut-2">
+                  100toolcrate.com
+                </span>
+              </div>
+              <div className="px-4 pt-5 pb-4 text-center">
+                <p className="font-mono text-[7px] tracking-[0.18em] text-mut-2 uppercase">
+                  100ToolCrate
+                </p>
+                <p className="mt-2 font-display text-[15px] leading-[1.15] font-bold tracking-[-0.03em] text-ink">
+                  Less searching.
+                  <br />
+                  More doing.
+                </p>
+                <div className="mt-3 flex items-center justify-between border border-line px-2 py-1.5 text-left">
+                  <span className="font-mono text-[7px] text-mut-2">Find your next useful tool</span>
+                  <span className="font-mono text-[7px] text-mut-2">⌄</span>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  {['JSON Formatter', 'Image Tools', 'Calculators', 'Converters'].map((t) => (
+                    <div key={t} className="border border-line px-1.5 py-1.5">
+                      <span className="font-mono text-[6px] tracking-wide text-mut-2 uppercase">
+                        {t}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <p className="mt-3 font-mono text-[9px] tracking-[0.12em] text-mut-2 uppercase">
+              100+ browser utilities. One focused platform.
+            </p>
+          </ProductCard>
+
+          <ProductCard
+            index="02"
+            eyebrow="Mobile"
+            label="Salah Companion"
+            delay="0.55s"
+            tilt="0.4deg"
+            lift
+          >
+            <div className="mx-auto max-w-[150px]">
+              <div className="rounded-t-[18px] border border-line-3 bg-white px-3 pt-4 pb-5 text-center shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)]">
+                <p className="font-mono text-[6px] tracking-[0.2em] text-mut-2 uppercase">
+                  Salah companion
+                </p>
+                <div className="mt-1.5 flex justify-end">
+                  <span className="h-4 w-2.5 rounded-[2px] border border-line-3" />
+                </div>
+                <p className="mt-1 font-display text-[15px] leading-[1.1] font-bold tracking-[-0.03em] text-ink">
+                  Your daily
+                  <br />
+                  companion.
+                </p>
+                <p className="mt-2 font-display text-[22px] leading-none font-bold tracking-[-0.04em] text-red">
+                  05:12
+                </p>
+                <p className="mt-2 font-mono text-[6px] tracking-[0.14em] text-mut-2 uppercase">
+                  Fajr · Prayer times
+                </p>
+              </div>
+              <div className="rounded-b-[6px] border-x border-b border-line-3 bg-paper-2 px-2 py-1.5 text-center">
+                <span className="font-mono text-[6px] tracking-[0.12em] text-mut uppercase">
+                  Offline first. Privacy always.
+                </span>
+              </div>
+            </div>
+            <p className="mt-3 font-mono text-[9px] tracking-[0.12em] text-mut-2 uppercase">
+              Flutter. Open source. Yours to inspect.
+            </p>
+          </ProductCard>
+
+          <ProductCard
+            index="03"
+            eyebrow="Systems"
+            label="Architecture"
+            delay="0.65s"
+            tilt="0.5deg"
+          >
+            <div className="rounded-none bg-ink px-4 py-4 text-paper">
+              <p className="font-mono text-[7px] tracking-[0.2em] text-paper/50 uppercase">
+                What&apos;s under the hood
+              </p>
+              <div className="mt-3 space-y-1.5">
+                <div className="border border-paper/25 py-1 text-center font-mono text-[7px] tracking-[0.14em] uppercase">
+                  Your application
+                </div>
+                <div className="text-center font-mono text-[8px] text-red">↓</div>
+                <div className="grid grid-cols-3 gap-1">
+                  {['Auth', 'API', 'Payments'].map((t) => (
+                    <div
+                      key={t}
+                      className="border border-paper/25 py-1 text-center font-mono text-[6.5px] tracking-[0.1em] uppercase"
+                    >
+                      {t}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-center font-mono text-[8px] text-red">↓</div>
+                <div className="border border-paper/25 py-1 text-center font-mono text-[7px] tracking-[0.14em] uppercase">
+                  Secure data layer
+                </div>
+              </div>
+            </div>
+            <p className="mt-3 font-mono text-[9px] tracking-[0.12em] text-mut-2 uppercase">
+              Architecture that supports the experience.
+            </p>
+          </ProductCard>
+        </div>
       </div>
+
+      {/* ---- footer strip ---- */}
+      <div className="shell">
+        <div className="flex items-center justify-between gap-6 border-t border-line py-4">
+          <span className="t-label text-mut-2">Design with intent. Engineer with care.</span>
+          <button
+            onClick={() => go('#work')}
+            className="t-label group flex items-center gap-2 text-mut-2 transition-colors hover:text-ink"
+          >
+            Scroll to inspect
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden>
+              <path d="M8 2v11M4 9l4 4 4-4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      {/* keep the currency hook wired for the pricing section */}
+      <span className="sr-only">{active}</span>
     </section>
+  );
+}
+
+/** One framed product card with a floating mono header. */
+function ProductCard({
+  index,
+  eyebrow,
+  label,
+  delay,
+  tilt,
+  lift,
+  children,
+}: {
+  index: string;
+  eyebrow: string;
+  label: string;
+  delay: string;
+  tilt: string;
+  lift?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`rise ${lift ? 'lg:-mt-4' : 'lg:mt-2'}`}
+      style={{ '--d': delay } as React.CSSProperties}
+    >
+      <div
+        className="group relative h-full border border-line-3 bg-white p-3 transition-transform duration-500 ease-out hover:!rotate-0 hover:-translate-y-1"
+        style={{ transform: `rotate(${tilt})` }}
+      >
+        {/* floating label bar */}
+        <div className="mb-3 flex items-center justify-between">
+          <span className="font-mono text-[9px] tracking-[0.16em] text-mut-2 uppercase">
+            {index} / {eyebrow}
+          </span>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="square"
+            className="text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden
+          >
+            <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
+          </svg>
+        </div>
+        {children}
+        <span className="sr-only">{label}</span>
+      </div>
+    </div>
   );
 }

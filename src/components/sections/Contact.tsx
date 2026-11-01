@@ -1,16 +1,5 @@
-import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import {
-  Mail,
-  Phone,
-  MessageCircle,
-  Globe,
-  Send,
-  CheckCircle2,
-  ArrowUpRight,
-  Check,
-} from 'lucide-react';
-import founderPhoto from '../../assets/founder.webp';
+import { Check } from 'lucide-react';
 import type { LegalDoc } from '../../types';
 
 import {
@@ -26,32 +15,27 @@ import {
 
 const methods = [
   {
-    icon: Phone,
-    label: 'Direct Phone Call · Active Line',
+    label: 'Phone · active line',
     value: SA_PHONE_NUMBER,
     href: `tel:+${SA_PHONE_RAW}`,
   },
   {
-    icon: MessageCircle,
-    label: 'Direct WhatsApp · Primary Chat',
+    label: 'WhatsApp · primary',
     value: BD_PHONE_DISPLAY,
     href: `https://wa.me/${WA_NUMBER}`,
   },
   {
-    icon: MessageCircle,
-    label: 'Alternative WhatsApp',
+    label: 'WhatsApp · alternative',
     value: SA_PHONE_NUMBER,
     href: `https://wa.me/${ALT_WA_NUMBER}`,
   },
   {
-    icon: Mail,
-    label: 'Direct Email',
+    label: 'Email',
     value: EMAIL,
     href: `mailto:${EMAIL}`,
   },
   {
-    icon: Globe,
-    label: 'Official Facebook',
+    label: 'Facebook',
     value: 'Rymthos Dev',
     href: 'https://www.facebook.com/share/1KpGGzTiwS/',
   },
@@ -188,306 +172,279 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
     setStatus('sent');
   };
 
-  const field =
-    'w-full bg-transparent border-b-2 border-line-2 focus:border-verm py-3 text-ink text-base outline-none transition-colors placeholder:text-mut-2';
-  const label = 't-label text-mut block mb-2';
+  const fieldCls =
+    'w-full bg-white border border-line-2 px-3.5 py-3 text-ink text-[0.9375rem] outline-none transition-colors placeholder:text-mut-2 focus:border-ink';
+  const labelCls = 't-label mb-2 block text-ink';
 
   return (
-    <section
-      id="contact"
-      className="relative w-full max-w-full overflow-hidden border-t-2 border-ink bg-paper-2 py-28 lg:py-36"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-        <div className="mb-16">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="t-serif text-2xl leading-none text-verm/40">12</span>
-            <span className="eyebrow">CONTACT</span>
-          </div>
-          <h2 className="t-display text-4xl text-ink sm:text-6xl lg:text-9xl">
-            Let's make
-            <br />
-            something <span className="t-accent-serif text-verm">worth shipping.</span>
-          </h2>
+    <section id="contact" className="border-t border-line bg-paper pt-16 lg:pt-24">
+      <div className="shell">
+        <div className="flex items-baseline justify-between gap-6 border-b border-line pb-4">
+          <span className="t-label text-red">01 / Contact</span>
+          <span className="t-label hidden text-mut-2 sm:block">Tell me what you&apos;re building.</span>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* form */}
-          <div className="lg:col-span-7">
-            {status === 'sent' ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="hard-shadow border-2 border-ink bg-card p-12 text-center"
-              >
-                <CheckCircle2 className="mx-auto mb-4 h-14 w-14 text-emerald-600" />
-                <h3 className="t-display mb-2 text-4xl text-ink">Brief delivered.</h3>
-                <p className="mx-auto mb-6 max-w-sm leading-relaxed text-mut">
-                  {via === 'inbox'
-                    ? 'It\u2019s on its way to our inbox right now. Expect a reply within 24 hours, usually much sooner.'
-                    : 'Your message just opened in WhatsApp, composed and ready to send. Expect a reply within 24 hours.'}
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-4">
-                  <button
-                    onClick={openEmail}
-                    className="text-sm font-semibold text-ink underline decoration-verm decoration-2 underline-offset-4 transition-colors hover:text-verm"
-                  >
-                    Prefer email? Send it there instead
-                  </button>
-                  <button
-                    onClick={() => setStatus('idle')}
-                    className="t-label border border-line px-3 py-2 text-mut transition-colors hover:border-ink hover:text-ink"
-                  >
-                    Write another
-                  </button>
-                </div>
-              </motion.div>
-            ) : status === 'error' ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="hard-shadow border-2 border-ink bg-card p-12 text-center"
-              >
-                <h3 className="t-display mb-2 text-3xl text-ink">Couldn't send.</h3>
-                <p className="mx-auto mb-6 max-w-sm text-mut">
-                  No worries. Send the same brief directly:
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    onClick={openWhatsApp}
-                    className="bg-[#25D366] px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink"
-                  >
-                    Send via WhatsApp
-                  </button>
-                  <button
-                    onClick={openEmail}
-                    className="border-2 border-ink px-5 py-3 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper"
-                  >
-                    Send via Email
-                  </button>
-                </div>
-                <button
-                  onClick={() => setStatus('idle')}
-                  className="t-label mx-auto mt-5 block text-mut transition-colors hover:text-ink"
-                >
-                  Back to form
-                </button>
-              </motion.div>
-            ) : (
-              <form
-                onSubmit={submit}
-                className="hard-shadow space-y-7 border-2 border-ink bg-card p-8 lg:p-10"
-              >
-                <div className="grid gap-7 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="name" className={label}>
-                      Your name
-                    </label>
-                    <input
-                      id="name"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className={field}
-                      placeholder="Jane Founder"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className={label}>
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      required
-                      type="email"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className={field}
-                      placeholder="jane@brand.com"
-                    />
-                  </div>
-                </div>
-                <div className="grid gap-7 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="project-type" className={label}>
-                      Project type
-                    </label>
-                    <select
-                      id="project-type"
-                      value={form.type}
-                      onChange={(e) => setForm({ ...form, type: e.target.value })}
-                      className={`${field} cursor-pointer appearance-none`}
-                    >
-                      {['Website', 'E-Commerce', 'Mobile App', 'Web App', 'Branding', 'Other'].map(
-                        (o) => (
-                          <option key={o}>{o}</option>
-                        )
-                      )}
-                    </select>
-                  </div>
-                  <div>
-                    <label htmlFor="budget" className={label}>
-                      Budget
-                    </label>
-                    <select
-                      id="budget"
-                      value={form.budget}
-                      onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                      className={`${field} cursor-pointer appearance-none`}
-                    >
-                      {['Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+'].map(
-                        (o) => (
-                          <option key={o}>{o}</option>
-                        )
-                      )}
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="message" className={label}>
-                    The vision
-                  </label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={4}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className={`${field} resize-none`}
-                    placeholder="Goals, timeline, references. Anything that helps us quote accurately."
-                  />
-                </div>
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* left: statement + direct channels */}
+          <div className="lg:col-span-5">
+            <h2 className="t-display text-[clamp(2.6rem,5.6vw,4.25rem)]">
+              Let&apos;s <span className="text-red">talk.</span>
+            </h2>
+            <p className="t-body mt-6 max-w-[36ch] text-[0.9375rem]">
+              Whether you have a fully scoped brief or just a rough idea, send the details below. I
+              read every message myself and reply within one business day.
+            </p>
 
-                {/* honeypot — invisible to people, irresistible to bots */}
-                <input
-                  type="text"
-                  name="company"
-                  value={hp}
-                  onChange={(e) => setHp(e.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="hidden"
-                />
-                <label className="group flex cursor-pointer items-start gap-3 pt-2">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={agree}
-                    onChange={(e) => setAgree(e.target.checked)}
-                    className="sr-only"
-                  />
-                  <span
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors ${
-                      agree ? 'border-verm bg-verm' : 'border-mut-2 group-hover:border-ink'
-                    }`}
-                  >
-                    {agree && <Check className="h-3 w-3 text-paper" strokeWidth={3} />}
-                  </span>
-                  <span className="text-xs leading-relaxed text-mut">
-                    I’ve read and agree to the{' '}
-                    <button
-                      type="button"
-                      onClick={() => onOpenLegal('terms')}
-                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 transition-colors hover:text-verm"
-                    >
-                      Terms &amp; Conditions
-                    </button>{' '}
-                    and{' '}
-                    <button
-                      type="button"
-                      onClick={() => onOpenLegal('privacy')}
-                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 transition-colors hover:text-verm"
-                    >
-                      Privacy Policy
-                    </button>
-                    .
-                  </span>
-                </label>
-
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="group hard-shadow-sm flex items-center gap-3 bg-ink py-2.5 pr-2 pl-7 text-sm font-semibold tracking-wide text-paper transition-colors hover:bg-verm disabled:opacity-60"
-                  >
-                    {status === 'sending' ? 'Sending…' : 'Send the brief'}
-                    <span className="flex h-9 w-9 items-center justify-center bg-paper text-ink transition-transform group-hover:rotate-45">
-                      <Send className="h-4 w-4" />
-                    </span>
-                  </button>
-                  <span className="t-label text-mut">
-                    {API_ENDPOINT || WEB3FORMS_KEY
-                      ? 'Sent straight to our inbox'
-                      : 'Delivered via WhatsApp'}{' '}
-                    or{' '}
-                    <button
-                      type="button"
-                      onClick={openEmail}
-                      className="text-ink underline decoration-verm decoration-2 underline-offset-2 transition-colors hover:text-verm"
-                    >
-                      email
-                    </button>
-                  </span>
-                </div>
-              </form>
-            )}
-          </div>
-
-          {/* channels */}
-          <div className="space-y-4 lg:col-span-5">
-            {/* who answers — identity at the moment of commitment */}
-            <div className="flex items-center gap-4 bg-ink p-4 text-paper">
-              <img
-                src={founderPhoto}
-                onError={(e) => {
-                  const t = e.currentTarget as HTMLImageElement;
-                  if (t.src !== '/photo.jpg') t.src = '/photo.jpg';
-                }}
-                alt="Md. Billal Hossain"
-                width={640}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                style={{ objectPosition: '50% 18%' }}
-                className="h-12 w-12 border-2 border-paper/20 object-cover grayscale"
-              />
-              <div>
-                <div className="text-sm font-semibold">
-                  A real human answers. Never a ticket queue.
-                </div>
-                <div className="t-label mt-1 text-paper/50">Real replies · within 24h</div>
-              </div>
+            <div className="mt-10 border-t border-line pt-6">
+              <p className="t-label text-mut-2">Direct</p>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="mt-2 block font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink transition-colors hover:text-red"
+              >
+                {EMAIL}
+              </a>
+              <a
+                href={`https://wa.me/${WA_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-4 inline-flex items-center gap-2 pb-1 font-semibold text-ink transition-colors hover:text-red"
+                style={{ borderBottom: '1.5px solid currentColor' }}
+              >
+                WhatsApp
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden>
+                  <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
+                </svg>
+              </a>
             </div>
 
-            {methods.map((m, i) => {
-              const isExternal = m.href.startsWith('http');
-              return (
+            <div className="mt-10 space-y-3 border-t border-line pt-6">
+              {methods.slice(0, 3).map((m, i) => (
                 <a
                   key={i}
                   href={m.href}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="group hard-shadow-sm flex items-center gap-5 border-2 border-ink bg-card p-5 transition-colors hover:bg-ink hover:text-paper"
+                  target={m.href.startsWith('http') ? '_blank' : undefined}
+                  rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="group flex items-baseline justify-between gap-4 border-b border-line pb-2"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-paper-2 transition-colors group-hover:border-verm group-hover:bg-verm">
-                    <m.icon className="h-4 w-4" />
+                  <span className="t-label text-mut-2">{m.label}</span>
+                  <span className="text-[0.9375rem] text-ink transition-colors group-hover:text-red">
+                    {m.value}
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="t-label text-mut group-hover:text-paper/50">{m.label}</div>
-                    <div className="truncate font-semibold">{m.value}</div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                 </a>
-              );
-            })}
+              ))}
+            </div>
 
-            <div className="border-2 border-ink bg-ink p-6 text-paper">
-              <div className="t-label mb-3 text-paper/50">What happens next</div>
-              <p className="text-sm leading-relaxed text-paper/80">
-                Scope and fixed quote within{' '}
-                <span className="font-semibold text-lime">48 hours</span>. Currently booking the
-                next sprint.
+            <div className="mt-8 border-l-2 border-red pl-4">
+              <p className="t-label text-mut-2">What happens next</p>
+              <p className="t-body mt-1.5 text-[0.875rem]">
+                Scope and a fixed quote within 48 hours. Currently booking the next sprint.
               </p>
+            </div>
+          </div>
+
+          {/* right: the form, framed like the reference */}
+          <div className="lg:col-span-7">
+            <div className="relative">
+              <span aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 bg-ink" />
+              <div className="relative border border-ink bg-white p-6 sm:p-8 lg:p-10">
+                {status === 'sent' ? (
+                  <div className="py-8 text-center">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center border border-ink bg-red text-white">
+                      <Check className="h-6 w-6" strokeWidth={2.5} />
+                    </span>
+                    <h3 className="t-display mt-6 text-[1.75rem]">Brief delivered.</h3>
+                    <p className="t-body mx-auto mt-3 max-w-sm text-[0.9375rem]">
+                      {via === 'inbox'
+                        ? 'It\u2019s on its way to my inbox now. Expect a reply within 24 hours, usually much sooner.'
+                        : 'Your message just opened in WhatsApp, composed and ready to send. Expect a reply within 24 hours.'}
+                    </p>
+                    <div className="mt-7 flex flex-wrap items-center justify-center gap-6">
+                      <button onClick={openEmail} className="btn-ghost">
+                        Prefer email? Send it there
+                      </button>
+                      <button
+                        onClick={() => setStatus('idle')}
+                        className="t-label text-mut transition-colors hover:text-ink"
+                      >
+                        Write another
+                      </button>
+                    </div>
+                  </div>
+                ) : status === 'error' ? (
+                  <div className="py-8 text-center">
+                    <h3 className="t-display text-[1.75rem]">Couldn&apos;t send.</h3>
+                    <p className="t-body mx-auto mt-3 max-w-sm text-[0.9375rem]">
+                      No worries. Send the same brief directly:
+                    </p>
+                    <div className="mt-7 flex flex-wrap items-center justify-center gap-6">
+                      <button onClick={openWhatsApp} className="btn-primary">
+                        Send via WhatsApp
+                        <span className="btn-primary__arrow">
+                          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" aria-hidden>
+                            <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
+                          </svg>
+                        </span>
+                      </button>
+                      <button onClick={openEmail} className="btn-ghost">
+                        Send via Email
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={submit} className="space-y-6">
+                    <div>
+                      <label htmlFor="name" className={labelCls}>
+                        Name
+                      </label>
+                      <input
+                        id="name"
+                        required
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className={fieldCls}
+                        placeholder="Your name"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className={labelCls}>
+                        Email
+                      </label>
+                      <input
+                        id="email"
+                        required
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className={fieldCls}
+                        placeholder="you@example.com"
+                      />
+                    </div>
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="project-type" className={labelCls}>
+                          Project type
+                        </label>
+                        <select
+                          id="project-type"
+                          value={form.type}
+                          onChange={(e) => setForm({ ...form, type: e.target.value })}
+                          className={`${fieldCls} cursor-pointer appearance-none`}
+                        >
+                          {['Website', 'E-Commerce', 'Mobile App', 'Web App', 'AI System', 'Other'].map(
+                            (o) => (
+                              <option key={o}>{o}</option>
+                            )
+                          )}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="budget" className={labelCls}>
+                          Budget
+                        </label>
+                        <select
+                          id="budget"
+                          value={form.budget}
+                          onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                          className={`${fieldCls} cursor-pointer appearance-none`}
+                        >
+                          {['Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+'].map(
+                            (o) => (
+                              <option key={o}>{o}</option>
+                            )
+                          )}
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label htmlFor="message" className={labelCls}>
+                        Message
+                      </label>
+                      <textarea
+                        id="message"
+                        required
+                        rows={5}
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        className={`${fieldCls} resize-none`}
+                        placeholder="Tell me about your project, your goal, and your timeline."
+                      />
+                    </div>
+
+                    {/* honeypot — invisible to people, irresistible to bots */}
+                    <input
+                      type="text"
+                      name="company"
+                      value={hp}
+                      onChange={(e) => setHp(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+
+                    <label className="group flex cursor-pointer items-start gap-3">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={agree}
+                        onChange={(e) => setAgree(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <span
+                        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border transition-colors ${
+                          agree ? 'border-red bg-red' : 'border-line-3 group-hover:border-ink'
+                        }`}
+                      >
+                        {agree && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+                      </span>
+                      <span className="text-[0.8125rem] leading-relaxed text-mut">
+                        I&apos;ve read and agree to the{' '}
+                        <button
+                          type="button"
+                          onClick={() => onOpenLegal('terms')}
+                          className="link-red text-ink"
+                        >
+                          Terms &amp; Conditions
+                        </button>{' '}
+                        and{' '}
+                        <button
+                          type="button"
+                          onClick={() => onOpenLegal('privacy')}
+                          className="link-red text-ink"
+                        >
+                          Privacy Policy
+                        </button>
+                        .
+                      </span>
+                    </label>
+
+                    <div className="flex flex-wrap items-center gap-6 pt-1">
+                      <button
+                        type="submit"
+                        disabled={status === 'sending'}
+                        className="btn-primary disabled:opacity-60"
+                      >
+                        {status === 'sending' ? 'Sending…' : 'Send message'}
+                        <span className="btn-primary__arrow">
+                          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" aria-hidden>
+                            <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
+                          </svg>
+                        </span>
+                      </button>
+                      <span className="t-label text-mut-2 normal-case">
+                        Or{' '}
+                        <button
+                          type="button"
+                          onClick={openEmail}
+                          className="link-red text-ink"
+                        >
+                          email directly
+                        </button>
+                      </span>
+                    </div>
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </div>

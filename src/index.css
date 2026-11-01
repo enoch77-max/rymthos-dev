@@ -1,384 +1,99 @@
-/* Self-hosted Google Fonts (latin + bengali subsets, woff2).
-   Generated from the Google Fonts CSS API; files live in public/fonts. */
-/* bengali */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLWwrlyis.woff2) format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLRwrlyis.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* bengali */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLWwrlyis.woff2) format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLRwrlyis.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* bengali */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLWwrlyis.woff2) format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLRwrlyis.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Anek Bangla';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 400 800;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v9-3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGHInHEVA.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 400 800;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v9-3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGGInHEVA.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 400 800;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v9-3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: italic;
-  font-weight: 400 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v4-pxitypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNu2ZGRu3k.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: italic;
-  font-weight: 400 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v4-pxitypc9vsFDm051Uf6KVwgkfoSbSnNPooZAN0lInHGpCWNu15GR.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v4-pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0She1YmV.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url(/fonts/v4-pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@import "tailwindcss";
 
-@import 'tailwindcss';
+/* =============================================================================
+   RYMTHOS DEV — DESIGN SYSTEM
+   Editorial industrial. Exact palette sampled from the reference design.
+   Hairline structure, one accent, heavy grotesque display type.
+   ============================================================================= */
 
-/* Instrument Serif — the editorial counter-voice to Bricolage Grotesque.
-   Self-hosted (latin, 400 + italic) so no request leaves the origin. */
+/* ---------------------------------------------------------------------------
+   TYPEFACES — all self-hosted, no external requests
+   Inter (variable, latin)          display + UI grotesque
+   Anek Bangla                      Bengali body text
+   JetBrains Mono                   labels, meta, numerals
+   --------------------------------------------------------------------------- */
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'InterVar';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url(/fonts/instrument-serif-400.woff2) format('woff2');
+  src: url(/fonts/inter-var.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'InterVar';
   font-style: italic;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url(/fonts/instrument-serif-400-italic.woff2) format('woff2');
+  src: url(/fonts/inter-var-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bengali — needed for the Bangla content blocks. */
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLWwrlyis.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8,
+    U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: 'Anek Bangla';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/v16-_gPr1R38qTExHg-17BhM6n66QhabMYB0fBKONtHLSQrl.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @theme {
-  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  /* ---- Palette: sampled directly from the reference design ---- */
+  --color-paper: #fafafa; /* page background            */
+  --color-paper-2: #f2f2f2; /* recessed panels            */
+  --color-card: #ffffff; /* raised cards               */
+  --color-ink: #181818; /* primary type + dark blocks */
+  --color-ink-2: #111111; /* deepest block              */
+  --color-line: #ededed; /* hairline on light          */
+  --color-line-2: #dcdcdc; /* stronger hairline          */
+  --color-line-3: #c9c9c9; /* card borders               */
+  --color-mut: #717171; /* secondary type             */
+  --color-mut-2: #a0a0a0; /* tertiary type              */
+  /* The single accent. 4.6:1 on paper for text, white passes on fill. */
+  --color-red: #e33225;
+  --color-red-ink: #b7271b; /* pressed / hover depth      */
+  --color-lime: #1d4a40; /* deep green, used sparingly */
+
+  /* ---- Type ---- */
+  --font-body: 'InterVar', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'InterVar', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-bangla: 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
-  --font-bangla-body: 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
-
-  --color-paper: #f4f4f0;
-  --color-paper-2: #ecece6;
-  --color-card: #ffffff;
-  --color-ink: #101013;
-  --color-ink-2: #1a1a1f;
-  --color-line: #e2e1d9;
-  --color-line-2: #d4d3ca;
-  --color-mut: #57574f;
-  --color-mut-2: #6a6a63;
-  /* Deep vermilion: >=5:1 on paper, paper-2 and white, and >=5.9:1 for
-     paper text on a vermilion fill. Use --color-verm-bright on dark surfaces. */
-  --color-verm: #b83306;
-  --color-verm-bright: #ff5a24;
-  --color-cobalt: #2545ff;
-  --color-lime: #b8e62e;
-
-  /* Editorial serif — used for accents, pull quotes and numerals. */
-  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-
-  /* Warm-neutral ink ramp for hairline detail and secondary surfaces. */
-  --color-line-soft: #edede7;
-  --color-ink-3: #2a2a31;
-  --color-ink-soft: #3d3d45;
 }
 
-/* Smooth scrolling for anchor focus without fighting mobile touch momentum */
+/* ---------------------------------- Base ---------------------------------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto;
+}
 @media (prefers-reduced-motion: no-preference) {
   html:focus-within {
     scroll-behavior: smooth;
@@ -386,314 +101,368 @@
 }
 
 html,
-body {
-  overflow-x: hidden;
+body,
+#root {
   max-width: 100vw;
   width: 100%;
-}
-
-#root {
   overflow-x: hidden;
-  max-width: 100%;
-  width: 100%;
-}
-
-.contain-paint {
-  contain: paint;
 }
 
 body {
-  font-family:
-    'Instrument Sans', 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
-  background: #f4f4f0;
-  color: #101013;
+  font-family: var(--font-body);
+  background: #fafafa;
+  color: #181818;
+  font-feature-settings: 'cv11' 1, 'ss01' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: #ff4d1c;
+  background: #e33225;
   color: #fff;
 }
 
-/* Accessibility: visible keyboard focus, and stillness for those who need it */
 :focus-visible {
-  outline: 2px solid #ff4d1c;
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .animate-marquee,
-  .animate-marquee-slow,
-  .animate-floaty,
-  .animate-spin-slow,
-  .pulse-dot {
-    animation: none !important;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-@media print {
-  *,
-  ::before,
-  ::after {
-    opacity: 1 !important;
-    transform: none !important;
-    visibility: visible !important;
-  }
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
+  outline: 2px solid #e33225;
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #ecece6;
+  background: #f2f2f2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #101013;
+  background: #c9c9c9;
+  border: 3px solid #f2f2f2;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff4d1c;
+  background: #181818;
 }
 
-/* Typographic utility classes */
+/* ------------------------------- Typography ------------------------------- */
+
+/* Display: heavy, very tight. The reference sets headings in a condensed
+   grotesque at 800 with around -0.04em tracking. */
 .t-display {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+/* Section headings: one clear step down from the hero. */
+.t-h2 {
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 0.95;
+  line-height: 0.98;
+  text-wrap: balance;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
 }
-.t-bangla-display {
-  font-family: 'Anek Bangla', 'Noto Sans Bengali', 'Baloo Da 2', sans-serif;
+
+/* Card / row headings. */
+.t-h3 {
+  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
 }
-.t-bangla-body {
-  font-family: 'Anek Bangla', 'Noto Sans Bengali', sans-serif;
-  letter-spacing: 0;
+
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
   line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: var(--color-mut);
+  text-wrap: pretty;
 }
+
 .t-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
+
+/* The mono eyebrow: 11px, wide tracking, uppercase. Used for every label. */
 .t-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  font-weight: 500;
 }
 
-.reveal-mask {
-  overflow: hidden;
-  display: inline-block;
-  vertical-align: bottom;
-  max-width: 100%;
-}
-.reveal-word {
-  display: inline-block;
-  will-change: transform;
+.t-bangla {
+  font-family: var(--font-bangla);
+  line-height: 1.7;
 }
 
-/* Hero entrance is CSS-driven so above-the-fold content paints without
-   waiting for React hydration (LCP stays fast on slow devices). */
-@keyframes heroRise {
-  from {
-    transform: translateY(110%);
+/* --------------------------- Section furniture ---------------------------- */
+
+/* The signature structure of the reference: a mono index + label on the left,
+   a mono qualifier on the right, then a full hairline beneath. */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.sec-head__left {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  font-weight: 500;
+}
+.sec-head__right {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-mut-2);
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .sec-head__right {
+    display: none;
   }
-  to {
-    transform: translateY(0);
+}
+
+/* Section shell: generous vertical rhythm, matching the reference. */
+.shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 3rem;
   }
 }
 
-@keyframes heroFadeUp {
+.sec {
+  padding-block: 5rem;
+}
+@media (min-width: 1024px) {
+  .sec {
+    padding-block: 7.5rem;
+  }
+}
+
+/* Dark block — the reference alternates full-bleed ink bands. */
+.band-ink {
+  background: #181818;
+  color: #fafafa;
+}
+.band-ink .sec-head {
+  border-bottom-color: rgba(250, 250, 250, 0.16);
+}
+.band-ink .sec-head__right {
+  color: rgba(250, 250, 250, 0.42);
+}
+.band-ink .t-body {
+  color: rgba(250, 250, 250, 0.62);
+}
+
+/* ------------------------------- Components ------------------------------- */
+
+/* Primary CTA: red fill, hard ink offset shadow, arrow in a white block. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--color-red);
+  color: #fff;
+  padding: 0.95rem 0.95rem 0.95rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 0 var(--color-ink);
+  background: var(--color-red-ink);
+}
+.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+.btn-primary__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: #fff;
+  color: var(--color-ink);
+  flex-shrink: 0;
+}
+
+/* Secondary CTA: text with a rule under it, matching the reference. */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--color-ink);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn-ghost:hover {
+  color: var(--color-red);
+  border-color: var(--color-red);
+}
+.btn-ghost--paper {
+  color: #fafafa;
+  border-color: rgba(250, 250, 250, 0.5);
+}
+.btn-ghost--paper:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Solid ink button. */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: 5px 5px 0 0 rgba(250, 250, 250, 0.85);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.2s ease;
+}
+.btn-ink:hover {
+  background: #000;
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 0 rgba(250, 250, 250, 0.85);
+}
+
+/* Bordered surface card. */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-3);
+}
+.card-lift {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+  transform: translate(-2px, -2px);
+}
+
+/* Row that reveals detail on hover/expand. */
+.row-line {
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.25s ease;
+}
+
+/* Inline link. */
+.link-red {
+  color: var(--color-red);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.link-red:hover {
+  border-bottom-color: var(--color-red);
+}
+
+/* Hairline rule used between stacked blocks. */
+.hr {
+  height: 1px;
+  background: var(--color-line);
+  border: 0;
+}
+
+/* Small caps meta chip. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-line-2);
+  color: var(--color-mut);
+}
+
+/* Dot marker used in lists (matches the reference's check list). */
+.mark::before {
+  content: '';
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.6rem;
+  border-left: 1.5px solid var(--color-red);
+  border-bottom: 1.5px solid var(--color-red);
+  transform: rotate(-45deg) translateY(-2px);
+  flex-shrink: 0;
+}
+
+/* --------------------------------- Motion --------------------------------- */
+
+@keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(var(--hero-y, 20px));
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-
-.hero-rise {
-  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+.rise {
+  animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--d, 0s);
 }
 
-/* Navigation entrance, also CSS-driven so the bar is painted from the
-   prerendered HTML instead of appearing once React hydrates. */
-@keyframes navDrop {
+@keyframes clipUp {
   from {
-    opacity: 0;
-    transform: translateY(-60px);
+    transform: translateY(102%);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
-
-.nav-drop {
-  animation: navDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+.clip-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
 }
-
-.hero-fade {
-  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+.clip-line {
+  display: inline-block;
+  animation: clipUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--d, 0s);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-rise,
-  .hero-fade,
-  .nav-drop {
-    animation: none;
-  }
-}
-
-@keyframes kenburns {
-  0% {
-    transform: scale(1.02) translate(0, 0);
-  }
-  100% {
-    transform: scale(1.12) translate(-1.5%, -1%);
-  }
-}
-.animate-kenburns {
-  animation: kenburns 14s ease-in-out infinite alternate;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee 28s linear infinite;
-}
-.animate-marquee-slow {
-  animation: marquee 46s linear infinite;
-}
-.animate-marquee-reverse {
-  animation: marquee 40s linear infinite reverse;
-}
-
-/* showroom demo animations */
-@keyframes demoBar {
-  0%,
-  100% {
-    transform: scaleY(0.35);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-.demo-bar {
-  transform-origin: bottom;
-  animation: demoBar 2.4s ease-in-out infinite;
-}
-@keyframes demoDash {
-  from {
-    stroke-dashoffset: 140;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.demo-dash {
-  stroke-dasharray: 140;
-  animation: demoDash 3.2s ease-in-out infinite alternate;
-}
-@keyframes demoPing {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-.demo-ping {
-  animation: demoPing 1.2s ease-out infinite;
-}
-.marquee-pause:hover .animate-marquee,
-.marquee-pause:hover .animate-marquee-reverse,
-.marquee-pause:hover .animate-marquee-slow {
-  animation-play-state: paused;
-}
-
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translateY(-12px) rotate(var(--r, 0deg));
-  }
-}
-.animate-floaty {
-  animation: floaty 5s ease-in-out infinite;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-.animate-blink {
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes pulseDot {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.6);
-    opacity: 0.35;
-  }
-}
-.pulse-dot {
-  animation: pulseDot 1.8s ease-in-out infinite;
-}
-
-@keyframes pulseSlow {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.animate-pulse-slow {
-  animation: pulseSlow 5s ease-in-out infinite;
 }
 
 @keyframes spinSlow {
@@ -702,262 +471,50 @@ body {
   }
 }
 .animate-spin-slow {
-  animation: spinSlow 18s linear infinite;
+  animation: spinSlow 22s linear infinite;
 }
 
-.noise::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  transform: translateZ(0);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.pulse-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
 }
 
-/* Outlined display text removed — -webkit-text-stroke produced
-   junction artifacts on variable fonts at large sizes. */
-
-.grid-paper {
-  background-image:
-    linear-gradient(rgba(16, 16, 19, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 16, 19, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .clip-line,
+  .rise {
+    animation: none !important;
+  }
 }
 
-.hard-shadow {
-  box-shadow: 8px 8px 0 0 #101013;
-}
-.hard-shadow-verm {
-  box-shadow: 8px 8px 0 0 #ff4d1c;
-}
-.hard-shadow-sm {
-  box-shadow: 4px 4px 0 0 #101013;
-}
-
-.hover-raise {
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hover-raise:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0 0 #101013;
+@media print {
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
-   EDITORIAL POLISH LAYER
-   Adds depth and typographic contrast on top of the brutalist base:
-   a serif accent voice, hairline rules, soft elevation and gradient ink.
-   Everything here is CSS-only, so it paints without waiting on hydration.
-   ========================================================================== */
-
-/* --- Serif accent ------------------------------------------------------- */
-.t-serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-.t-serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-/* Optical sizing for the serif: it needs more room than the grotesque. */
-.t-serif-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-}
-
-/* Vermilion word inside a heavy display line — swaps weight for contrast
-   instead of shouting in the same voice. */
-.t-accent-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  padding-right: 0.06em;
-}
-
-/* --- Section headers ---------------------------------------------------- */
-/* Shared eyebrow rule: index number, hairline, label. Replaces the bare
-   "(04) · HOW WE WORK" text with a composed editorial mark. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-verm);
-}
-.eyebrow::after {
-  content: '';
-  height: 1px;
-  width: clamp(1.5rem, 6vw, 4.5rem);
-  background: linear-gradient(90deg, currentColor, transparent);
-  opacity: 0.55;
-}
-.eyebrow--ink {
-  color: var(--color-ink);
-}
-.eyebrow--paper {
-  color: rgba(244, 244, 240, 0.72);
-}
-
-/* --- Section divider ---------------------------------------------------- */
-/* Full-bleed hairline with a centred tick, used between major sections. */
-.section-rule {
-  position: relative;
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-line-2) 18%,
-    var(--color-line-2) 82%,
-    transparent
-  );
-}
-.section-rule::after {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  translate: -50% 0;
-  rotate: 45deg;
-  background: var(--color-verm);
-}
-
-/* --- Soft elevation ----------------------------------------------------- */
-/* Pairs with the existing hard-shadow-* primitives for a layered, less
-   uniformly flat page. */
-.elev-1 {
-  box-shadow:
-    0 1px 2px rgba(16, 16, 19, 0.04),
-    0 8px 24px -12px rgba(16, 16, 19, 0.12);
-}
-.elev-2 {
-  box-shadow:
-    0 2px 4px rgba(16, 16, 19, 0.05),
-    0 18px 48px -20px rgba(16, 16, 19, 0.22);
-}
-.elev-3 {
-  box-shadow:
-    0 4px 8px rgba(16, 16, 19, 0.06),
-    0 32px 72px -28px rgba(16, 16, 19, 0.32);
-}
-/* Hard shadow that stays crisp but gains a soft ambient pass underneath. */
-.shadow-layered {
-  box-shadow:
-    8px 8px 0 0 #101013,
-    0 28px 60px -32px rgba(16, 16, 19, 0.45);
-}
-.shadow-layered-verm {
-  box-shadow:
-    8px 8px 0 0 #ff4d1c,
-    0 28px 60px -32px rgba(184, 51, 6, 0.4);
-}
-
-/* --- Surfaces ----------------------------------------------------------- */
-/* Paper with a faint top-to-bottom warm wash, so large light sections stop
-   reading as one flat fill. */
-.surface-paper {
-  background-image: linear-gradient(180deg, #f7f7f3 0%, #f1f1ec 100%);
-}
-.surface-ink {
-  background-image:
-    radial-gradient(120% 90% at 12% 0%, rgba(255, 90, 36, 0.1) 0%, transparent 55%),
-    linear-gradient(180deg, #131318 0%, #0c0c0f 100%);
-}
-/* Hairline grid, damped to sit under type rather than compete with it. */
-.grid-fine {
-  background-image:
-    linear-gradient(rgba(16, 16, 19, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 16, 19, 0.045) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-.grid-fine-ink {
-  background-image:
-    linear-gradient(rgba(244, 244, 240, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 244, 240, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* --- Interaction -------------------------------------------------------- */
-/* Underline that draws in from the left on hover — replaces plain colour
-   swaps on text links. */
-.link-underline {
-  position: relative;
-  text-decoration: none;
-}
-.link-underline::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1.5px;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.link-underline:hover::after,
-.link-underline:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Card lift: small transform, shadow deepens in step. */
-.card-lift {
-  transition:
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
-}
-.card-lift:hover {
-  transform: translateY(-4px);
-}
-
-/* --- Display type refinements ------------------------------------------ */
-/* Big headings get slightly tighter tracking and optical margins so the
-   counters at 8xl don't collide with the section edge. */
-.display-tight {
-  letter-spacing: -0.045em;
-  line-height: 0.9;
-  text-wrap: balance;
-}
-.balance {
-  text-wrap: balance;
-}
-.pretty {
-  text-wrap: pretty;
-}
-
-/* Scrim for imagery so overlaid type keeps contrast. */
-.scrim-b {
-  background-image: linear-gradient(180deg, transparent 35%, rgba(8, 8, 11, 0.82) 100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .link-underline::after {
-    transition: none;
-  }
-  .card-lift {
-    transition: none;
-  }
-  .card-lift:hover {
-    transform: none;
-  }
 }
