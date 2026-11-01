@@ -133,39 +133,39 @@ function ToolCrateVisual() {
         <span className="h-2 w-2 rounded-full border border-line-3" />
         <span className="h-2 w-2 rounded-full border border-line-3" />
         <span className="h-2 w-2 rounded-full border border-line-3" />
-        <span className="ml-auto font-mono text-[9px] text-mut-2">100toolcrate.com</span>
+        <span className="ml-auto font-mono text-[11px] text-mut-2">100toolcrate.com</span>
       </div>
       <div className="px-5 pt-6 pb-7 text-center sm:px-8 sm:pb-9">
         <div className="flex items-center justify-between">
-          <span className="font-display text-[11px] font-extrabold tracking-[-0.03em] text-ink">
+          <span className="font-display text-[15px] font-extrabold tracking-[-0.03em] text-ink">
             100ToolCrate
           </span>
-          <span className="font-mono text-[7px] tracking-[0.18em] text-mut-2 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.16em] text-mut-2 uppercase">
             Made to be useful
           </span>
         </div>
-        <h4 className="mt-6 font-display text-[clamp(1.15rem,2.4vw,1.7rem)] leading-[1.12] font-bold tracking-[-0.035em] text-ink">
+        <h4 className="mt-7 font-display text-[clamp(1.3rem,2.6vw,1.9rem)] leading-[1.12] font-bold tracking-[-0.03em] text-ink">
           The utility crate for
           <br />
           modern creators.
         </h4>
-        <p className="mt-2 font-mono text-[8px] tracking-[0.1em] text-mut-2 uppercase">
+        <p className="mt-3 font-mono text-[11px] tracking-[0.1em] text-mut-2 uppercase">
           100+ tools. One place. Less friction.
         </p>
-        <div className="mx-auto mt-5 flex max-w-[300px] items-center justify-between border border-line-2 px-2.5 py-2">
-          <span className="font-mono text-[8px] text-mut-2">Search for a tool…</span>
-          <span className="font-mono text-[9px] text-mut-2">⌄</span>
+        <div className="mx-auto mt-6 flex max-w-[380px] items-center justify-between border border-line-2 px-3 py-2.5">
+          <span className="font-mono text-[11px] text-mut-2">Search for a tool…</span>
+          <span className="font-mono text-[11px] text-mut-2">⌄</span>
         </div>
-        <div className="mx-auto mt-2 grid max-w-[300px] grid-cols-2 gap-1.5">
+        <div className="mx-auto mt-2 grid max-w-[380px] grid-cols-2 gap-2">
           {tools.map((t) => (
-            <div key={t.name} className="border border-line-2 px-2.5 py-2.5 text-left">
-              <span className="block font-mono text-[7px] tracking-[0.14em] text-red uppercase">
+            <div key={t.name} className="border border-line-2 px-3 py-3 text-left">
+              <span className="block font-mono text-[10px] tracking-[0.14em] text-red uppercase">
                 ◇
               </span>
-              <span className="mt-1 block font-display text-[9px] font-semibold tracking-[-0.01em] text-ink">
+              <span className="mt-1 block font-display text-[13px] font-semibold tracking-[-0.01em] text-ink">
                 {t.name}
               </span>
-              <span className="mt-0.5 block font-mono text-[6px] tracking-[0.14em] text-mut-2 uppercase">
+              <span className="mt-1 block font-mono text-[10px] tracking-[0.14em] text-mut-2 uppercase">
                 {t.note}
               </span>
             </div>
@@ -178,47 +178,19 @@ function ToolCrateVisual() {
 
 function SalahVisual() {
   return (
-    <div className="bg-ink-2 p-5 sm:p-7">
-      <div className="mx-auto max-w-[250px]">
-        {/* play-store sheet */}
-        <div className="flex items-center gap-2 pb-3">
-          <span className="font-mono text-[9px] text-paper/50">←</span>
-          <span className="text-[11px] font-medium text-paper/80">Google Play</span>
-          <span className="ml-auto font-mono text-[9px] text-paper/40">⋮</span>
-        </div>
-        <div className="flex gap-3">
-          <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#1d4a40]">
-            <img
-              src={salahPreview}
-              alt="Salah Companion app icon"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[10px] leading-[1.3] font-semibold text-paper">
-              Salah Companion: Prayer Times (Early Access)
-            </p>
-            <p className="mt-0.5 font-mono text-[8px] text-paper/45">Rymthos</p>
-          </div>
-        </div>
-        <div className="mt-3 flex items-center gap-2">
-          <span className="font-mono text-[8px] text-paper/60">4+ ◇</span>
-          <span className="font-mono text-[7px] text-paper/40">Rated for 3+</span>
-        </div>
-        <div className="mt-3 flex gap-2">
-          <div className="flex-1 rounded-full border border-paper/25 py-1.5 text-center font-mono text-[8px] text-paper/70">
-            Uninstall
-          </div>
-          <div className="flex-1 rounded-full bg-[#a8c7fa] py-1.5 text-center font-mono text-[8px] font-semibold text-[#062e6f]">
-            Open
-          </div>
-        </div>
-        <p className="mt-3 font-mono text-[7px] leading-[1.5] text-paper/35">
-          ⓘ You&apos;ve got early access to this app. Provide your feedback so the developer can
-          improve this app.
-        </p>
-      </div>
+    <div className="bg-ink-2">
+      {/* The real Play Store listing, shown at full frame width — the asset is
+          800px wide, so at this size it renders close to 1:1 and every line of
+          type stays legible. Nothing is nested, cropped, or scaled down. */}
+      <img
+        src={salahPreview}
+        alt="Salah Companion: Prayer Times on Google Play, published by Rymthos"
+        width={800}
+        height={823}
+        loading="lazy"
+        decoding="async"
+        className="block h-auto w-full"
+      />
     </div>
   );
 }

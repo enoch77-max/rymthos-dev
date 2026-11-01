@@ -30,7 +30,7 @@ export default function CtaBand() {
         </div>
 
         <div className="mt-12 flex flex-col gap-10 lg:mt-16 lg:flex-row lg:items-start lg:justify-between">
-          <h2 className="t-display text-[clamp(2.4rem,7vw,5.5rem)]">
+          <h2 className="t-display text-[clamp(2.3rem,6.4vw,4.9rem)] uppercase">
             Good idea.
             <br />
             Let&apos;s <span className="text-ink">build it.</span>

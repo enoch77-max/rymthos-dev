@@ -127,10 +127,10 @@ export default function Hero({
       {/* ---- footer strip ---- */}
       <div className="shell">
         <div className="flex items-center justify-between gap-6 border-t border-line py-4">
-          <span className="t-label text-mut-2">Design with intent. Engineer with care.</span>
+          <span className="t-label hidden text-mut-2 sm:block">Design with intent. Engineer with care.</span>
           <button
             onClick={() => go('#work')}
-            className="t-label group flex items-center gap-2 text-mut-2 transition-colors hover:text-ink"
+            className="t-label group ml-auto flex items-center gap-2 whitespace-nowrap text-mut-2 transition-colors hover:text-ink"
           >
             Scroll to inspect
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden>

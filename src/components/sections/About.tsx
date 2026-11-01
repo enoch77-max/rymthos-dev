@@ -11,7 +11,7 @@ export default function About() {
       <div className="shell">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           {/* portrait */}
-          <div className="lg:col-span-5">
+          <div className="mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:col-span-5 lg:max-w-none">
             <div className="relative">
               <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-red" />
               <div className="relative bg-ink">

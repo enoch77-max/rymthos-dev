@@ -2,44 +2,8 @@ import { useState, useEffect } from 'react';
 import { Check } from 'lucide-react';
 import type { LegalDoc } from '../../types';
 
-import {
-  WEB3FORMS_KEY,
-  WA_NUMBER,
-  EMAIL,
-  API_ENDPOINT,
-  SA_PHONE_NUMBER,
-  SA_PHONE_RAW,
-  BD_PHONE_DISPLAY,
-  ALT_WA_NUMBER,
-} from '../../lib/lead';
+import { WEB3FORMS_KEY, WA_NUMBER, EMAIL, API_ENDPOINT } from '../../lib/lead';
 
-const methods = [
-  {
-    label: 'Phone · active line',
-    value: SA_PHONE_NUMBER,
-    href: `tel:+${SA_PHONE_RAW}`,
-  },
-  {
-    label: 'WhatsApp · primary',
-    value: BD_PHONE_DISPLAY,
-    href: `https://wa.me/${WA_NUMBER}`,
-  },
-  {
-    label: 'WhatsApp · alternative',
-    value: SA_PHONE_NUMBER,
-    href: `https://wa.me/${ALT_WA_NUMBER}`,
-  },
-  {
-    label: 'Email',
-    value: EMAIL,
-    href: `mailto:${EMAIL}`,
-  },
-  {
-    label: 'Facebook',
-    value: 'Rymthos Dev',
-    href: 'https://www.facebook.com/share/1KpGGzTiwS/',
-  },
-];
 
 export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) => void }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -215,23 +179,6 @@ export default function Contact({ onOpenLegal }: { onOpenLegal: (d: LegalDoc) =>
                   <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
                 </svg>
               </a>
-            </div>
-
-            <div className="mt-10 space-y-3 border-t border-line pt-6">
-              {methods.slice(0, 3).map((m, i) => (
-                <a
-                  key={i}
-                  href={m.href}
-                  target={m.href.startsWith('http') ? '_blank' : undefined}
-                  rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group flex items-baseline justify-between gap-4 border-b border-line pb-2"
-                >
-                  <span className="t-label text-mut-2">{m.label}</span>
-                  <span className="text-[0.9375rem] text-ink transition-colors group-hover:text-red">
-                    {m.value}
-                  </span>
-                </a>
-              ))}
             </div>
 
             <div className="mt-8 border-l-2 border-red pl-4">
