@@ -188,9 +188,9 @@ body {
 /* The mono eyebrow: 11px, wide tracking, uppercase. Used for every label. */
 .t-label {
   font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.2;
-  letter-spacing: 0.16em;
+  font-size: 11.5px;
+  line-height: 1.25;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -214,16 +214,16 @@ body {
 }
 .sec-head__left {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 11.5px;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--color-red);
   font-weight: 500;
 }
 .sec-head__right {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 11.5px;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--color-mut-2);
   text-align: right;
@@ -234,16 +234,22 @@ body {
   }
 }
 
-/* Section shell: generous vertical rhythm, matching the reference. */
+/* Section shell. Measured off the reference: content occupies ~92% of the
+   viewport, so at 1440 this resolves to ~1328px of usable width. */
 .shell {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1408px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 1.75rem;
+  }
 }
 @media (min-width: 1024px) {
   .shell {
-    padding-inline: 3rem;
+    padding-inline: 2.5rem;
   }
 }
 
@@ -456,8 +462,8 @@ body {
 }
 .clip-mask {
   overflow: hidden;
-  display: inline-block;
-  vertical-align: bottom;
+  /* No `display` here on purpose: an unlayered rule would outrank Tailwind's
+     `block` utility and collapse the stacked hero lines into one. */
 }
 .clip-line {
   display: inline-block;
@@ -517,4 +523,10 @@ body {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* The hero's editorial indent: type sits on an inset rail, the product cards
+   run full width beneath it. */
+.hero-indent {
+  padding-left: clamp(2.5rem, 11vw, 10rem);
 }

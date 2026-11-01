@@ -40,10 +40,31 @@ export default function Hero({
           <span className="t-label hidden text-mut-2 sm:block">Bangladesh &nbsp;/&nbsp; Worldwide</span>
         </div>
 
-        {/* ---- headline ---- */}
-        <div className="pt-12 pb-10 lg:pt-16 lg:pb-14">
-          <h1 className="t-display relative text-[clamp(2.6rem,7.4vw,6.5rem)]">
-            <span className="clip-mask block pl-10 sm:pl-16 lg:pl-24">
+        {/* ---- headline ----
+            The whole type block sits on an indent rail (as in the reference);
+            the product cards below run the full width. */}
+        <div className="hero-indent relative pt-12 pb-10 lg:pt-16 lg:pb-14">
+          {/* accent asterisk, sitting in the left margin of the first line */}
+          <span
+            aria-hidden
+            className="absolute top-[calc(3rem+0.12em)] left-0 text-red lg:top-[calc(4rem+0.12em)]"
+            style={{ lineHeight: 0 }}
+          >
+            <svg
+              width="clamp(20px,2.6vw,38px)"
+              height="clamp(20px,2.6vw,38px)"
+              viewBox="0 0 24 24"
+              className="animate-spin-slow"
+            >
+              <path
+                d="M12 0c.5 6.2 5.3 11 11.5 11.5C17.3 12 12.5 16.8 12 23c-.5-6.2-5.3-11-11.5-11.5C6.7 11 11.5 6.2 12 0z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+
+          <h1 className="t-display text-[clamp(2.4rem,6.4vw,5.6rem)]">
+            <span className="clip-mask block">
               <span className="clip-line" style={{ '--d': '0.05s' } as React.CSSProperties}>
                 Not just built.
               </span>
@@ -56,39 +77,19 @@ export default function Hero({
                 Built to work.
               </span>
             </span>
-            {/* accent asterisk, optically centred on the first line */}
-            <span
-              aria-hidden
-              className="absolute top-[0.1em] left-0 text-red"
-              style={{ lineHeight: 0 }}
-            >
-              <svg
-                width="clamp(18px,2.4vw,34px)"
-                height="clamp(18px,2.4vw,34px)"
-                viewBox="0 0 24 24"
-                className="animate-spin-slow"
-              >
-                <path
-                  d="M12 0c.5 6.2 5.3 11 11.5 11.5C17.3 12 12.5 16.8 12 23c-.5-6.2-5.3-11-11.5-11.5C6.7 11 11.5 6.2 12 0z"
-                  fill="currentColor"
-                />
-              </svg>
-            </span>
           </h1>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-12">
-            <p
-              className="rise t-body max-w-[52ch] text-[1.0625rem] leading-[1.62] md:col-span-8 lg:text-[1.1875rem]"
-              style={{ '--d': '0.25s' } as React.CSSProperties}
-            >
-              Custom websites, mobile apps, and the systems behind them. One engineering partner.
-              From the first idea to a product you own.
-            </p>
-          </div>
+          <p
+            className="rise t-body mt-7 max-w-[44ch] text-[1.0625rem] leading-[1.62] lg:text-[1.1875rem]"
+            style={{ '--d': '0.25s' } as React.CSSProperties}
+          >
+            Custom websites, mobile apps, and the systems behind them. One engineering partner.
+            From the first idea to a product you own.
+          </p>
 
           {/* ---- CTAs ---- */}
           <div
-            className="rise mt-10 flex flex-wrap items-center gap-x-10 gap-y-6"
+            className="rise mt-9 flex flex-wrap items-center gap-x-10 gap-y-6"
             style={{ '--d': '0.35s' } as React.CSSProperties}
           >
             <button onClick={() => go('#work')} className="btn-primary group">
@@ -121,19 +122,16 @@ export default function Hero({
           >
             {/* mini browser render */}
             <div className="border border-line-2 bg-white">
-              <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-line-3" />
-                <span className="h-1.5 w-1.5 rounded-full bg-line-3" />
-                <span className="h-1.5 w-1.5 rounded-full bg-line-3" />
-                <span className="ml-auto font-mono text-[8px] tracking-wide text-mut-2">
+              <div className="flex items-center border-b border-line px-3 py-1.5">
+                <span className="font-mono text-[8px] tracking-wide text-mut-2">
                   100toolcrate.com
                 </span>
               </div>
-              <div className="px-4 pt-5 pb-4 text-center">
+              <div className="px-5 pt-7 pb-6 text-center">
                 <p className="font-mono text-[7px] tracking-[0.18em] text-mut-2 uppercase">
                   100ToolCrate
                 </p>
-                <p className="mt-2 font-display text-[15px] leading-[1.15] font-bold tracking-[-0.03em] text-ink">
+                <p className="mt-2.5 font-display text-[16px] leading-[1.15] font-bold tracking-[-0.03em] text-ink">
                   Less searching.
                   <br />
                   More doing.
@@ -153,7 +151,7 @@ export default function Hero({
                 </div>
               </div>
             </div>
-            <p className="mt-3 font-mono text-[9px] tracking-[0.12em] text-mut-2 uppercase">
+            <p className="mt-3 px-1 pb-1 font-mono text-[10.5px] tracking-[0.13em] text-mut uppercase">
               100+ browser utilities. One focused platform.
             </p>
           </ProductCard>
@@ -166,8 +164,8 @@ export default function Hero({
             tilt="0.4deg"
             lift
           >
-            <div className="mx-auto max-w-[150px]">
-              <div className="rounded-t-[18px] border border-line-3 bg-white px-3 pt-4 pb-5 text-center shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)]">
+            <div className="mx-auto max-w-[172px]">
+              <div className="flex flex-col items-center rounded-t-[20px] border border-line-3 bg-white px-3 pt-5 pb-7 text-center">
                 <p className="font-mono text-[6px] tracking-[0.2em] text-mut-2 uppercase">
                   Salah companion
                 </p>
@@ -179,7 +177,7 @@ export default function Hero({
                   <br />
                   companion.
                 </p>
-                <p className="mt-2 font-display text-[22px] leading-none font-bold tracking-[-0.04em] text-red">
+                <p className="mt-3 font-display text-[26px] leading-none font-bold tracking-[-0.04em] text-red">
                   05:12
                 </p>
                 <p className="mt-2 font-mono text-[6px] tracking-[0.14em] text-mut-2 uppercase">
@@ -192,7 +190,7 @@ export default function Hero({
                 </span>
               </div>
             </div>
-            <p className="mt-3 font-mono text-[9px] tracking-[0.12em] text-mut-2 uppercase">
+            <p className="mt-3 px-1 pb-1 font-mono text-[10.5px] tracking-[0.13em] text-mut uppercase">
               Flutter. Open source. Yours to inspect.
             </p>
           </ProductCard>
@@ -204,7 +202,7 @@ export default function Hero({
             delay="0.65s"
             tilt="0.5deg"
           >
-            <div className="rounded-none bg-ink px-4 py-4 text-paper">
+            <div className="bg-ink px-4 py-7 text-paper">
               <p className="font-mono text-[7px] tracking-[0.2em] text-paper/50 uppercase">
                 What&apos;s under the hood
               </p>
@@ -229,7 +227,7 @@ export default function Hero({
                 </div>
               </div>
             </div>
-            <p className="mt-3 font-mono text-[9px] tracking-[0.12em] text-mut-2 uppercase">
+            <p className="mt-3 px-1 pb-1 font-mono text-[10.5px] tracking-[0.13em] text-mut uppercase">
               Architecture that supports the experience.
             </p>
           </ProductCard>
@@ -277,33 +275,36 @@ function ProductCard({
 }) {
   return (
     <div
-      className={`rise ${lift ? 'lg:-mt-4' : 'lg:mt-2'}`}
+      className={`rise ${lift ? 'lg:-mt-5' : 'lg:mt-1'}`}
       style={{ '--d': delay } as React.CSSProperties}
     >
       <div
-        className="group relative h-full border border-line-3 bg-white p-3 transition-transform duration-500 ease-out hover:!rotate-0 hover:-translate-y-1"
+        className="group relative flex h-full flex-col border border-line-3 bg-white p-2.5 transition-transform duration-500 ease-out hover:!rotate-0 hover:-translate-y-1"
         style={{ transform: `rotate(${tilt})` }}
       >
-        {/* floating label bar */}
-        <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-[9px] tracking-[0.16em] text-mut-2 uppercase">
+        {/* window chrome: three dots, then the index and arrow */}
+        <div className="mb-2.5 flex shrink-0 items-center gap-1.5 px-0.5">
+          <span className="h-[5px] w-[5px] shrink-0 rounded-full border border-line-3" />
+          <span className="h-[5px] w-[5px] shrink-0 rounded-full border border-line-3" />
+          <span className="h-[5px] w-[5px] shrink-0 rounded-full border border-line-3" />
+          <span className="ml-auto font-mono text-[9.5px] tracking-[0.17em] whitespace-nowrap text-mut-2 uppercase">
             {index} / {eyebrow}
           </span>
           <svg
-            width="12"
-            height="12"
+            width="11"
+            height="11"
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
             strokeLinecap="square"
-            className="text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="ml-1 text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden
           >
             <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
           </svg>
         </div>
-        {children}
+        <div className="flex-1">{children}</div>
         <span className="sr-only">{label}</span>
       </div>
     </div>
