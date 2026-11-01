@@ -219,60 +219,53 @@ function ProductCard({
   );
 }
 
-/* ---------------------------------------------------------------- mocks --- */
+/* ---------------------------------------------------------------- mocks ---
+   Sticker language: heavy ink outlines, hard offset shadows, saturated slabs,
+   oversized ghost type behind. Everything is sized in `cqw` so it holds at
+   every card width. */
 
-/** 100ToolCrate — the real tool index, in a browser window. */
+/** 100ToolCrate — a red sticker slab over sticker chips. */
 function ToolCrateMock() {
-  const tools = [
-    { name: 'JSON formatter', tag: 'Data' },
-    { name: 'Image tools', tag: 'Media' },
-    { name: 'Converters', tag: 'Files' },
-    { name: 'QR tools', tag: 'Share' },
-  ];
+  const chips = ['JSON', 'Image', 'QR', 'Calculators'];
   return (
-    <div className="absolute inset-0 flex flex-col bg-white">
-      {/* url bar */}
-      <div className="flex shrink-0 items-center gap-[1.2cqw] border-b border-line px-[2.4cqw] py-[1.2cqw]">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" className="w-[2cqw] text-mut-2" aria-hidden>
-          <rect x="3" y="7" width="10" height="7" />
-          <path d="M5.5 7V5a2.5 2.5 0 015 0v2" />
-        </svg>
-        <span className="font-mono text-[2.2cqw] text-mut-2">100toolcrate.com</span>
-      </div>
+    <div className="absolute inset-0 overflow-hidden bg-paper-2">
+      {/* ghost numeral, as the reference ghosts $NVDA behind its hero */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute top-[1cqw] right-[3cqw] font-display text-[44cqw] leading-none font-extrabold text-ink/[0.05] select-none"
+      >
+        100
+      </span>
 
-      <div className="flex flex-1 flex-col justify-between px-[4.2cqw] pt-[3.4cqw] pb-[3cqw]">
-        <div className="flex items-baseline justify-between">
-          <span className="font-display text-[4.4cqw] leading-none font-extrabold tracking-[-0.035em] text-ink">
-            100ToolCrate
-          </span>
-          <span className="font-mono text-[2.1cqw] tracking-[0.15em] text-mut-2 uppercase">
-            Utility platform
-          </span>
+      <div className="relative flex h-full flex-col justify-center px-[3.6cqw] py-[3.2cqw]">
+        {/* red slab */}
+        <div className="relative -rotate-[1.6deg] rounded-[2.6cqw] border-[0.62cqw] border-ink bg-red px-[3.4cqw] pt-[2.8cqw] pb-[3cqw] shadow-[0.9cqw_1.1cqw_0_0_var(--color-ink)]">
+          <div className="flex items-baseline justify-between gap-[2cqw]">
+            <span className="font-mono text-[2.05cqw] tracking-[0.2em] text-white/85 uppercase">
+              100toolcrate
+            </span>
+            <span className="rounded-[6cqw] border-[0.42cqw] border-white/70 px-[1.5cqw] py-[0.5cqw] font-mono text-[1.75cqw] tracking-[0.12em] text-white uppercase">
+              100+ tools
+            </span>
+          </div>
+          <p className="mt-[1.6cqw] font-display text-[9.2cqw] leading-[0.88] font-extrabold tracking-[-0.03em] text-white">
+            Less searching.
+            <br />
+            More doing.
+          </p>
         </div>
 
-        <p className="mt-[3.4cqw] font-display text-[10.4cqw] leading-[1.03] font-extrabold tracking-[-0.03em] text-ink">
-          Less searching.
-          <br />
-          More doing.
-        </p>
-
-        {/* search */}
-        <div className="mt-[3.2cqw] flex items-center justify-between border border-line-2 px-[2.2cqw] py-[1.7cqw]">
-          <span className="font-mono text-[2.5cqw] text-mut-2">Find your next useful tool</span>
-          <span className="font-mono text-[2.2cqw] text-mut-2">⌘K</span>
-        </div>
-
-        {/* tool grid */}
-        <div className="mt-[2.2cqw] grid flex-1 grid-rows-2 grid-cols-2 gap-[1.8cqw]">
-          {tools.map((t) => (
-            <div key={t.name} className="flex flex-col justify-center border border-line px-[2.2cqw] py-[1.8cqw]">
-              <span className="font-display text-[3.2cqw] leading-tight font-semibold tracking-[-0.01em] text-ink">
-                {t.name}
-              </span>
-              <span className="mt-[0.5cqw] font-mono text-[2cqw] tracking-[0.14em] text-mut-2 uppercase">
-                {t.tag}
-              </span>
-            </div>
+        {/* sticker chips */}
+        <div className="mt-[4.2cqw] flex flex-wrap items-center gap-[1.3cqw]">
+          {chips.map((c, i) => (
+            <span
+              key={c}
+              className={`rounded-[9cqw] border-[0.5cqw] border-ink bg-white px-[2.2cqw] py-[1cqw] font-mono text-[2cqw] font-semibold tracking-[0.1em] text-ink uppercase shadow-[0.5cqw_0.6cqw_0_0_var(--color-ink)] ${
+                i % 2 ? 'rotate-[1.6deg]' : '-rotate-[1.8deg]'
+              }`}
+            >
+              {c}
+            </span>
           ))}
         </div>
       </div>
@@ -280,118 +273,136 @@ function ToolCrateMock() {
   );
 }
 
-/** Salah Companion — a device that reads as a device, plus a spec aside. */
+/** Salah Companion — a device with a glowing countdown and sticker badges. */
 function SalahMock() {
   return (
-    <div className="absolute inset-0 flex items-stretch bg-paper-2">
-      {/* sunburst, as in the reference */}
+    <div className="absolute inset-0 overflow-hidden bg-white">
+      {/* sunburst */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.5]"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'repeating-conic-gradient(from 0deg at 42% 8%, rgba(0,0,0,0.055) 0deg 2.2deg, transparent 2.2deg 9deg)',
+            'repeating-conic-gradient(from 0deg at 50% 32%, rgba(0,0,0,0.05) 0deg 1.8deg, transparent 1.8deg 8deg)',
         }}
       />
+      {/* ghost countdown */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -bottom-[9cqw] left-1/2 -translate-x-1/2 font-display text-[40cqw] leading-none font-extrabold text-ink/[0.035] select-none"
+      >
+        05
+      </span>
 
-      <div className="relative flex flex-1 items-center justify-center px-[3cqw] py-[2.6cqw]">
-        {/* phone body */}
-        <div className="relative flex h-full w-[46cqw] flex-col overflow-hidden rounded-[4.4cqw] border border-line-3 bg-white shadow-[0_18px_40px_-22px_rgba(0,0,0,0.5)]">
-          <div className="flex shrink-0 justify-center pt-[1.6cqw]">
-            <span className="h-[1.4cqw] w-[10cqw] rounded-full bg-ink" />
+      <div className="relative flex h-full items-center justify-center">
+        {/* phone */}
+        <div className="relative -rotate-[2deg] w-[46cqw] overflow-hidden rounded-[4.6cqw] border-[0.7cqw] border-ink bg-white shadow-[1cqw_1.2cqw_0_0_var(--color-ink)]">
+          {/* status bar — the detail that makes this read as a phone */}
+          <div className="flex shrink-0 items-center justify-between border-b border-line px-[2.4cqw] py-[1.4cqw]">
+            <span className="font-mono text-[1.7cqw] font-semibold text-ink">9:41</span>
+            <span className="h-[1.1cqw] w-[9cqw] rounded-full bg-ink" />
+            <span className="font-mono text-[1.7cqw] text-ink/40">▮▮</span>
           </div>
 
-          <div className="flex flex-1 flex-col items-center justify-center px-[2.2cqw] py-[1.6cqw] text-center">
-            <span className="font-mono text-[2.05cqw] tracking-[0.17em] text-mut-2 uppercase">
-              Salah companion
+          <div className="flex flex-col items-center px-[2.2cqw] pt-[1.8cqw] pb-[2.4cqw] text-center">
+            <span className="font-mono text-[1.9cqw] tracking-[0.2em] text-mut uppercase">
+              Salah
             </span>
-            <p className="mt-[1.6cqw] font-display text-[5.4cqw] leading-[1.06] font-extrabold tracking-[-0.04em] text-ink">
+            <p className="mt-[1.2cqw] font-display text-[6.4cqw] leading-[0.94] font-extrabold tracking-[-0.03em] text-ink">
               Your daily
               <br />
               companion.
             </p>
-            <p className="mt-[2.2cqw] font-display text-[12.5cqw] leading-none font-extrabold tracking-[-0.05em] text-red">
-              05:12
-            </p>
-            <span className="mt-[1.8cqw] font-mono text-[1.95cqw] tracking-[0.16em] text-mut-2 uppercase">
-              Fajr · prayer times
+
+            {/* countdown slab */}
+            <div className="mt-[2.4cqw] w-full rounded-[1.8cqw] border-[0.5cqw] border-ink bg-red py-[1.4cqw] shadow-[0.45cqw_0.55cqw_0_0_var(--color-ink)]">
+              <p className="font-display text-[9.6cqw] leading-none font-extrabold tracking-[-0.04em] text-white">
+                05:12
+              </p>
+            </div>
+
+            <span className="mt-[1.8cqw] font-mono text-[1.9cqw] tracking-[0.16em] text-mut uppercase">
+              Fajr
             </span>
 
-            <div className="mt-[3cqw] grid w-full grid-cols-3 gap-[1.2cqw]">
-              {['Prayer', 'Qibla', 'Quran'].map((t) => (
-                <div key={t} className="border border-line py-[1.2cqw] text-center">
-                  <span className="font-mono text-[1.85cqw] tracking-[0.06em] text-mut uppercase">
-                    {t}
-                  </span>
-                </div>
+            <div className="mt-[2.4cqw] flex w-full items-center justify-center gap-[1.2cqw]">
+              {['Qibla', 'Quran'].map((t) => (
+                <span
+                  key={t}
+                  className="rounded-[6cqw] border-[0.4cqw] border-ink px-[1.8cqw] py-[0.7cqw] font-mono text-[1.75cqw] tracking-[0.08em] text-ink uppercase"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-[2.6cqw] flex w-full items-center justify-around border-t border-line pt-[1.4cqw]">
+              {['Today', 'Qibla', 'Read'].map((t, i) => (
+                <span
+                  key={t}
+                  className={`font-mono text-[1.6cqw] tracking-[0.08em] uppercase ${
+                    i === 0 ? 'text-red' : 'text-mut-2'
+                  }`}
+                >
+                  {t}
+                </span>
               ))}
             </div>
           </div>
-
-          {/* tab bar, so the screen reads as a real app */}
-          <div className="flex shrink-0 items-center justify-around border-t border-line px-[2cqw] pt-[1.6cqw] pb-[2.4cqw]">
-            {['Today', 'Qibla', 'Read'].map((t, i) => (
-              <span
-                key={t}
-                className={`font-mono text-[1.75cqw] tracking-[0.08em] uppercase ${
-                  i === 0 ? 'text-red' : 'text-mut-2'
-                }`}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
         </div>
-      </div>
 
-      {/* spec aside, as in the reference */}
-      <div className="relative flex w-[34cqw] shrink-0 flex-col justify-center pr-[3cqw]">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          className="mb-[2.2cqw] w-[5.4cqw] text-ink"
-          aria-hidden
-        >
-          <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
-          <path d="M10.5 19.4h3" />
-        </svg>
-        <span className="font-mono text-[2.2cqw] leading-[1.7] tracking-[0.1em] text-mut uppercase">
-          Offline first.
-          <br />
-          Privacy always.
+        {/* sticker badges */}
+        <span className="absolute top-[15cqw] right-[2.4cqw] rotate-[9deg] rounded-[1.6cqw] border-[0.55cqw] border-ink bg-ink px-[2.2cqw] py-[1.2cqw] font-mono text-[1.95cqw] font-semibold tracking-[0.12em] text-paper uppercase shadow-[0.5cqw_0.6cqw_0_0_var(--color-red)]">
+          Offline
+        </span>
+        <span className="absolute bottom-[15cqw] left-[2.4cqw] -rotate-[8deg] rounded-[1.6cqw] border-[0.55cqw] border-ink bg-white px-[2.2cqw] py-[1.2cqw] font-mono text-[1.95cqw] font-semibold tracking-[0.12em] text-ink uppercase shadow-[0.5cqw_0.6cqw_0_0_var(--color-ink)]">
+          Private
         </span>
       </div>
     </div>
   );
 }
 
-/** Systems — the stack, dark to the card edges. */
+/** Systems — the dark counterpart: outlined layers, one red slab. */
 function SystemsMock() {
   return (
-    <div className="absolute inset-0 flex flex-col bg-ink text-paper">
-      <span className="block px-[3.6cqw] pt-[3.2cqw] font-mono text-[2.2cqw] tracking-[0.19em] text-paper/45 uppercase">
-        What&apos;s under the hood
-      </span>
+    <div className="absolute inset-0 overflow-hidden bg-ink text-paper">
+      {/* dot grid, a quieter ghost than a giant wordmark */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.09]"
+        style={{
+          backgroundImage: 'radial-gradient(var(--color-paper) 0.6px, transparent 0.6px)',
+          backgroundSize: '2.6cqw 2.6cqw',
+        }}
+      />
 
-      <div className="flex flex-1 flex-col justify-between py-[3.4cqw] pl-[3.6cqw] pr-[3.6cqw]">
+      <div className="relative flex h-full flex-col justify-center gap-[1.5cqw] px-[3.4cqw]">
+        <span className="mb-[0.8cqw] font-mono text-[2.15cqw] font-semibold tracking-[0.2em] text-paper/60 uppercase">
+          Under the hood
+        </span>
+
         <Layer>Your application</Layer>
         <Arrow />
-        <div className="grid grid-cols-3 gap-[1.6cqw]">
+        <div className="grid grid-cols-3 gap-[1.4cqw]">
           <Layer small>Auth</Layer>
           <Layer small>API</Layer>
           <Layer small>Payments</Layer>
         </div>
         <Arrow />
-        <Layer>Secure data layer</Layer>
+        {/* the punchline, in red */}
+        <div className="rounded-[1.8cqw] border-[0.55cqw] border-paper bg-red px-[2cqw] py-[2.2cqw] text-center shadow-[0.6cqw_0.7cqw_0_0_var(--color-paper)]">
+          <span className="font-mono text-[2.35cqw] font-semibold tracking-[0.16em] text-white uppercase">
+            Secure data layer
+          </span>
+        </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-paper/15 px-[3.6cqw] py-[2.4cqw]">
-        <span className="font-mono text-[2.1cqw] tracking-[0.13em] text-paper/35 uppercase">
+      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-paper/15 px-[3.4cqw] py-[1.9cqw]">
+        <span className="font-mono text-[1.95cqw] tracking-[0.13em] text-paper/45 uppercase">
           Postgres · RLS
         </span>
-        <span className="font-mono text-[2.1cqw] tracking-[0.13em] text-paper/35 uppercase">
+        <span className="font-mono text-[1.95cqw] tracking-[0.13em] text-paper/45 uppercase">
           99.9% uptime
         </span>
       </div>
@@ -402,10 +413,10 @@ function SystemsMock() {
 function Layer({ children, small }: { children: React.ReactNode; small?: boolean }) {
   return (
     <div
-      className={`border border-paper/30 text-center font-mono uppercase ${
+      className={`rounded-[1.6cqw] border-[0.5cqw] border-paper/45 text-center font-mono uppercase ${
         small
-          ? 'py-[1.5cqw] text-[2.1cqw] tracking-[0.1em] text-paper/80'
-          : 'py-[2.2cqw] text-[2.4cqw] tracking-[0.16em] text-paper'
+          ? 'py-[1.5cqw] text-[2.05cqw] tracking-[0.1em] text-paper/80'
+          : 'py-[2cqw] text-[2.35cqw] tracking-[0.16em] text-paper'
       }`}
     >
       {children}
@@ -419,12 +430,12 @@ function Arrow() {
       viewBox="0 0 16 16"
       fill="none"
       stroke="var(--color-red)"
-      strokeWidth="2.2"
+      strokeWidth="2.6"
       strokeLinecap="square"
-      className="mx-auto w-[2.6cqw]"
+      className="mx-auto w-[2.4cqw]"
       aria-hidden
     >
-      <path d="M8 3v10M4 9l4 4 4-4" />
+      <path d="M8 2.5v11M3.6 9l4.4 4.5L12.4 9" />
     </svg>
   );
 }
