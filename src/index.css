@@ -30,6 +30,19 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Archivo (variable width + weight axis) — the display face. The reference
+   headline is a condensed grotesque; Archivo's wdth axis lets one file serve
+   both the tight hero and the normal-width section headings. */
+@font-face {
+  font-family: 'ArchivoVar';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* Bengali — needed for the Bangla content blocks. */
 @font-face {
   font-family: 'Anek Bangla';
@@ -81,7 +94,7 @@
 
   /* ---- Type ---- */
   --font-body: 'InterVar', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'InterVar', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'ArchivoVar', 'InterVar', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-bangla: 'Anek Bangla', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
 }
@@ -148,7 +161,8 @@ body {
 .t-display {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.038em;
+  font-stretch: 78%;
+  letter-spacing: -0.012em;
   line-height: 0.94;
   text-wrap: balance;
 }
@@ -157,7 +171,8 @@ body {
 .t-h2 {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  font-stretch: 86%;
+  letter-spacing: -0.02em;
   line-height: 0.98;
   text-wrap: balance;
   font-size: clamp(2.1rem, 4.6vw, 4rem);
@@ -167,7 +182,8 @@ body {
 .t-h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  font-stretch: 92%;
+  letter-spacing: -0.015em;
   line-height: 1.15;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
 }
@@ -525,8 +541,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* The hero's editorial indent: type sits on an inset rail, the product cards
-   run full width beneath it. */
-.hero-indent {
-  padding-left: clamp(2.5rem, 11vw, 10rem);
+/* The hero lede: centred, but never so wide the line breaks read as a slab. */
+.hero-lede {
+  max-width: 62ch;
+  text-wrap: balance;
 }
