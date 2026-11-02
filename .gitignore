@@ -20,11 +20,12 @@ backend/supabase/functions/_shared/secrets.ts
 **/.temp/
 .cache/
 
-# Internal Planning, Roadmap & Setup Documentation
+# Internal Planning, Roadmap, Setup & Design Reference
 planning/
 planning_phase.md
 FUTURE_TASKS.md
 SETUP.md
+Design/
 
 # External Publishing & Drafts
 posts/
