@@ -52,3 +52,10 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Single-file preview temp output
+.preview-build/
+
+# Archives and Agent instructions
+AGENTS.md
+*.zip

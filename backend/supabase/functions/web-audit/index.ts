@@ -36,7 +36,7 @@ const BLACKLISTED_DOMAINS = [
   'whatsapp.com',
 ];
 
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || 'https://rqiynsrdmrjdbyewecjq.supabase.co';
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 const OPENROUTER_API_KEY = Deno.env.get('OPENROUTER_API_KEY') || SECRETS.OPENROUTER_API_KEY;
 const OPENROUTER_MODEL = Deno.env.get('OPENROUTER_MODEL') || SECRETS.OPENROUTER_MODEL;

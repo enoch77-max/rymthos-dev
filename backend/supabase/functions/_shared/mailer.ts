@@ -21,7 +21,7 @@ export interface SendEmailResult {
 export async function sendEmail(payload: SendEmailPayload): Promise<SendEmailResult> {
   const resendApiKey = Deno.env.get('RESEND_API_KEY') || SECRETS.RESEND_API_KEY;
   const gmailUser =
-    Deno.env.get('GMAIL_APP_USER') || SECRETS.GMAIL_APP_USER || 'rymthos.dev@gmail.com';
+    Deno.env.get('GMAIL_APP_USER') || SECRETS.GMAIL_APP_USER || 'contact@rymthos.dev';
   const gmailPass = Deno.env.get('GMAIL_APP_PASSWORD') || SECRETS.GMAIL_APP_PASSWORD;
 
   // 1. Primary: Resend HTTP API

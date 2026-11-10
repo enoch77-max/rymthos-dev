@@ -148,7 +148,7 @@ async function telegram(text) {
 const mail = () =>
   nodemailer.createTransport({
     service: 'gmail',
-    auth: { user: 'rymthos.dev@gmail.com', pass: GMAIL_APP_PASSWORD },
+    auth: { user: process.env.GMAIL_APP_USER || 'contact@rymthos.dev', pass: GMAIL_APP_PASSWORD },
   });
 
 const ackHtml = (
@@ -179,7 +179,7 @@ ${[
   .join('')}
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr><td style="background:#101013;padding:16px 20px"><span style="color:#b8e62e;font-family:monospace;font-size:10px;letter-spacing:2px">THE RYMTHOS GUARANTEE &mdash; </span><span style="color:#f4f4f0;font-size:12px">30 days of free fixes. You own 100% of what we build.</span></td></tr></table>
 </td></tr>
-<tr><td style="padding:18px 28px;color:#999;font-size:12px;line-height:1.6">Md. Billal Hossain &mdash; Founder, Rymthos Dev<br/><a href="mailto:rymthos.dev@gmail.com" style="color:#ff4d1c;text-decoration:none">rymthos.dev@gmail.com</a> &middot; <a href="https://wa.me/8801400788738" style="color:#ff4d1c;text-decoration:none">WhatsApp</a></td></tr>
+<tr><td style="padding:18px 28px;color:#999;font-size:12px;line-height:1.6">Md. Billal Hossain &mdash; Founder, Rymthos Dev<br/><a href="mailto:contact@rymthos.dev" style="color:#ff4d1c;text-decoration:none">contact@rymthos.dev</a> &middot; <a href="https://wa.me/8801400788738" style="color:#ff4d1c;text-decoration:none">WhatsApp</a></td></tr>
 </table></div></body></html>`;
 
 // ---------- tiny in-memory rate limit (per IP, 10 req / 10 min with eviction) ----------
@@ -357,7 +357,7 @@ http
       if (GMAIL_APP_PASSWORD) {
         mail()
           .sendMail({
-            from: '"Rymthos Dev" <rymthos.dev@gmail.com>',
+            from: '"Rymthos Dev" <contact@rymthos.dev>',
             to: lead.email,
             subject:
               lead.kind === 'audit'
@@ -466,7 +466,7 @@ http
         if (GMAIL_APP_PASSWORD) {
           try {
             await mail().sendMail({
-              from: '"Md. Billal Hossain — Rymthos Dev" <rymthos.dev@gmail.com>',
+              from: '"Md. Billal Hossain — Rymthos Dev" <contact@rymthos.dev>',
               to: emailAddr,
               subject:
                 clean(b?.subject, 150) ||

@@ -1,37 +1,40 @@
 # Rymthos Dev
-> Bespoke mobile applications in Android Kotlin and Flutter, full-stack backends, and custom web applications. Engineered from scratch to convert.
+> Web development, Flutter mobile app and AI automation studio. Custom websites from $180, e-commerce from $450, mobile/web app MVPs from $350, AI chatbots and workflow automation from $200. Based in Bangladesh, serving clients worldwide; English, Bengali and Arabic.
 
-Founded by Md. Billal Hossain. Zero bloated templates, zero generic AI-slop, and production-grade security with strict PostgreSQL Row-Level Security.
+Direct studio communication, transparent fixed-scope pricing, 50/50 milestone protection, and full source-code ownership.
 
 ## Documentation & Machine-Readable Resources
 
-- [Home Page Overview](https://rymthos.dev/index.md): Complete summary of Rymthos Dev positioning, services, transparent flat-rate pricing, guarantees, and contact channels.
-- [Services Catalog](https://rymthos.dev/services.md): Full breakdown of all 11 engineering services, starting prices in USD and BDT, tech stacks, deliverables, and available add-ons.
-- [Full Context Document](https://rymthos.dev/llms-full.txt): Comprehensive consolidated text documentation for LLMs requiring total site context.
+- [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
+- [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
+- [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
+- [Content Index](https://rymthos.dev/.well-known/content-index.json): Machine-readable index of service, guide and case-study pages.
+- [RSS Feed](https://rymthos.dev/feed.xml): New service guides and case studies.
+- [Press & Citation Kit](https://rymthos.dev/press-kit.md): Verified studio facts and public project references.
 
-## Core Capabilities & Specializations
+## Core Capabilities
 
-- **Native Android Applications (Priority #1)**: Pure Kotlin, Jetpack Compose, Room database, Coroutines, WorkManager, Material 3 (60fps guaranteed, sub-80ms startup, zero background battery waste, Google Play 14-day closed testing setup).
-- **Cross-Platform Mobile Apps (Priority #2)**: Flutter & Dart, Riverpod, offline-first SQLite cache, Firebase, turnkey App Store & Google Play submission from a single codebase.
-- **Specialized Calculation Engines & Utilities**: Offline mathematical & astronomical calculation engines (e.g. Salah Companion offline prayer & Qibla algorithms with zero analytics tracking).
-- **Client-Side High-Speed Web Tools**: High-utility developer tools with instant browser execution and zero data logging (e.g. 100ToolCrate suite of 100+ utilities).
-- **Cloud Restaurant & Retail POS**: Turnkey waiter web ordering with automatic ESC/POS thermal printer wireless bridges and 5-min self-setup.
-- **Headless E-Commerce**: Next.js, Stripe, bKash, Nagad, courier API integration, sub-second tokenized checkout.
-- **Backend & Cloud Architecture**: Supabase PostgreSQL, strict Row-Level Security (RLS), PgBouncer connection pooling, sub-5ms Redis caching.
-- **Autonomous AI Systems & Agents**: Low-latency phone receptionists (Twilio, Vapi), private enterprise RAG with verified page citations, multimodal vision OCR, and self-hosted n8n workflows.
-- **Security Hardening & Legacy Rescue**: 100% local adversarial red-team audits (Strix CLI), secret leak patching, and zero-downtime migration from legacy WordPress/PHP.
+- **Custom Websites & Landing Pages**: High-converting marketing sites, portfolios, restaurant/booking sites, and corporate hubs ($180–$350 USD).
+- **AI Chatbots & Knowledge Assistants**: Website and WhatsApp AI assistants trained on business docs and FAQs ($200+ USD).
+- **AI Workflows & Content Automation**: Automated lead triage, CRM/Sheets sync, PDF/invoice extraction, and AI catalog copywriting ($250+ USD).
+- **AI Voice & Booking Receptionists**: 24/7 inbound voice assistants with live calendar booking ($350+ USD).
+- **E-Commerce & POS**: Storefronts with Stripe/PayPal and bKash/Nagad checkout ($450+ USD).
+- **Mobile & Web App MVPs**: Flutter mobile apps and React/Supabase web apps ($350–$800+ USD).
 
-## Pricing Overview
+## Service Pages, Cost Guides & Case Studies
 
-- **Starter Plan**: $179 USD / ৳19,990 BDT (Portfolio / Landing Page, 7-10 days)
-- **Business Plan**: $449 USD / ৳49,990 BDT (Company site, CMS, SEO, leads integration, 14-18 days)
-- **Scale Plan**: $999 USD / ৳109,990 BDT (Full-Stack Web App, SaaS, or Mobile App, 21-30 days)
-- **E-Commerce Engine**: $749 USD / ৳79,990 BDT (Full online store with payment rails & admin panel)
+- [Custom Website Development from $180 | Rymthos Dev](https://rymthos.dev/services/website-development) — Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180. [Markdown](https://rymthos.dev/services/website-development.md)
+- [Flutter App Development for Android & iOS | Rymthos Dev](https://rymthos.dev/services/flutter-app-development) — Flutter app development for Android and iOS from one codebase. Offline-first MVPs, authentication, API integration and store-submission guidance from $350. [Markdown](https://rymthos.dev/services/flutter-app-development.md)
+- [AI Chatbot & Workflow Automation Services | Rymthos Dev](https://rymthos.dev/services/ai-automation) — Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup. [Markdown](https://rymthos.dev/services/ai-automation.md)
+- [E-Commerce Website Development from $450 | Rymthos Dev](https://rymthos.dev/services/ecommerce-development) — Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450. [Markdown](https://rymthos.dev/services/ecommerce-development.md)
+- [Flutter App Development Cost in 2026: Pricing Guide | Rymthos Dev](https://rymthos.dev/guides/flutter-app-cost) — A practical Flutter app cost guide: MVP and dual-platform starting prices, the features that change cost, provider fees and how to reduce your first-release budget. [Markdown](https://rymthos.dev/guides/flutter-app-cost.md)
+- [Website Development Cost: Packages, Hosting & Add-Ons | Rymthos Dev](https://rymthos.dev/guides/website-cost) — Understand website development cost: package prices, hosting terms, optional add-ons and the scope decisions that change your quote. Transparent USD and BDT examples. [Markdown](https://rymthos.dev/guides/website-cost.md)
+- [100ToolCrate Case Study: 100+ Browser Tools | Rymthos Dev](https://rymthos.dev/work/100toolcrate) — How 100ToolCrate delivers more than 100 free developer, designer and student utilities in the browser, with no signup and no file upload requirement. [Markdown](https://rymthos.dev/work/100toolcrate.md)
+- [Salah Companion Flutter Case Study | Rymthos Dev](https://rymthos.dev/work/salah-companion) — A technical case study of Salah Companion: offline prayer times, Qibla compass, Tasbih counter and Android widgets built with Flutter, with publicly inspectable source. [Markdown](https://rymthos.dev/work/salah-companion.md)
 
 ## Contact Information
 
 - **Founder**: Md. Billal Hossain
-- **Email**: rymthos.dev@gmail.com
-- **Primary WhatsApp (Bangladesh)**: +880 1400 788 738
-- **Phone / WhatsApp (Direct Call / Saudi Arabia)**: +966 57 187 6846
+- **Email**: contact@rymthos.dev
+- **WhatsApp**: +880 1400 788 738 / +966 57 187 6846
 - **Website**: https://rymthos.dev

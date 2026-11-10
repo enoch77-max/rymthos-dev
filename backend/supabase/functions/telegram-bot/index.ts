@@ -5,13 +5,13 @@ import { generateTesterEmailHtml } from '../_shared/tester-email-template.ts';
 import { sendEmail } from '../_shared/mailer.ts';
 
 const TELEGRAM_BOT_TOKEN = SECRETS.TELEGRAM_BOT_TOKEN;
-const FOUNDER_CHAT_ID = String(SECRETS.TELEGRAM_CHAT_ID || '1352655812');
+const FOUNDER_CHAT_ID = String(SECRETS.TELEGRAM_CHAT_ID || '');
 const OPENROUTER_API_KEY = SECRETS.OPENROUTER_API_KEY;
 const OPENROUTER_MODEL = SECRETS.OPENROUTER_MODEL || 'deepseek/deepseek-v4-flash-0731';
 const PRO_MODEL = 'deepseek/deepseek-v4-pro-0813';
 const VISION_EXP_MODEL = 'deepseek/deepseek-v4-flash-vision-exp';
 
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || 'https://rqiynsrdmrjdbyewecjq.supabase.co';
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 
 interface ChatTurn {
@@ -427,7 +427,7 @@ async function handleStatus(chatId: number | string) {
     '• <b>Pentest & Vision Model:</b> ' +
     VISION_EXP_MODEL +
     '\n' +
-    '• <b>Database:</b> Connected to Supabase rqiynsrdmrjdbyewecjq\n' +
+    '• <b>Database:</b> Connected to Supabase\n' +
     '• <b>Time:</b> ' +
     timeStr +
     '\n\n' +

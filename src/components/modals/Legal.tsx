@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
+import { useBodyScrollLock, useFocusTrap } from '../../hooks';
 import type { LegalDoc } from '../../types';
 
 interface Section {
@@ -27,7 +29,7 @@ const TERMS: Section[] = [
   {
     t: '3. Payments',
     bullets: [
-      'Standard terms: 50% to begin, 50% at launch. Larger projects may use milestones instead.',
+      'Standard terms: 50% to begin, 50% after preview approval and before final handover. Larger projects may use milestones instead.',
       'Deposits are non-refundable once work has started, because that time is reserved for you.',
       'Care plans are billed monthly (or yearly) in advance. Unpaid invoices suspend service after 7 days\u2019 notice; we never delete your data for non-payment.',
       'Add-on features and On-Demand work are invoiced per their quoted price \u2014 no hidden line items.',
@@ -39,7 +41,7 @@ const TERMS: Section[] = [
       'Care plans keep your existing product healthy. They are not a bucket of free development.',
     ],
     bullets: [
-      'Essential & Growth cover monitoring, backups, security patches, domain/hosting management, and bug fixes for what we built.',
+      'Shield & Growth cover monitoring, backups, security patches, domain/hosting management, and bug fixes for what we built.',
       'Growth adds up to 2 hours/month of small changes (text, images, settings). Unused hours don\u2019t roll over.',
       'New features, redesigns, big version upgrades, and product management are On-Demand work \u2014 scoped and priced before any work begins.',
       'Fixing damage caused by third parties (another developer\u2019s edits, a hacked password you shared) is On-Demand work.',
@@ -146,7 +148,7 @@ const PRIVACY: Section[] = [
   {
     t: '6. Your rights',
     p: [
-      'Ask us anytime what data we hold about you, correct it, or have it deleted (we keep invoices for the period tax law requires). Email rymthos.dev@gmail.com and we\u2019ll handle it within 30 days.',
+      'Ask us anytime what data we hold about you, correct it, or have it deleted (we keep invoices for the period tax law requires). Email contact@rymthos.dev and we\u2019ll handle it within 30 days.',
     ],
   },
   {
@@ -158,7 +160,7 @@ const PRIVACY: Section[] = [
   {
     t: '8. Changes & contact',
     p: [
-      'If this policy changes materially, we\u2019ll tell you. Questions: rymthos.dev@gmail.com or WhatsApp +880 1400 788 738.',
+      'If this policy changes materially, we\u2019ll tell you. Questions: contact@rymthos.dev or WhatsApp +880 1400 788 738.',
     ],
   },
 ];
@@ -168,8 +170,20 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
   const title = doc === 'terms' ? 'Terms & Conditions' : 'Privacy Policy';
   const Icon = doc === 'terms' ? FileText : ShieldCheck;
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(true, dialogRef);
+  useBodyScrollLock(true);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-[85] overflow-y-auto bg-paper text-ink">
+    <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[200] overflow-y-auto bg-paper text-ink outline-none" data-lenis-prevent>
       <div className="sticky top-0 z-10 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5 lg:px-8">
           <button
@@ -234,10 +248,10 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
             saves everyone a headache later.
           </p>
           <a
-            href="mailto:rymthos.dev@gmail.com"
+            href="mailto:contact@rymthos.dev"
             className="mt-3 inline-block text-sm font-semibold text-white transition-colors hover:text-red"
           >
-            rymthos.dev@gmail.com →
+            contact@rymthos.dev →
           </a>
         </div>
       </div>

@@ -113,7 +113,7 @@ export const OPENAPI_SPEC_MAIN = {
     version: '1.0.0',
     contact: {
       name: 'Md. Billal Hossain',
-      email: 'rymthos.dev@gmail.com',
+      email: 'contact@rymthos.dev',
       url: 'https://rymthos.dev',
     },
   },
@@ -123,7 +123,7 @@ export const OPENAPI_SPEC_MAIN = {
       description: 'Production Edge Gateway',
     },
     {
-      url: 'https://rqiynsrdmrjdbyewecjq.supabase.co/functions/v1',
+      url: 'https://your-project-ref.supabase.co/functions/v1',
       description: 'Direct Supabase Edge Runtime',
     },
   ],
@@ -296,7 +296,7 @@ export const OPENAPI_SPEC_LEAD = {
   },
   servers: [
     { url: 'https://rymthos.dev/api/lead-pipeline' },
-    { url: 'https://rqiynsrdmrjdbyewecjq.supabase.co/functions/v1/lead-pipeline' },
+    { url: 'https://your-project-ref.supabase.co/functions/v1/lead-pipeline' },
   ],
   paths: {
     '/': {
@@ -328,7 +328,7 @@ export const OPENAPI_SPEC_AUDIT = {
   },
   servers: [
     { url: 'https://rymthos.dev/api/web-audit' },
-    { url: 'https://rqiynsrdmrjdbyewecjq.supabase.co/functions/v1/web-audit' },
+    { url: 'https://your-project-ref.supabase.co/functions/v1/web-audit' },
   ],
   paths: {
     '/': {
@@ -401,7 +401,7 @@ Welcome to the automated discovery and developer documentation for **Rymthos Dev
 
 ## Contact & Founder
 - **Founder**: Md. Billal Hossain
-- **Email**: rymthos.dev@gmail.com
+- **Email**: contact@rymthos.dev
 - **WhatsApp**: +880 1400 788 738
 - **Website**: https://rymthos.dev
 `;
@@ -470,7 +470,7 @@ Content-Type: application/json
 }</code></pre>
 
     <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border);" />
-    <p style="font-size: 0.9em; opacity: 0.8;">Founded by <strong>Md. Billal Hossain</strong>. Questions? Email <a href="mailto:rymthos.dev@gmail.com">rymthos.dev@gmail.com</a> or visit <a href="https://rymthos.dev">rymthos.dev</a>.</p>
+    <p style="font-size: 0.9em; opacity: 0.8;">Founded by <strong>Md. Billal Hossain</strong>. Questions? Email <a href="mailto:contact@rymthos.dev">contact@rymthos.dev</a> or visit <a href="https://rymthos.dev">rymthos.dev</a>.</p>
   </div>
 </body>
 </html>

@@ -9,9 +9,16 @@ on:
 jobs:
   ping-database:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_PROJECT_REF: ${{ secrets.VITE_SUPABASE_PROJECT_REF }}
+      SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
     steps:
       - name: Send keep-alive query to Supabase Database
         run: |
-          curl -f -s -X GET "https://rqiynsrdmrjdbyewecjq.supabase.co/rest/v1/app_release_tracks?select=id&limit=1" \
-            -H "apikey: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxaXluc3JkbXJqZGJ5ZXdlY2pxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2ODYyNDgsImV4cCI6MjEwNDI2MjI0OH0.ML6cMD39_uVVRdQbVrB7iWpYOU3keKwwJo3Vt_MdmDw' }}" \
-            -H "Authorization: Bearer ${{ secrets.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxaXluc3JkbXJqZGJ5ZXdlY2pxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2ODYyNDgsImV4cCI6MjEwNDI2MjI0OH0.ML6cMD39_uVVRdQbVrB7iWpYOU3keKwwJo3Vt_MdmDw' }}"
+          if [ -z "$SUPABASE_PROJECT_REF" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Skipping: VITE_SUPABASE_PROJECT_REF / VITE_SUPABASE_ANON_KEY secrets are not configured."
+            exit 0
+          fi
+          curl -f -s -X GET "https://${SUPABASE_PROJECT_REF}.supabase.co/rest/v1/app_release_tracks?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}"

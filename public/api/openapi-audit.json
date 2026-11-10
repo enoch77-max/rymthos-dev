@@ -10,7 +10,7 @@
       "url": "https://rymthos.dev/api/web-audit"
     },
     {
-      "url": "https://rqiynsrdmrjdbyewecjq.supabase.co/functions/v1/web-audit"
+      "url": "https://your-project-ref.supabase.co/functions/v1/web-audit"
     }
   ],
   "paths": {

@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://rqiynsrdmrjdbyewecjq.supabase.co/functions/v1",
+      "url": "https://your-project-ref.supabase.co/functions/v1",
       "description": "Production Supabase Edge Functions"
     }
   ],

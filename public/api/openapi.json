@@ -6,7 +6,7 @@
     "version": "1.0.0",
     "contact": {
       "name": "Md. Billal Hossain",
-      "email": "rymthos.dev@gmail.com",
+      "email": "contact@rymthos.dev",
       "url": "https://rymthos.dev"
     }
   },
@@ -16,7 +16,7 @@
       "description": "Production Edge Gateway"
     },
     {
-      "url": "https://rqiynsrdmrjdbyewecjq.supabase.co/functions/v1",
+      "url": "https://your-project-ref.supabase.co/functions/v1",
       "description": "Direct Supabase Edge Runtime"
     }
   ],

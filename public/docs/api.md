@@ -48,6 +48,6 @@ Welcome to the automated discovery and developer documentation for **Rymthos Dev
 
 ## Contact & Founder
 - **Founder**: Md. Billal Hossain
-- **Email**: rymthos.dev@gmail.com
+- **Email**: contact@rymthos.dev
 - **WhatsApp**: +880 1400 788 738
 - **Website**: https://rymthos.dev

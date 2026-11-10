@@ -3,8 +3,13 @@
 
 import https from 'https';
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://rqiynsrdmrjdbyewecjq.supabase.co';
-const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxaXluc3JkbXJqZGJ5ZXdlY2pxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2ODYyNDgsImV4cCI6MjEwNDI2MjI0OH0.ML6cMD39_uVVRdQbVrB7iWpYOU3keKwwJo3Vt_MdmDw';
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL || '';
+const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || '';
+
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.log('Skipping database ping: VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY not configured.');
+  process.exit(0);
+}
 
 const targetUrl = new URL('/rest/v1/app_release_tracks?select=id&limit=1', SUPABASE_URL);
 
