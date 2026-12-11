@@ -1,170 +1,182 @@
-import type { Currency } from '../../types';
-import { Tile, type DoodleName, type Tone } from '../ui/Doodle';
+import { useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import Count from '../ui/Count';
+import Magnetic from '../ui/Magnetic';
+import { Device } from '../lab/Device';
+import Roam from '../lab/Roam';
+import Orbit from '../lab/Orbit';
+import Sona from '../lab/Sona';
+import '../lab/playground.css';
 
-const Arrow = ({ down = false }: { down?: boolean }) => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-    {down ? <path d="M8 2v11M4 9l4 4 4-4" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
-  </svg>
-);
+const d = (v: string) => ({ '--d': v }) as CSSProperties;
 
-const Spark = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-    <path d="M12 0c.5 6.2 5.3 11 11.5 11.5C17.3 12 12.5 16.8 12 23c-.5-6.2-5.3-11-11.5-11.5C6.7 11 11.5 6.2 12 0z" />
-  </svg>
-);
+type AppId = 'roam' | 'orbit' | 'sona';
 
-export default function Hero({
-  currency = 'USD',
-  onNavigate,
-}: {
-  currency?: Currency;
-  onNavigate?: (anchor: string) => void;
-}) {
-  const go = (anchor: string) => {
-    if (onNavigate) onNavigate(anchor);
-    else document.querySelector(anchor)?.scrollIntoView({ behavior: 'smooth' });
+const APPS: { id: AppId; name: string; category: string; line: string }[] = [
+  { id: 'roam', name: 'Roam', category: 'Travel', line: 'A photographic trail guide with a working map.' },
+  { id: 'orbit', name: 'Orbit', category: 'Finance', line: 'A calmer wallet: send, track, freeze a card.' },
+  { id: 'sona', name: 'Sona', category: 'Music', line: 'An ambient player with its own soundtrack.' },
+];
+
+export default function Hero({ onStart }: { onStart?: () => void }) {
+  const [app, setApp] = useState<AppId>('roam');
+  const index = APPS.findIndex((item) => item.id === app);
+  const active = APPS[index] ?? APPS[0];
+
+  const cycle = (step: number) => setApp(APPS[(index + step + APPS.length) % APPS.length].id);
+  const onTabKeys = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    cycle(event.key === 'ArrowRight' ? 1 : -1);
+    (event.currentTarget.querySelectorAll('button')[index] as HTMLButtonElement | undefined)?.focus();
   };
 
   return (
-    <section id="home" className="hero">
-      <div className="hero-aurora" aria-hidden><span /><span /><span /></div>
-      <div className="hero-grid" aria-hidden />
-      <div className="hero-ghost" aria-hidden>
-        <span className="parallax-slow">$BUILD</span>
-        <span className="parallax-fast">$SHIP</span>
-        <Spark className="hero-spark hero-spark--one" />
-        <Spark className="hero-spark hero-spark--two" />
+    <section id="home" className="hero hero--studio">
+      <div className="hero__bg" aria-hidden>
+        <span className="hero__glow hero__glow--a" />
+        <span className="hero__glow hero__glow--b" />
+        <span className="hero__grid" />
       </div>
 
-      <div className="shell hero__inner">
-        <div className="hero__eyebrow rise">
-          <span className="status-dot" aria-hidden />
-          Independent product &amp; AI studio
-          <span className="hero__location">Bangladesh · Worldwide</span>
-        </div>
+      <div className="shell">
+        <div className="hero__inner hero__inner--split">
+          <div className="hero__copy">
+            <p className="hero__status rise">
+              <span className="live-dot" aria-hidden />
+              Open for new projects
+              <i className="l-sep" aria-hidden />
+              <span className="l-sub">Replies within one business day</span>
+            </p>
 
-        <div className="hero__copy">
-          <span className="pill pill-red rise" style={{ '--d': '.05s' } as React.CSSProperties}>
-            Open for projects
-          </span>
-          {/* The visible headline is the brand line; the H1 carries the search
-              intent (what we do, for whom) and stays readable to crawlers and
-              assistive tech. Visually identical to before. */}
-          <h1 className="hero__h1">
-            <span className="sr-only">Web development, mobile apps and AI automation studio — Rymthos Dev</span>
-            <span className="t-display hero__title" aria-hidden="true">
-              <SplitLine text="Rymthos." delay={0.08} />
-              <SplitLine text="Built to work." delay={0.34} className="text-red" />
-            </span>
-          </h1>
-          <p className="hero__lede rise" style={{ '--d': '.24s' } as React.CSSProperties}>
-            Custom website design, Flutter mobile apps and AI automation — with <b className="hl hl--yellow">fixed prices</b> and <b className="hl hl--mint">full code ownership</b>.
-          </p>
-          <div className="hero__actions rise" style={{ '--d': '.32s' } as React.CSSProperties}>
-            <button type="button" onClick={() => go('#offers')} className="btn-primary">
-              Explore website offers <span className="btn-primary__arrow"><Arrow /></span>
-            </button>
-            <button type="button" onClick={() => go('#work')} className="text-link">
-              See real products <Arrow down />
-            </button>
+            <h1 className="hero__h1">
+              <span className="sr-only">
+                Web development, mobile apps and AI automation studio — Rymthos Dev
+              </span>
+              <span className="hero__title" aria-hidden="true">
+                <span className="mask-line">
+                  <span style={d('.06s')}>
+                    Interfaces people <em>trust,</em>
+                  </span>
+                </span>
+                <span className="mask-line">
+                  <span style={d('.2s')}>engineered to scale.</span>
+                </span>
+              </span>
+            </h1>
+
+            <p className="lede hero__lede rise" style={d('.5s')}>
+              Rymthos is an independent studio designing websites, Flutter apps and practical AI
+              workflows — with a <b>written scope</b>, a live preview before the balance, and{' '}
+              <b>full code ownership</b>.
+            </p>
+
+            <div className="hero__actions rise" style={d('.62s')}>
+              <Magnetic>
+                <button type="button" className="btn btn-primary" onClick={onStart}>
+                  Start a project <ArrowRight size={17} aria-hidden />
+                </button>
+              </Magnetic>
+              <Magnetic strength={0.18}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() =>
+                    document
+                      .getElementById('app-demos')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                  }
+                >
+                  Explore the app demos <ArrowDown size={16} aria-hidden />
+                </button>
+              </Magnetic>
+            </div>
+
+            <p className="hero__note rise" style={d('.72s')}>
+              Written quote within 24 hours · 50% due only after you approve the preview
+            </p>
           </div>
-          <ul className="hero__meta rise" style={{ '--d': '.38s' } as React.CSSProperties} aria-label="How projects run">
-            {([['Fixed scope', 'doc', 'blue'], ['Preview first', 'eye', 'mint'], ['24h reply', 'clock', 'coral']] as [string, DoodleName, Tone][]).map(([label, icon, tone]) => (
-              <li key={label}><Tile name={icon} tone={tone} size={24} /><span>{label}</span></li>
-            ))}
-          </ul>
-        </div>
 
-        <div className="hero-showcase" aria-label="Product capabilities">
-          <ProductCard label="Web platform" tilt="-1.2deg" onClick={() => go('#work')}>
-            <div className="mini-site mini-site--red">
-              <div className="mini-site__brand"><span className="mini-site__logo">100</span><strong>100ToolCrate</strong><span>LIVE</span></div>
-              <p>One useful tool. Right when you need it.</p>
-              <div className="mini-site__tools">
-                {['JSON', 'Image', 'QR', 'Calc'].map((tool, i) => <span key={tool} className={i === 0 ? 'is-selected' : ''}>{tool}</span>)}
+          <section
+            id="app-demos"
+            className="hero-app rise"
+            style={d('.5s')}
+            aria-label="Interactive mobile app demos"
+          >
+            <div className="hero-app__head">
+              <span className="hero-app__eyebrow">
+                <span className="live-dot" aria-hidden />
+                App demos · live prototypes
+              </span>
+              <span className="hero-app__count">03 apps</span>
+            </div>
+
+            <div className="hero-app__stage">
+              <div className="hero-app__halo" aria-hidden />
+              <div className="hero-app__device" key={app}>
+                <Device app={app}>
+                  {app === 'roam' ? (
+                    <Roam />
+                  ) : app === 'orbit' ? (
+                    <Orbit />
+                  ) : (
+                    <Sona visible={app === 'sona'} />
+                  )}
+                </Device>
               </div>
-              <div className="mini-site__search">Search 100+ browser tools <span>↗</span></div>
             </div>
-          </ProductCard>
 
-          <ProductCard label="Mobile app" tilt="1.1deg" onClick={() => go('#work')}>
-            <div className="mini-phone">
-              <div className="mini-phone__top"><span>9:41</span><span>Salah Companion</span><span className="mini-phone__live">LIVE</span></div>
-              <div className="mini-phone__hero"><span>Next prayer</span><strong>05:12</strong><small>Fajr · Dhaka</small></div>
-              <div className="mini-phone__rows">
-                {[['Dhuhr', '12:04'], ['Asr', '15:20'], ['Maghrib', '17:46']].map(([name, time], i) => (
-                  <div key={name}><span><i className={i === 0 ? 'is-next' : ''} />{name}</span><strong>{time}</strong></div>
-                ))}
-              </div>
-              <div className="mini-phone__footer">Offline first · No trackers</div>
-            </div>
-          </ProductCard>
-
-          <ProductCard label="AI automation" tilt="-.8deg" onClick={() => go('#ai-studio')}>
-            <div className="mini-ai">
-              <div className="mini-ai__head"><strong>AI workflow</strong><span>{currency === 'USD' ? 'FROM $200' : 'FROM ৳23,000'}</span></div>
-              <div className="mini-ai__flow">
-                <div><span>01</span><strong>New enquiry</strong><small>Website / WhatsApp</small></div>
-                <i aria-hidden />
-                <div className="is-active"><span>02</span><strong>AI assistant</strong><small>Answer + qualify</small></div>
-                <i aria-hidden />
-                <div><span>03</span><strong>Your phone</strong><small>Summary + handoff</small></div>
-              </div>
-              <div className="mini-ai__message"><span className="status-dot" />Lead captured · Human in control</div>
-            </div>
-          </ProductCard>
-        </div>
-        <p className="hero__swipe">Swipe <Arrow /></p>
-
-        <dl className="hero-stats" data-reveal>
-          {([
-            ['5–14 days', 'First release', 'clock', 'blue'],
-            ['50 / 50', 'Payment split', 'wallet', 'yellow'],
-            ['100%', 'Ownership', 'key', 'mint'],
-            ['30 days', 'Free fixes', 'shield', 'coral'],
-          ] as [string, string, DoodleName, Tone][]).map(([value, label, icon, tone]) => (
-            <div className="stat" key={label}>
-              <Tile name={icon} tone={tone} size={40} />
-              <div><dd>{value}</dd><dt>{label}</dt></div>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <div className="tech-line" aria-label="Tools and platforms">
-        <div className="marquee">
-          {[0, 1].map((copy) => (
-            <div className="marquee__track" key={copy} aria-hidden={copy === 1}>
-              {['React', 'Next.js', 'Flutter', 'OpenAI', 'Claude', 'n8n', 'Supabase', 'Stripe', 'bKash'].map((tech) => (
-                <span key={tech}><Spark className="tech-line__spark" />{tech}</span>
+            <div
+              className="hero-app__tabs"
+              role="group"
+              aria-label="Preview a mobile app concept"
+              onKeyDown={onTabKeys}
+            >
+              {APPS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={app === item.id}
+                  onClick={() => setApp(item.id)}
+                >
+                  <span>{item.category}</span>
+                  {item.name}
+                </button>
               ))}
             </div>
-          ))}
+
+            <div className="hero-app__foot">
+              <p aria-live="polite">{active.line}</p>
+              <button type="button" className="hero-app__link" onClick={() => cycle(1)}>
+                Next app <ArrowRight size={14} aria-hidden />
+              </button>
+            </div>
+          </section>
         </div>
+
+        <dl className="facts">
+          <div className="fact">
+            <dd>5–14</dd>
+            <dt>days to a first working release</dt>
+          </div>
+          <div className="fact">
+            <dd>50/50</dd>
+            <dt>pay half only after the preview is approved</dt>
+          </div>
+          <div className="fact">
+            <dd>
+              <Count to={100} suffix="%" />
+            </dd>
+            <dt>code and account ownership, handed over</dt>
+          </div>
+          <div className="fact">
+            <dd>
+              <Count to={30} />
+            </dd>
+            <dt>days of free fixes after launch</dt>
+          </div>
+        </dl>
       </div>
     </section>
-  );
-}
-
-function ProductCard({ children, label, tilt, onClick }: { children: React.ReactNode; label: string; tilt: string; onClick: () => void }) {
-  return (
-    <button type="button" className="product-card rise" data-tilt onClick={onClick} style={{ '--tilt': tilt } as React.CSSProperties}>
-      <span className="product-card__label">{label}<span>Explore <Arrow /></span></span>
-      <span className="product-card__body">{children}</span>
-    </button>
-  );
-}
-
-function SplitLine({ text, delay, className = '' }: { text: string; delay: number; className?: string }) {
-  let index = 0;
-  return (
-    <span className={`block ${className}`} aria-hidden style={{ '--d': `${delay}s` } as React.CSSProperties}>
-      {text.split(' ').map((word, wi, words) => (
-        <span className="inline-block whitespace-nowrap" key={`${wi}-${word}`}>
-          {Array.from(word).map((char, ci) => <span className="split-char" style={{ '--ci': index++ } as React.CSSProperties} key={`${wi}-${ci}`}>{char}</span>)}
-          {wi < words.length - 1 ? '\u00a0' : null}
-        </span>
-      ))}
-    </span>
   );
 }

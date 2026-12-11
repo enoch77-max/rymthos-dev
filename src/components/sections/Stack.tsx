@@ -1,39 +1,43 @@
-import SectionHead from '../ui/SectionHead';
-import SectionTitle from '../ui/SectionTitle';
-import { Tile } from '../ui/Doodle';
 import BrandLogo from '../ui/BrandLogo';
 import { STACK_GROUPS } from '../../data/stack';
 
-/**
- * STACK — what we work with, grouped the way clients think.
- * Real brand glyphs earn instant recognition; group labels carry the promise.
- */
 export default function Stack() {
   return (
-    <section id="stack" className="sec stack-section">
+    <section id="stack" className="sec stack">
       <div className="shell">
-        <SectionHead index="06" label="The stack" aside="Battle-tested. Never experimental." />
-        <SectionTitle
-          className="section-intro"
-          lead="The right tool for your project."
-          accent="Not the trendy one."
-          lede="Every product is built on proven, production-grade technology — chosen for your use case, owned by you."
-        />
+        <div className="sec-head" data-reveal>
+          <span className="sec-head__left">03 / The stack</span>
+          <span className="sec-head__right">Production-grade · chosen per project</span>
+        </div>
+        <div className="head--work" data-reveal>
+          <h2 className="t-h2">The right tool for your product — not the trendy one.</h2>
+          <p className="lede" style={{ maxWidth: '44ch' }}>
+            Brand glyphs are self-hosted and locally recognisable to the people reading them.
+            Groups mirror how non-technical clients think.
+          </p>
+        </div>
 
-        <div className="stack-grid" data-reveal>
-          {STACK_GROUPS.map((group) => (
-            <article key={group.id} className={`stack-card tone-${group.tone}`}>
+        <div className="stack__grid">
+          {STACK_GROUPS.map((group, n) => (
+            <article
+              key={group.id}
+              className="stk"
+              data-reveal
+              style={{ '--d': `${(n % 3) * 0.07}s` } as React.CSSProperties}
+            >
               <header>
-                <Tile name={group.icon} tone={group.tone} size={40} />
-                <div>
-                  <h3>{group.label}</h3>
-                  <p>{group.line}</p>
-                </div>
+                <h3>
+                  <b style={{ color: 'var(--color-mut-2)', fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: '0.9em', marginRight: 8 }}>
+                    {String(n + 1).padStart(2, '0')}
+                  </b>
+                  {group.label}
+                </h3>
+                <p>{group.line}</p>
               </header>
               <ul>
                 {group.items.map((item) => (
                   <li key={item}>
-                    <BrandLogo name={item} size={17} />
+                    <BrandLogo name={item} size={16} />
                     <span>{item}</span>
                   </li>
                 ))}

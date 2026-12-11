@@ -1,29 +1,41 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Currency } from '../../types';
 import { useBodyScrollLock, useFocusTrap } from '../../hooks';
-import { Tile, type DoodleName, type Tone } from '../ui/Doodle';
 
-const links: { label: string; href: string; icon: DoodleName; tone: Tone }[] = [
-  { label: 'Work', href: '#work', icon: 'layers', tone: 'blue' },
-  { label: 'Offers', href: '#offers', icon: 'tag', tone: 'yellow' },
-  { label: 'AI studio', href: '#ai-studio', icon: 'ai', tone: 'lilac' },
-  { label: 'Process', href: '#approach', icon: 'rocket', tone: 'coral' },
-  { label: 'Pricing', href: '#pricing', icon: 'coin', tone: 'mint' },
-  { label: 'Stack', href: '#stack', icon: 'layers', tone: 'green' },
-  { label: 'About', href: '#about', icon: 'user', tone: 'green' },
+const links = [
+  { label: 'App demos', href: '#app-demos' },
+  { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Craft', href: '#craft' },
+  { label: 'Process', href: '#process' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'About', href: '#studio' },
 ];
 
-const Arrow = () => (
-  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-    <path d="M4 12L12 4M12 4H5.5M12 4v6.5" />
-  </svg>
-);
+function CurrencySwitch({
+  currency,
+  onChange,
+}: {
+  currency: Currency;
+  onChange: (c: Currency) => void;
+}) {
+  return (
+    <div className="currency-switch" role="group" aria-label="Currency">
+      {(['USD', 'BDT'] as const).map((c) => (
+        <button key={c} type="button" aria-pressed={currency === c} onClick={() => onChange(c)}>
+          {c}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Navbar({
   currency = 'USD',
   onToggleCurrency,
   onOpenCalc,
-  onNavigateServices,
   onNavigateHome,
   isServicesPage = false,
 }: {
@@ -48,18 +60,22 @@ export default function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Highlight the section being read; sections without a link clear it.
   useEffect(() => {
-    // Only observe sections that have a nav link; otherwise FAQ/contact would
-    // "win" the intersection race and clear the highlight for no visible reason.
     const ids = new Set(links.map((l) => l.href.slice(1)));
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]')).filter((s) => ids.has(s.id));
-    if (!sections.length) return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+    if (!sections.length) {
+      setActive('');
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id);
+        if (visible?.target.id) {
+          setActive(ids.has(visible.target.id) ? visible.target.id : '');
+        }
       },
       { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.1, 0.4] }
     );
@@ -80,9 +96,14 @@ export default function Navbar({
     else document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const start = () => {
+    setOpen(false);
+    onOpenCalc?.();
+  };
+
   return (
     <>
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
         <div className="shell site-header__inner">
           <a
             href="#home"
@@ -94,8 +115,12 @@ export default function Navbar({
             className="brand"
             aria-label="Rymthos Dev — home"
           >
-            <span className="brand__mark" aria-hidden>R</span>
-            <span>RYMTHOS<span className="brand__dev">DEV</span></span>
+            <span className="brand__mark" aria-hidden>
+              R
+            </span>
+            <span>
+              Rymthos<span className="brand__dev">Dev</span>
+            </span>
           </a>
 
           <nav className="site-nav" aria-label="Primary">
@@ -116,66 +141,54 @@ export default function Navbar({
           </nav>
 
           <div className="site-header__actions">
-            {onToggleCurrency && (
-              <div className="currency-switch" aria-label="Currency">
-                {(['USD', 'BDT'] as const).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-pressed={currency === c}
-                    onClick={() => onToggleCurrency(c)}
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={() => onOpenCalc?.()}
-              className="header-cta"
-            >
-              Start a project <Arrow />
+            {onToggleCurrency && <CurrencySwitch currency={currency} onChange={onToggleCurrency} />}
+            <button type="button" className="btn btn--sm header-cta btn-primary" onClick={start}>
+              Start a project <ArrowUpRight size={14} aria-hidden />
             </button>
             <button
               type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
+              className="menu-btn"
+              aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className="menu-button"
+              onClick={() => setOpen((v) => !v)}
             >
-              <span /><span />
+              <span />
+              <span />
             </button>
           </div>
         </div>
       </header>
 
       {open && (
-        <div ref={sheetRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Site navigation" className="mobile-sheet outline-none">
-          <div className="shell mobile-sheet__top">
-            <span className="brand"><span className="brand__mark" aria-hidden>R</span>RYMTHOS</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="menu-button">
-              <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden><path d="M3 3l10 10M13 3L3 13" /></svg>
-            </button>
-          </div>
-          <nav className="shell mobile-sheet__nav" aria-label="Mobile">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); go(l.href); }}>
-                <Tile name={l.icon} tone={l.tone} size={38} />
-                <span>{l.label}</span>
+        <div
+          ref={sheetRef}
+          className="mobile-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          tabIndex={-1}
+        >
+          <nav aria-label="Mobile">
+            {links.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                style={{ '--i': i } as CSSProperties}
+                onClick={(e) => {
+                  e.preventDefault();
+                  go(l.href);
+                }}
+              >
+                {l.label}
+                <small>{String(i + 1).padStart(2, '0')}</small>
               </a>
             ))}
-            <a href="/services" onClick={(e) => { e.preventDefault(); setOpen(false); onNavigateServices?.(); }}>
-              <Tile name="menu" tone="blue" size={38} />
-              <span>All services</span>
-            </a>
           </nav>
-          <div className="shell mobile-sheet__footer">
-            {onOpenCalc && <button type="button" className="text-link" onClick={() => { setOpen(false); onOpenCalc(); }}>Project builder <Arrow /></button>}
-            <button type="button" onClick={() => { setOpen(false); onOpenCalc?.(); }} className="btn-primary w-full justify-between">
-              Start a project <span className="btn-primary__arrow"><Arrow /></span>
+          <div className="mobile-sheet__foot">
+            {onToggleCurrency && <CurrencySwitch currency={currency} onChange={onToggleCurrency} />}
+            <button type="button" className="btn btn--accent" onClick={start}>
+              Start a project <ArrowUpRight size={16} aria-hidden />
             </button>
-            <p>Reply in 1 business day</p>
           </div>
         </div>
       )}

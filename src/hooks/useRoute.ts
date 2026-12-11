@@ -79,7 +79,7 @@ export function useRoute() {
       .replace(/\/+$/, '') || '/');
   const landingPage = getLandingPage(pathname);
   const view: RouteView =
-    pathname === '/'
+    pathname === '/' || pathname === '/studio'
       ? 'home'
       : pathname === '/services'
         ? 'services'
@@ -118,7 +118,8 @@ export function useRoute() {
 
   const navigateToHome = (anchor?: string) => {
     const hash = anchor && anchor !== '#home' ? anchor : '';
-    const isSameLocation = location.pathname === '/' && location.hash === hash;
+    const destination = '/';
+    const isSameLocation = (location.pathname === '/' || location.pathname === '/studio') && location.hash === hash;
 
     if (isSameLocation) {
       if (hash) {
@@ -129,7 +130,7 @@ export function useRoute() {
       return;
     }
 
-    navigate({ pathname: '/', hash: hash || undefined }, { state: hash ? { anchor: hash } : null });
+    navigate({ pathname: destination, hash: hash || undefined }, { state: hash ? { anchor: hash } : null });
   };
 
   return {

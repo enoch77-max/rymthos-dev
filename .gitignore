@@ -3,59 +3,35 @@ node_modules/
 .pnp
 .pnp.js
 
-# Production build
+# Production build output
 dist/
 build/
 .vite-react-ssg-temp/
 
-# Environment and Secrets
-.env
-.env.*
-!.env.example
-*.local
-backend/supabase/functions/_shared/secrets.ts
+# Environment files
+.env.local
+.env.*.local
 
-# Temporary & Cache directories
-.insforge/
-**/.temp/
+# Temporary & Cache
 .cache/
-
-# Internal Planning, Roadmap, Setup & Design Reference
-planning/
-planning_phase.md
-FUTURE_TASKS.md
-SETUP.md
-Design/
-
-# External Publishing & Drafts
-posts/
-
-# AI Agent Workspaces & Local Skills
-.agents/
-.beyondseo-*/
-skills-lock.json
+**/.temp/
+.insforge/
 
 # Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
-*.log
 
-# Editor & OS files
+# System & Editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
 # Single-file preview temp output
 .preview-build/
 
-# Archives and Agent instructions
 AGENTS.md
+
 *.zip

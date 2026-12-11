@@ -10,23 +10,23 @@ import type { ReactNode } from 'react';
 export type Tone = 'red' | 'blue' | 'yellow' | 'mint' | 'lilac' | 'coral' | 'green';
 
 export const TONE_FILL: Record<Tone, string> = {
-  red: '#fbd9d5',
-  blue: '#dbe1ff',
-  yellow: '#ffeeb3',
-  mint: '#cdeee1',
-  lilac: '#e6ddff',
-  coral: '#ffdccc',
-  green: '#d4e5de',
+  red: '#f6e7e4',
+  blue: '#eaedf5',
+  yellow: '#f4f0e4',
+  mint: '#e5f0eb',
+  lilac: '#eeecf6',
+  coral: '#f5ebe6',
+  green: '#e7efeb',
 };
 
 export const TONE_INK: Record<Tone, string> = {
-  red: '#e33225',
-  blue: '#2b44ff',
-  yellow: '#d29a00',
-  mint: '#15996f',
-  lilac: '#7a5cf0',
-  coral: '#e8622b',
-  green: '#1d4a40',
+  red: '#c93820',
+  blue: '#2d4470',
+  yellow: '#8a6d1b',
+  mint: '#0f7a55',
+  lilac: '#534785',
+  coral: '#b4532b',
+  green: '#1c4d3c',
 };
 
 type Painter = (fill: string, accent: string) => ReactNode;
@@ -240,8 +240,8 @@ export function Doodle({
       width={size}
       height={size}
       fill="none"
-      stroke="#181818"
-      strokeWidth="1.75"
+      stroke="#0d0e10"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}

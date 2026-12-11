@@ -9,9 +9,9 @@
  */
 import fs from 'node:fs';
 
-const TITLE = 'Rymthos Dev — Websites, Small Apps &amp; Practical AI Workflows';
+const TITLE = 'Rymthos Studio — Websites, Flutter Apps & Interface Lab';
 const DESCRIPTION =
-  'Independent product studio building focused websites, apps, online stores and practical AI workflows. Written scope, fixed pricing, full code ownership.';
+  'Independent studio building websites, Flutter apps and practical AI workflows. Explore the Interface Lab, three interactive mobile app concepts.';
 const CANONICAL = 'https://rymthos.dev/';
 const OG_IMAGE = 'https://rymthos.dev/og-image.jpg';
 

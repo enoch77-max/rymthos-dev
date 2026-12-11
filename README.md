@@ -1,4 +1,17 @@
-# Portfolio-Arena
+# Rymthos Interface Lab
+
+The home page is the Rymthos Studio portfolio. Its hero embeds three working mobile app demos — Roam, Orbit and Sona — with no separate gallery page.
+Roam, Orbit and Sona share one device frame on the homepage, switched with tabs, arrow keys, or the Next app control. There is no separate gallery page. On a
+phone, select a concept by its name or swipe between screens. Focus view enlarges
+the existing prototype without resetting its state.
+
+- **Roam**: save an alpine trail, inspect its notes, and select map waypoints.
+- **Orbit**: send demo funds, view receipts, hide the balance, or freeze a card.
+- **Sona**: play original synthesized audio, seek, change tracks, and save favorites.
+
+These are browser prototypes, not native releases. No real payments are made.
+The portfolio is at `/`; its case studies, service catalogue and project builder keep their original routes. `/studio` is retained as an alias for existing links. Gallery source is in
+`src/components/lab/`, with local artwork and attribution in `public/lab/`.
 
 High-performance engineering portfolio and agency platform built with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Static Site Generation (`vite-react-ssg`).
 
