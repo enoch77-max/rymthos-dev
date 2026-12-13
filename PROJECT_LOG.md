@@ -15,6 +15,15 @@ Authoritative main repository for Rymthos Dev — a high-performance personal po
 
 ## Update & Commit History
 
+### [2026-12-13] — Codebase Cleanup & Dead Asset Removal
+- **Author**: `enoch77-max`
+- **Type**: Maintenance & Performance Cleanup
+- **Summary**:
+  - Removed 29 unused source/asset files in `src/`, 20 unused font files and 5 unused images in `public/`, legacy `backend/schema.sql`, and unused npm packages (`lenis`, `clsx`, `tailwind-merge`, `node`, `vite-plugin-singlefile`).
+  - Removed sandbox single-file preview build scaffolding (`preview.html`, `vite.preview.config.ts`, `binary-assets.b64.json`, etc.), reducing `dist/index.html` from 3.8 MB to 48 KB SSG output.
+  - Untracked ignored `.agents/` files from Git while keeping local workspace files intact.
+  - Verified `npm run typecheck`, `npm run build` (12 static pages), and `npm test` passing cleanly.
+
 ### [2026-12-13] — Portfolio Advance Full Replacement
 - **Archive Source**: `D:\Websites\Website designs\Portfolio-Arena\portfolio-advance.zip`
 - **Backup Archive**: `D:\Websites\portfolio old.zip`
