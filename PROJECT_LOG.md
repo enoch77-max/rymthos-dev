@@ -4,7 +4,7 @@
 - **Main Working Directory**: `D:\Websites\portfolio`
 - **Visibility**: Private
 - **Production Branch**: `master`
-- **Design/Sandbox Copies**: `D:\Websites\Website designs\Rymthos Dev Portfolio` & `D:\Websites\Portfolio-Arena`
+- **Design/Sandbox Copies**: `D:\Websites\Website designs\Rymthos Dev Portfolio`
 
 ---
 
@@ -25,7 +25,7 @@ Authoritative main repository for Rymthos Dev — a high-performance personal po
   - Verified `npm run typecheck`, `npm run build` (12 static pages), and `npm test` passing cleanly.
 
 ### [2026-12-13] — Portfolio Advance Full Replacement
-- **Archive Source**: `D:\Websites\Website designs\Portfolio-Arena\portfolio-advance.zip`
+- **Archive Source**: `portfolio-advance.zip` (Rymthos.dev latest build)
 - **Backup Archive**: `D:\Websites\portfolio old.zip`
 - **Author**: `enoch77-max`
 - **Type**: Full Visual & Architecture Replacement
@@ -35,11 +35,11 @@ Authoritative main repository for Rymthos Dev — a high-performance personal po
   - Verified `npm run typecheck`, `npm run build` (12 static pages + API catalog + single-file preview), and `npm test` passing cleanly.
 
 ### [a4084bc] — 2026-12-11 13:26:43 (+03:00)
-- **Archive Source**: `D:\Websites\Website designs\Portfolio-Arena\portfolio.zip`
+- **Archive Source**: `portfolio.zip` (Rymthos.dev redesign build)
 - **Author**: `enoch77-max`
-- **Type**: Portfolio Arena Redesign & SSG Build Release
+- **Type**: Rymthos.dev StudioSite Redesign & SSG Build Release
 - **Summary**:
-  - Updated portfolio to the new Portfolio Arena `StudioSite` architecture (`src/StudioSite.tsx`, `src/home.css`, `src/views.css`) with redesigned Craft, Process, and Services sections.
+  - Updated portfolio to the `StudioSite` architecture (`src/StudioSite.tsx`, `src/home.css`, `src/views.css`) with redesigned Craft, Process, and Services sections.
   - Added interactive Lab playgrounds (`Device`, `Orbit`, `Roam`, `Sona`, sound synthesis) and visual assets under `public/lab/`, plus `LifeLayer`, `Count`, and `Magnetic` UI components.
   - Preserved all existing local image assets and `.env` configuration.
   - Verified TypeScript typecheck (`tsc`) and full static-site production build (`vite-react-ssg build`, 12 static routes + API catalog + OpenAPI + single-file preview) passing with zero errors for Cloudflare Pages deployment.

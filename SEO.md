@@ -51,7 +51,7 @@ A 403 response means the key file is not yet available at the reported `keyLocat
 
 These are legitimate links, not paid/link-farm placements. Add them only after the target pages are live.
 
-- **Portfolio-Arena GitHub README**: link the production site and both public case studies. This repository's README already includes those links; push it to make them public.
+- **Rymthos.dev GitHub README**: link the production site and both public case studies. This repository's README already includes those links; push it to make them public.
 - **Salah_Companion GitHub README**: add `Website: https://rymthos.dev` and `Flutter case study: https://rymthos.dev/work/salah-companion`.
 - **100ToolCrate site footer/about page**: add `Built by Rymthos Dev` linking to `https://rymthos.dev/work/100toolcrate`.
 - **Google Play developer settings**: set the developer website to `https://rymthos.dev`; use the Salah Companion case-study URL where a product-specific link is appropriate.

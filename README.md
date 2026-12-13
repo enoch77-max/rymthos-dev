@@ -1,4 +1,4 @@
-# Portfolio-Arena
+# Rymthos.dev
 
 High-performance engineering portfolio and agency platform built with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Static Site Generation (`vite-react-ssg`).
 
@@ -30,7 +30,7 @@ Starts the local development server with Hot Module Replacement (HMR).
 npm run build
 ```
 
-Generates the static routes in `dist/`, keeps the prerendered home in `dist/index.ssg.html`, and creates a self-contained `dist/index.html` for Arena. The standalone entry uses browser history when hosted at the site root and in-memory navigation when embedded.
+Generates the pre-rendered static routes and production assets in `dist/` for Cloudflare deployment.
 
 ### 4. Verification & Tests
 
@@ -48,22 +48,21 @@ npm run preview
 
 ### Updating Images and Fonts
 
-The artwork in `public/images/` and the fonts in `public/fonts/` are served locally. The home screen and eye layer use the same artwork coordinates; keep their proportions aligned. After adding or replacing any binary assets, refresh the text-only backup with `node scripts/restore-binary-assets.mjs --snapshot`.
+The artwork in `public/images/` and the fonts in `public/fonts/` are served locally. The home screen and eye layer use the same artwork coordinates; keep their proportions aligned.
 
 ---
 
 ## Project Structure
 
 ```
-Portfolio-Arena/
+Rymthos.dev/
 ├── src/                          # Frontend source code
-│   ├── assets/                   # Vector graphics, logos, photos
 │   ├── components/               # Modular UI components (modals, layout, sections, UI)
 │   ├── components/business/      # "Your business, built" configurator: website, app, assistant, dashboard
 │   ├── content/                  # Site markdown, copy, and API definitions
 │   ├── data/                     # Services, tech stack, and portfolio data
 │   ├── hooks/                    # React custom hooks (currency, routes, etc.)
-│   ├── lib/                      # Pipeline, lead submission, and geo utils
+│   ├── lib/                      # Lead submission and endpoint configuration
 │   ├── routes.tsx                # App route declarations
 │   └── main.tsx                  # React DOM & SSG entrypoint
 ├── public/                       # Static public assets (fonts, icons, robots, sitemaps)
