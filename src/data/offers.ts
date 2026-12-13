@@ -1,14 +1,7 @@
 import type { DoodleName } from '../components/ui/Doodle';
 
 export type OfferMock =
-  | 'landing'
-  | 'portfolio'
-  | 'store'
-  | 'saas'
-  | 'restaurant'
-  | 'corporate'
-  | 'blog'
-  | 'realestate';
+  'landing' | 'portfolio' | 'store' | 'saas' | 'restaurant' | 'corporate' | 'blog' | 'realestate';
 
 export interface Offer {
   id: string;
@@ -47,7 +40,7 @@ export const OFFERS: Offer[] = [
     ],
     formType: 'Website',
     mock: 'landing',
-    bg: '#e33225',
+    bg: '#cf281d',
     fg: '#ffffff',
     accent: '#181818',
     surface: '#ffffff',
@@ -72,7 +65,7 @@ export const OFFERS: Offer[] = [
     mock: 'portfolio',
     bg: '#181818',
     fg: '#fafafa',
-    accent: '#e33225',
+    accent: '#cf281d',
     surface: '#262626',
   },
   {

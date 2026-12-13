@@ -1,95 +1,68 @@
-import { ArrowUpRight, Check, FileText, KeyRound, Shield, Server, Wallet } from 'lucide-react';
-import { WA_NUMBER } from '../../lib/lead';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import Approach from './Approach';
+import Stack from './Stack';
 
-const COMMITMENTS = [
-  { icon: FileText, title: 'Written scope, fixed quote', text: 'You see exactly what you’re getting, and what it costs, before any payment.' },
-  { icon: Wallet, title: '50% to start, 50% after preview', text: 'The balance is due only once you’ve tested the working build and approved it.' },
-  { icon: KeyRound, title: 'You own everything', text: 'Source code, documentation and provider accounts are handed over after final payment.' },
-  { icon: Server, title: 'No markup on running costs', text: 'Hosting, domains and AI usage stay in your own accounts at their providers’ prices.' },
-  { icon: Shield, title: '30 days of free fixes', text: 'Bugs in scope, fixed at no charge after launch.' },
-] as const;
+const TABS = [
+  ['studio', 'About us'],
+  ['approach', 'Process'],
+  ['stack', 'Tech stack'],
+];
 
 export default function About() {
+  const [tab, setTab] = useState('studio');
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (TABS.some(([slug]) => hash === `#${slug}`)) setTab(hash.slice(1));
+  }, [hash]);
   return (
-    <section id="studio" className="sec about">
+    <section id="about" className="sec about" aria-labelledby="about-title">
       <div className="shell">
-        <div className="sec-head" data-reveal>
-          <span className="sec-head__left">06 / The studio</span>
-          <span className="sec-head__right">Independent · Accountable</span>
-        </div>
-        <div className="about__grid">
-          <figure className="portrait" data-reveal="scale">
-            <img
-              src="/photo.jpg"
-              alt="Portrait of Md. Billal Hossain, founder of Rymthos Dev"
-              width={640}
-              height={800}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              <strong>Md. Billal Hossain</strong>
-              <span>Founder &amp; Lead Engineer</span>
-            </figcaption>
-          </figure>
-
-          <div className="about__copy">
-            <h2 className="h2" data-reveal>
-              A small studio with <em>full accountability.</em>
-            </h2>
-            <p className="lede" style={{ maxWidth: '46ch' }} data-reveal>
-              Web development, app development and AI workflows from one accountable team in
-              Bangladesh, working with clients worldwide. You talk to the person who builds your
-              product.
-            </p>
-
-            <ul className="about__list" data-reveal aria-label="Studio commitments">
-              {COMMITMENTS.map((c) => (
-                <li className="commit" key={c.title}>
-                  <span className="commit__ic">
-                    <c.icon size={17} strokeWidth={1.8} aria-hidden />
-                  </span>
-                  <span>
-                    <strong>{c.title}</strong>
-                    <span>{c.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <dl className="about__proof" data-reveal>
-              <div>
-                <dd>2 live</dd>
-                <dt>public products</dt>
-              </div>
-              <div>
-                <dd>Google Play</dd>
-                <dt>published app</dt>
-              </div>
-              <div>
-                <dd>1 day</dd>
-                <dt>typical reply</dt>
-              </div>
-            </dl>
-
-            <div className="about__links" data-reveal>
-              <a
-                href="https://github.com/enoch77-max"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
+        <figure>
+          <img src="/photo.jpg" width="640" height="800" loading="lazy" alt="Md. Billal Hossain" />
+          <figcaption>
+            Md. Billal Hossain <span>Founder &amp; Lead Engineer</span>
+          </figcaption>
+        </figure>
+        <div>
+          <h2 id="about-title" className="title">
+            The <span className="pixel">studio</span>
+          </h2>
+          <div className="tabs" role="group" aria-label="About the studio">
+            {TABS.map(([slug, label]) => (
+              <button
+                type="button"
+                key={slug}
+                id={slug}
+                aria-pressed={tab === slug}
+                onClick={() => setTab(slug)}
               >
-                <Check size={14} aria-hidden /> Browse the public code <ArrowUpRight size={13} />
-              </a>
-              <a
-                href={`https://wa.me/${WA_NUMBER}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Message on WhatsApp <ArrowUpRight size={13} />
-              </a>
-            </div>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="about-panel" key={tab}>
+            {tab === 'studio' ? (
+              <>
+                <p className="studio-intro">
+                  Rymthos Dev is an independent software studio based in Bangladesh, working with
+                  clients worldwide.
+                </p>
+                <p className="body-copy">
+                  Founded by Md. Billal Hossain, the studio brings design and development together.
+                  You work directly with the people building your product, from the first sketch to
+                  the day we hand over the code.
+                </p>
+                <Link to="/#contact" className="inline-action">
+                  Get in touch <ArrowUpRight />
+                </Link>
+              </>
+            ) : tab === 'approach' ? (
+              <Approach />
+            ) : (
+              <Stack />
+            )}
           </div>
         </div>
       </div>

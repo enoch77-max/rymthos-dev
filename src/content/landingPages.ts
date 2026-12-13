@@ -37,11 +37,20 @@ export const LANDING_PAGES: LandingPage[] = [
     description:
       'Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180.',
     eyebrow: 'Website development',
-    title: 'A website built around your business — not a template.',
+    title: 'A website built around your business.',
     intro:
-      'Rymthos Dev designs and develops fast, responsive websites for founders, service businesses and growing teams. You get a clear scope, a fixed quote and the source code when the work is done.',
-    facts: [['From', '$180'], ['Typical build', '5–14 days'], ['Ownership', '100% yours']],
-    price: { usd: 180, bdt: 20000, label: 'Launch Page', note: 'A focused site with up to five sections. Larger scopes are quoted before work starts.' },
+      'We design responsive sites for founders and growing teams, from a single launch page to a complete business website.',
+    facts: [
+      ['From', '$180'],
+      ['Typical build', '5–14 days'],
+      ['Ownership', '100% yours'],
+    ],
+    price: {
+      usd: 180,
+      bdt: 20000,
+      label: 'Launch Page',
+      note: 'A focused site with up to five sections. Larger scopes are quoted before work starts.',
+    },
     formType: 'Website',
     sections: [
       {
@@ -90,10 +99,22 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['How much does a custom website cost?', 'A focused Launch Page starts at $180, a Business Hub at $350 and an online store at $450. Your final fixed quote depends on the agreed pages, content and integrations.'],
-      ['Will my website work on mobile?', 'Yes. Layouts are designed and tested for small screens first, then expanded for larger screens. Navigation, forms and calls to action are built for touch use.'],
-      ['Can I update the website myself?', 'Yes. A visual CMS or blog editor can be added when content editing is part of the scope. You also receive the source code and documentation.'],
-      ['Do you use WordPress or page builders?', 'The default approach is custom React and TypeScript development. A different platform can be discussed when it is a better fit for your editing or operational needs.'],
+      [
+        'How much does a custom website cost?',
+        'A focused Launch Page starts at $180, a Business Hub at $350 and an online store at $450. Your final fixed quote depends on the agreed pages, content and integrations.',
+      ],
+      [
+        'Will my website work on mobile?',
+        'Yes. Layouts are designed and tested for small screens first, then expanded for larger screens. Navigation, forms and calls to action are built for touch use.',
+      ],
+      [
+        'Can I update the website myself?',
+        'Yes. A visual CMS or blog editor can be added when content editing is part of the scope. You also receive the source code and documentation.',
+      ],
+      [
+        'Do you use WordPress or page builders?',
+        'The default approach is custom React and TypeScript development. A different platform can be discussed when it is a better fit for your editing or operational needs.',
+      ],
     ],
     related: [
       { path: '/guides/website-cost', label: 'Website cost guide' },
@@ -110,9 +131,18 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: 'Flutter app development',
     title: 'One Flutter codebase. A focused app for Android and iOS.',
     intro:
-      'We build practical Flutter apps for founders who need a working first release without maintaining two separate native codebases. Scope stays focused on one clear user journey, with offline behaviour and store handover planned from the start.',
-    facts: [['From', '$350'], ['Typical MVP', '10–21 days'], ['Platforms', 'Android + iOS']],
-    price: { usd: 350, bdt: 40000, label: 'Mobile MVP', note: 'Up to ten agreed screens with core data, authentication and offline basics.' },
+      'Launch on Android and iOS from a single Flutter codebase, with offline support and store submission planned from the start.',
+    facts: [
+      ['From', '$350'],
+      ['Typical MVP', '10–21 days'],
+      ['Platforms', 'Android + iOS'],
+    ],
+    price: {
+      usd: 350,
+      bdt: 40000,
+      label: 'Mobile MVP',
+      note: 'Up to ten agreed screens with core data, authentication and offline basics.',
+    },
     formType: 'Mobile App',
     sections: [
       {
@@ -154,10 +184,22 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['How much does Flutter app development cost?', 'A focused Flutter MVP starts at $350. A broader dual-platform release starts at $800. Integrations, backend work and the number of finished user journeys determine the final quote.'],
-      ['Can one Flutter app run on Android and iOS?', 'Yes. Most interface and business logic can be shared. Some device capabilities require platform-specific implementation and testing on real hardware.'],
-      ['Will you publish the app for me?', 'Store-submission guidance and release-build preparation can be included. The developer accounts remain yours, and Apple or Google makes the final review decision.'],
-      ['Can the app work offline?', 'Yes, when offline behaviour is part of scope. Local storage can keep selected content and actions available, then synchronise when a connection returns.'],
+      [
+        'How much does Flutter app development cost?',
+        'A focused Flutter MVP starts at $350. A broader dual-platform release starts at $800. Integrations, backend work and the number of finished user journeys determine the final quote.',
+      ],
+      [
+        'Can one Flutter app run on Android and iOS?',
+        'Yes. Most interface and business logic can be shared. Some device capabilities require platform-specific implementation and testing on real hardware.',
+      ],
+      [
+        'Will you publish the app for me?',
+        'Store-submission guidance and release-build preparation can be included. The developer accounts remain yours, and Apple or Google makes the final review decision.',
+      ],
+      [
+        'Can the app work offline?',
+        'Yes, when offline behaviour is part of scope. Local storage can keep selected content and actions available, then synchronise when a connection returns.',
+      ],
     ],
     related: [
       { path: '/guides/flutter-app-cost', label: 'Flutter app cost guide' },
@@ -172,11 +214,20 @@ export const LANDING_PAGES: LandingPage[] = [
     description:
       'Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup.',
     eyebrow: 'AI automation',
-    title: 'AI that removes a repetitive task — with a human still in control.',
+    title: 'AI that takes care of repetitive tasks.',
     intro:
-      'Rymthos Dev builds focused AI chatbots and workflow automations for enquiries, documents, bookings and catalogue content. The goal is a measurable reduction in manual work, not an AI feature added for its own sake.',
-    facts: [['From', '$200'], ['Typical pilot', '4–10 days'], ['AI markup', 'None']],
-    price: { usd: 200, bdt: 23000, label: 'AI Concierge', note: 'A website or WhatsApp assistant grounded in your approved business content.' },
+      'Give your team a head start on customer replies, appointment bookings, and document processing while keeping the final decision in human hands.',
+    facts: [
+      ['From', '$200'],
+      ['Typical pilot', '4–10 days'],
+      ['AI markup', 'None'],
+    ],
+    price: {
+      usd: 200,
+      bdt: 23000,
+      label: 'AI Concierge',
+      note: 'A website or WhatsApp assistant grounded in your approved business content.',
+    },
     formType: 'AI System',
     sections: [
       {
@@ -190,7 +241,11 @@ export const LANDING_PAGES: LandingPage[] = [
             ['AI Concierge', '$200', 'Approved-answer website or WhatsApp chat'],
             ['AI Autopilot', '$250', 'Lead routing, document extraction and reply drafts'],
             ['AI Receptionist', '$350', 'Call handling, appointment booking and summaries'],
-            ['Catalog & localisation', '$200', 'Product copy, SEO fields and reviewed translations'],
+            [
+              'Catalog & localisation',
+              '$200',
+              'Product copy, SEO fields and reviewed translations',
+            ],
           ],
         },
       },
@@ -220,10 +275,22 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['How much does an AI chatbot cost?', 'A focused website or WhatsApp concierge starts at $200 for setup. Provider usage is separate and billed to your own account at the provider’s rate.'],
-      ['Can the chatbot answer using our documents?', 'Yes. Approved FAQs, price sheets and documents can supply the knowledge. The setup includes test cases and a handoff when the content does not support a reliable answer.'],
-      ['Will AI replace our staff?', 'The intended use is reducing repetitive work, not removing accountability. Sensitive or ambiguous requests can be routed to your team with the conversation context attached.'],
-      ['Which automation tools do you use?', 'The choice depends on the workflow. Typical builds use OpenAI or Claude, n8n or Make, Sheets or Notion, and Vapi or ElevenLabs for voice. Your existing tools are considered first.'],
+      [
+        'How much does an AI chatbot cost?',
+        'A focused website or WhatsApp concierge starts at $200 for setup. Provider usage is separate and billed to your own account at the provider’s rate.',
+      ],
+      [
+        'Can the chatbot answer using our documents?',
+        'Yes. Approved FAQs, price sheets and documents can supply the knowledge. The setup includes test cases and a handoff when the content does not support a reliable answer.',
+      ],
+      [
+        'Will AI replace our staff?',
+        'The intended use is reducing repetitive work, not removing accountability. Sensitive or ambiguous requests can be routed to your team with the conversation context attached.',
+      ],
+      [
+        'Which automation tools do you use?',
+        'The choice depends on the workflow. Typical builds use OpenAI or Claude, n8n or Make, Sheets or Notion, and Vapi or ElevenLabs for voice. Your existing tools are considered first.',
+      ],
     ],
     related: [
       { path: '/services/website-development', label: 'Add AI to a business website' },
@@ -238,11 +305,20 @@ export const LANDING_PAGES: LandingPage[] = [
     description:
       'Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450.',
     eyebrow: 'E-commerce development',
-    title: 'An online store you own — from product page to dispatch.',
+    title: 'An online store you own, from product page to dispatch.',
     intro:
-      'We build focused e-commerce websites for brands that need a clean buying journey and practical order operations. Your catalogue, checkout, payment accounts and customer data stay under your control.',
-    facts: [['From', '$450'], ['Typical build', '10–14 days'], ['Platform cut', 'No marketplace lock-in']],
-    price: { usd: 450, bdt: 50000, label: 'Starter Store', note: 'Catalogue, cart, checkout and a core order-management workflow.' },
+      'We build online stores that keep your catalogue, checkout, payment accounts, and customer data under your control.',
+    facts: [
+      ['From', '$450'],
+      ['Typical build', '10–14 days'],
+      ['Platform cut', 'No marketplace lock-in'],
+    ],
+    price: {
+      usd: 450,
+      bdt: 50000,
+      label: 'Starter Store',
+      note: 'Catalogue, cart, checkout and a core order-management workflow.',
+    },
     formType: 'E-Commerce',
     sections: [
       {
@@ -265,7 +341,11 @@ export const LANDING_PAGES: LandingPage[] = [
           head: ['Scope', 'Starting price', 'Includes'],
           rows: [
             ['Starter Store', '$450 / ৳50,000', 'Catalogue, checkout and order administration'],
-            ['Store + AI Catalogue', '$600 / ৳68,000', 'Store setup plus reviewed product-copy generation'],
+            [
+              'Store + AI Catalogue',
+              '$600 / ৳68,000',
+              'Store setup plus reviewed product-copy generation',
+            ],
           ],
         },
         paragraphs: [
@@ -286,10 +366,22 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['How much does e-commerce website development cost?', 'A Starter Store begins at $450 and a store with AI-assisted catalogue content begins at $600. Custom operations and integrations are quoted separately.'],
-      ['Can you integrate bKash or Nagad?', 'Yes, subject to your merchant eligibility and the provider’s integration requirements. Stripe, PayPal and cash on delivery can also be considered by market.'],
-      ['Do you charge a percentage of sales?', 'No sales percentage is charged by Rymthos Dev. Your payment processor, courier and other providers charge their own fees directly.'],
-      ['Can customers track orders?', 'Order notifications and dispatch integrations can be included in scope. The exact customer-facing tracking experience depends on the selected courier and order workflow.'],
+      [
+        'How much does e-commerce website development cost?',
+        'A Starter Store begins at $450 and a store with AI-assisted catalogue content begins at $600. Custom operations and integrations are quoted separately.',
+      ],
+      [
+        'Can you integrate bKash or Nagad?',
+        'Yes, subject to your merchant eligibility and the provider’s integration requirements. Stripe, PayPal and cash on delivery can also be considered by market.',
+      ],
+      [
+        'Do you charge a percentage of sales?',
+        'No sales percentage is charged by Rymthos Dev. Your payment processor, courier and other providers charge their own fees directly.',
+      ],
+      [
+        'Can customers track orders?',
+        'Order notifications and dispatch integrations can be included in scope. The exact customer-facing tracking experience depends on the selected courier and order workflow.',
+      ],
     ],
     related: [
       { path: '/guides/website-cost', label: 'Website and store cost guide' },
@@ -306,8 +398,12 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: 'Cost guide · Flutter',
     title: 'What does Flutter app development cost?',
     intro:
-      'A focused Flutter MVP at Rymthos Dev starts at $350, while a broader dual-platform release starts at $800. The honest answer for any custom app is that the finished user journeys, backend and integrations determine the price — not the number of screens alone.',
-    facts: [['Focused MVP', 'From $350'], ['Dual-platform', 'From $800'], ['Payment', '50% + 50%']],
+      'A focused Flutter MVP starts at $350 and a broader dual-platform release starts at $800. Here is how the features, backend, and integrations affect your quote.',
+    facts: [
+      ['Focused MVP', 'From $350'],
+      ['Dual-platform', 'From $800'],
+      ['Payment', '50% + 50%'],
+    ],
     sections: [
       {
         title: 'Flutter app pricing at a glance',
@@ -351,10 +447,22 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['Is Flutter cheaper than building two native apps?', 'Sharing interface and business logic usually reduces duplicated work. Platform-specific features still need native implementation and testing, so the saving depends on the product.'],
-      ['Does the starting price include publishing?', 'Release-build preparation and store-submission guidance can be included by scope. Developer-account fees and store approval remain with you and the stores.'],
-      ['Can I start with Android only?', 'Yes. A focused first release can target one platform and expand later. Keeping that decision in the written scope avoids paying for release work you do not need yet.'],
-      ['Is a fixed quote possible?', 'Yes, once screens, user journeys, integrations and acceptance criteria are agreed. Changes outside that scope are quoted separately before implementation.'],
+      [
+        'Is Flutter cheaper than building two native apps?',
+        'Sharing interface and business logic usually reduces duplicated work. Platform-specific features still need native implementation and testing, so the saving depends on the product.',
+      ],
+      [
+        'Does the starting price include publishing?',
+        'Release-build preparation and store-submission guidance can be included by scope. Developer-account fees and store approval remain with you and the stores.',
+      ],
+      [
+        'Can I start with Android only?',
+        'Yes. A focused first release can target one platform and expand later. Keeping that decision in the written scope avoids paying for release work you do not need yet.',
+      ],
+      [
+        'Is a fixed quote possible?',
+        'Yes, once screens, user journeys, integrations and acceptance criteria are agreed. Changes outside that scope are quoted separately before implementation.',
+      ],
     ],
     related: [
       { path: '/services/flutter-app-development', label: 'Flutter development service' },
@@ -372,7 +480,11 @@ export const LANDING_PAGES: LandingPage[] = [
     title: 'Website development cost, broken into understandable parts.',
     intro:
       'A custom Launch Page starts at $180, a Business Hub at $350 and an online store at $450. Build price is only one part of the budget: hosting, domain, content and integrations should be visible before you commit.',
-    facts: [['Websites', 'From $180'], ['Stores', 'From $450'], ['Hosting markup', 'None']],
+    facts: [
+      ['Websites', 'From $180'],
+      ['Stores', 'From $450'],
+      ['Hosting markup', 'None'],
+    ],
     sections: [
       {
         title: 'Build prices by website type',
@@ -391,11 +503,27 @@ export const LANDING_PAGES: LandingPage[] = [
         table: {
           head: ['Add-on', 'Starting price', 'Use it when'],
           rows: [
-            ['Visual blog / CMS editor', '+$130', 'You need to edit pages and articles without code'],
-            ['Multi-language switcher', '+$100', 'You have reviewed content in more than one language'],
-            ['Calendar booking sync', '+$100', 'Visitors should request available appointment slots'],
+            [
+              'Visual blog / CMS editor',
+              '+$130',
+              'You need to edit pages and articles without code',
+            ],
+            [
+              'Multi-language switcher',
+              '+$100',
+              'You have reviewed content in more than one language',
+            ],
+            [
+              'Calendar booking sync',
+              '+$100',
+              'Visitors should request available appointment slots',
+            ],
             ['Payment gateway integration', '+$80', 'The site needs online payment'],
-            ['AI website concierge', '+$150', 'Routine questions should be answered from approved content'],
+            [
+              'AI website concierge',
+              '+$150',
+              'Routine questions should be answered from approved content',
+            ],
           ],
         },
       },
@@ -415,10 +543,22 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['What is the cheapest useful business website?', 'A focused landing page with a clear offer, contact route, mobile layout and basic search setup is usually the smallest useful release. It starts at $180 here.'],
-      ['Is hosting included in the website price?', 'No. Hosting and provider renewals are shown separately so you can compare options and keep the accounts in your name. Setup or deployment is a separate, stated service fee.'],
-      ['Can I add features later?', 'Yes. Start with the smallest complete release, then add CMS, booking, payments or AI when there is a clear need. New work is quoted before it starts.'],
-      ['Are there monthly fees?', 'A care plan is optional. You may still have provider costs for hosting, domain, email or APIs. Self-managed handover has no required studio subscription.'],
+      [
+        'What is the cheapest useful business website?',
+        'A focused landing page with a clear offer, contact route, mobile layout and basic search setup is usually the smallest useful release. It starts at $180 here.',
+      ],
+      [
+        'Is hosting included in the website price?',
+        'No. Hosting and provider renewals are shown separately so you can compare options and keep the accounts in your name. Setup or deployment is a separate, stated service fee.',
+      ],
+      [
+        'Can I add features later?',
+        'Yes. Start with the smallest complete release, then add CMS, booking, payments or AI when there is a clear need. New work is quoted before it starts.',
+      ],
+      [
+        'Are there monthly fees?',
+        'A care plan is optional. You may still have provider costs for hosting, domain, email or APIs. Self-managed handover has no required studio subscription.',
+      ],
     ],
     related: [
       { path: '/services/website-development', label: 'Website development service' },
@@ -436,13 +576,17 @@ export const LANDING_PAGES: LandingPage[] = [
     title: '100ToolCrate: useful browser tools without the usual friction.',
     intro:
       '100ToolCrate is a live web platform offering more than 100 free online tools for developers, designers and students. The product brief is simple: solve a small task quickly, without an account, advertising clutter or an unnecessary upload step.',
-    facts: [['Status', 'Live'], ['Utilities', '100+'], ['Stack', 'React + TypeScript']],
+    facts: [
+      ['Status', 'Live'],
+      ['Utilities', '100+'],
+      ['Stack', 'React + TypeScript'],
+    ],
     external: [{ href: 'https://100toolcrate.com', label: 'Open 100ToolCrate' }],
     sections: [
       {
         title: 'The product problem',
         paragraphs: [
-          'Many simple utility tasks — formatting JSON, converting a value or generating an asset — are wrapped in signup walls, heavy pages and distracting advertising. 100ToolCrate organises those tasks into one consistent interface so visitors can get an answer and leave.',
+          'Formatting JSON or converting a value can mean navigating signup walls, heavy pages, and distracting ads. 100ToolCrate organises those tasks into one consistent interface so visitors can get an answer and leave.',
         ],
       },
       {
@@ -469,8 +613,14 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['Is 100ToolCrate free to use?', 'The live product describes its utilities as free online tools. Specific capabilities can be tested directly on the site.'],
-      ['Does every tool process files locally?', 'The architectural goal is client-side processing where a server is unnecessary. Review the behaviour of the particular tool you plan to use.'],
+      [
+        'Is 100ToolCrate free to use?',
+        'The live product describes its utilities as free online tools. Specific capabilities can be tested directly on the site.',
+      ],
+      [
+        'Does every tool process files locally?',
+        'The architectural goal is client-side processing where a server is unnecessary. Review the behaviour of the particular tool you plan to use.',
+      ],
     ],
     related: [
       { path: '/work/salah-companion', label: 'Salah Companion case study' },
@@ -487,10 +637,17 @@ export const LANDING_PAGES: LandingPage[] = [
     title: 'Salah Companion: offline utility with privacy built in.',
     intro:
       'Salah Companion is a Flutter application for prayer times, Qibla direction, Tasbih counting and daily reflections. Its public repository makes the implementation available for inspection, including the offline and privacy decisions behind the product.',
-    facts: [['Framework', 'Flutter'], ['Data', 'Offline-first'], ['Source', 'Public repository']],
+    facts: [
+      ['Framework', 'Flutter'],
+      ['Data', 'Offline-first'],
+      ['Source', 'Public repository'],
+    ],
     external: [
       { href: 'https://github.com/enoch77-max/Salah_Companion', label: 'Inspect the source' },
-      { href: 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion', label: 'View on Google Play' },
+      {
+        href: 'https://play.google.com/store/apps/details?id=com.rymthos.salahcompanion',
+        label: 'View on Google Play',
+      },
     ],
     sections: [
       {
@@ -524,9 +681,18 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faqs: [
-      ['Is Salah Companion open source?', 'The source is publicly inspectable under the PolyForm Noncommercial License. That licence restricts commercial exploitation, so “source-available” is the more precise description.'],
-      ['Does the app need an account?', 'No account is required for its core offline utility, according to the public project description.'],
-      ['Can I review the code before hiring you?', 'Yes. The public repository is linked from this page specifically so technical buyers can inspect real work.'],
+      [
+        'Is Salah Companion open source?',
+        'The source is publicly inspectable under the PolyForm Noncommercial License. That licence restricts commercial exploitation, so “source-available” is the more precise description.',
+      ],
+      [
+        'Does the app need an account?',
+        'No account is required for its core offline utility, according to the public project description.',
+      ],
+      [
+        'Can I review the code before hiring you?',
+        'Yes. The public repository is linked from this page specifically so technical buyers can inspect real work.',
+      ],
     ],
     related: [
       { path: '/services/flutter-app-development', label: 'Flutter app development' },
@@ -556,23 +722,39 @@ export function landingPageToMarkdown(page: LandingPage) {
     page.intro,
   ];
   if (page.price) {
-    parts.push('', `## Starting scope`, '', `${page.price.label}: $${page.price.usd} USD / ৳${page.price.bdt.toLocaleString('en-US')} BDT. ${page.price.note}`);
+    parts.push(
+      '',
+      `## Starting scope`,
+      '',
+      `${page.price.label}: $${page.price.usd} USD / ৳${page.price.bdt.toLocaleString('en-US')} BDT. ${page.price.note}`
+    );
   }
   for (const section of page.sections) {
     parts.push('', `## ${section.title}`);
     if (section.paragraphs) parts.push(...section.paragraphs);
     if (section.bullets) parts.push(...section.bullets.map((bullet) => `- ${bullet}`));
     if (section.table) {
-      parts.push(`| ${section.table.head.join(' | ')} |`, `| ${section.table.head.map(() => '---').join(' | ')} |`);
+      parts.push(
+        `| ${section.table.head.join(' | ')} |`,
+        `| ${section.table.head.map(() => '---').join(' | ')} |`
+      );
       parts.push(...section.table.rows.map((row) => `| ${row.join(' | ')} |`));
     }
   }
   parts.push('', '## Frequently asked questions');
   for (const [question, answer] of page.faqs) parts.push('', `### ${question}`, '', answer);
   if (page.external?.length) {
-    parts.push('', '## Public references', ...page.external.map((link) => `- [${link.label}](${link.href})`));
+    parts.push(
+      '',
+      '## Public references',
+      ...page.external.map((link) => `- [${link.label}](${link.href})`)
+    );
   }
-  parts.push('', '## Related resources', ...page.related.map((link) => `- [${link.label}](https://rymthos.dev${link.path})`));
+  parts.push(
+    '',
+    '## Related resources',
+    ...page.related.map((link) => `- [${link.label}](https://rymthos.dev${link.path})`)
+  );
   parts.push('', 'Contact: contact@rymthos.dev · WhatsApp: +880 1400 788 738');
   return parts.join('\n');
 }

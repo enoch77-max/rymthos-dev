@@ -72,6 +72,17 @@ Modern development tools and AI-assisted workflows keep delivery efficient. Clie
 
 ---
 
+## See Your Business, Built
+
+Visitors choose their type of business (restaurant, salon and spa, clinic, boutique, fitness studio or consultancy), type its name, and see one connected system assembled around it:
+
+- **Your website** — the public site, with the right headline, hours and call to action for that kind of business.
+- **Your customers’ app** — booking, ordering and reminders from the phone, with a working flow that completes a sample booking.
+- **Your AI assistant** — answers realistic customer questions using that business’s hours, prices and policies.
+- **Solis** — A mobile wellness companion with a live wind-down timer, sleep context, reminder controls, and reduced-motion support.
+
+Try it at https://rymthos.dev/your-business.
+
 ## Selected Live Products
 
 - **100ToolCrate** (`https://100toolcrate.com`): A live web platform featuring 100+ browser-based utilities for creators and developers — instant execution, zero tracking scripts, and clean responsive UX.
@@ -213,14 +224,14 @@ Browse product packages, AI services, deliverables, timelines, and optional add-
 
 ---
 
-# A website built around your business — not a template.
+# A website built around your business.
 
 > Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180.
 
 URL: https://rymthos.dev/services/website-development
 Type: service
 
-Rymthos Dev designs and develops fast, responsive websites for founders, service businesses and growing teams. You get a clear scope, a fixed quote and the source code when the work is done.
+We design responsive sites for founders and growing teams, from a single launch page to a complete business website.
 
 ## Starting scope
 
@@ -287,7 +298,7 @@ Contact: contact@rymthos.dev · WhatsApp: +880 1400 788 738
 URL: https://rymthos.dev/services/flutter-app-development
 Type: service
 
-We build practical Flutter apps for founders who need a working first release without maintaining two separate native codebases. Scope stays focused on one clear user journey, with offline behaviour and store handover planned from the start.
+Launch on Android and iOS from a single Flutter codebase, with offline support and store submission planned from the start.
 
 ## Starting scope
 
@@ -342,14 +353,14 @@ Contact: contact@rymthos.dev · WhatsApp: +880 1400 788 738
 
 ---
 
-# AI that removes a repetitive task — with a human still in control.
+# AI that takes care of repetitive tasks.
 
 > Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup.
 
 URL: https://rymthos.dev/services/ai-automation
 Type: service
 
-Rymthos Dev builds focused AI chatbots and workflow automations for enquiries, documents, bookings and catalogue content. The goal is a measurable reduction in manual work, not an AI feature added for its own sake.
+Give your team a head start on customer replies, appointment bookings, and document processing while keeping the final decision in human hands.
 
 ## Starting scope
 
@@ -406,14 +417,14 @@ Contact: contact@rymthos.dev · WhatsApp: +880 1400 788 738
 
 ---
 
-# An online store you own — from product page to dispatch.
+# An online store you own, from product page to dispatch.
 
 > Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450.
 
 URL: https://rymthos.dev/services/ecommerce-development
 Type: service
 
-We build focused e-commerce websites for brands that need a clean buying journey and practical order operations. Your catalogue, checkout, payment accounts and customer data stay under your control.
+We build online stores that keep your catalogue, checkout, payment accounts, and customer data under your control.
 
 ## Starting scope
 
@@ -475,7 +486,7 @@ Contact: contact@rymthos.dev · WhatsApp: +880 1400 788 738
 URL: https://rymthos.dev/guides/flutter-app-cost
 Type: guide
 
-A focused Flutter MVP at Rymthos Dev starts at $350, while a broader dual-platform release starts at $800. The honest answer for any custom app is that the finished user journeys, backend and integrations determine the price — not the number of screens alone.
+A focused Flutter MVP starts at $350 and a broader dual-platform release starts at $800. Here is how the features, backend, and integrations affect your quote.
 
 ## Flutter app pricing at a glance
 Add-on prices are starting points for this studio, not an industry average. A fixed quote follows a written scope so you know what is included before paying a deposit.
@@ -600,7 +611,7 @@ Type: case-study
 100ToolCrate is a live web platform offering more than 100 free online tools for developers, designers and students. The product brief is simple: solve a small task quickly, without an account, advertising clutter or an unnecessary upload step.
 
 ## The product problem
-Many simple utility tasks — formatting JSON, converting a value or generating an asset — are wrapped in signup walls, heavy pages and distracting advertising. 100ToolCrate organises those tasks into one consistent interface so visitors can get an answer and leave.
+Formatting JSON or converting a value can mean navigating signup walls, heavy pages, and distracting ads. 100ToolCrate organises those tasks into one consistent interface so visitors can get an answer and leave.
 
 ## The implementation approach
 - Client-side processing for tasks that do not require a server

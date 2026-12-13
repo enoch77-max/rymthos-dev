@@ -82,24 +82,34 @@ export default function SendStep({
         <div className="hp-field" aria-hidden="true">
           <label>
             Company
-            <input type="text" name="company" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => onHoneypot(e.target.value)} />
+            <input
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => onHoneypot(e.target.value)}
+            />
           </label>
         </div>
       </div>
 
       <div className="bd-send__submit">
-        <button type="submit" className="btn-primary" disabled={sending}>
-          {sending ? 'Sending…' : 'Send my project'}
-          <span className="btn-primary__arrow"><ArrowUpRight size={14} aria-hidden /></span>
+        <button type="submit" className="button button-small" disabled={sending}>
+          {sending ? 'Sending...' : 'Send my project'} <ArrowUpRight aria-hidden />
         </button>
         <p>
           No payment now. You get a written scope and fixed quote first
           {onOpenLegal && (
             <>
               {' · '}
-              <button type="button" onClick={() => onOpenLegal('terms')}>Terms</button>
+              <button type="button" onClick={() => onOpenLegal('terms')}>
+                Terms
+              </button>
               {' & '}
-              <button type="button" onClick={() => onOpenLegal('privacy')}>Privacy</button>
+              <button type="button" onClick={() => onOpenLegal('privacy')}>
+                Privacy
+              </button>
             </>
           )}
         </p>

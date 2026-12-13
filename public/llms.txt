@@ -7,6 +7,7 @@ Direct studio communication, transparent fixed-scope pricing, 50/50 milestone pr
 
 - [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
 - [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
+- [See Your Business, Built](https://rymthos.dev/your-business): Pick your type of business and see your website, customer app, AI assistant and dashboard working together. [Markdown](https://rymthos.dev/your-business.md)
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
 - [Content Index](https://rymthos.dev/.well-known/content-index.json): Machine-readable index of service, guide and case-study pages.
 - [RSS Feed](https://rymthos.dev/feed.xml): New service guides and case studies.

@@ -1,11 +1,6 @@
 import type { Offer } from '../../data/offers';
 
-/**
- * Miniature, CSS-only website mockups — one per website type.
- * Pure DOM + transforms, no images, so they cost nothing to load and stay
- * crisp at any size. Their micro-animations only run on the active card
- * (`.offer-card.is-active .om-anim`), keeping the deck cheap to render.
- */
+// Lightweight sample sites for the draggable package preview.
 export default function OfferMock({ offer }: { offer: Offer }) {
   const { accent, surface, fg, bg } = offer;
   const ink = '#181818';
@@ -153,7 +148,9 @@ function renderMock(m: Offer['mock']) {
       return (
         <div className="flex h-full flex-col gap-1.5 p-2.5 text-[#1d4a40]">
           <div className="flex items-baseline justify-between">
-            <span className="font-display text-[13px] font-extrabold italic tracking-[-0.02em]">Tonight’s menu</span>
+            <span className="font-display text-[13px] font-extrabold tracking-[-0.02em] italic">
+              Tonight’s menu
+            </span>
             <span className="rounded-full bg-[#1d4a40] px-1.5 py-[1px] font-mono text-[6.5px] text-[#ffcf3a] uppercase">
               Book
             </span>
@@ -168,7 +165,10 @@ function renderMock(m: Offer['mock']) {
               className="om-anim om-slide flex items-center gap-1.5 border-b border-dashed border-[#1d4a40]/25 pb-1"
               style={{ animationDelay: `${i * 120}ms` }}
             >
-              <span className="h-4 w-4 shrink-0 rounded-full" style={{ background: ['#ffcf3a', '#e33225', '#ff8a5b'][i] }} />
+              <span
+                className="h-4 w-4 shrink-0 rounded-full"
+                style={{ background: ['#ffcf3a', '#e33225', '#ff8a5b'][i] }}
+              />
               <span className="flex-1 truncate text-[8.5px] font-semibold">{d}</span>
               <span className="font-mono text-[8px] font-bold">${p}</span>
             </div>
@@ -190,7 +190,7 @@ function renderMock(m: Offer['mock']) {
             {['AX', 'NORD', 'Kite', 'VOLT'].map((l, i) => (
               <span
                 key={l}
-                className="om-anim om-fade font-display text-[9px] font-extrabold tracking-[-0.02em] opacity-40"
+                className="om-anim om-fade font-display text-[9px] font-extrabold tracking-[-0.02em] opacity-70"
                 style={{ animationDelay: `${i * 300}ms` }}
               >
                 {l}
@@ -213,7 +213,9 @@ function renderMock(m: Offer['mock']) {
           <div className="col-span-2 flex flex-col gap-1.5 border-l border-black/10 pl-2">
             {[0, 1, 2].map((i) => (
               <div key={i} className="flex flex-col gap-0.5">
-                <span className="font-mono text-[6.5px] tracking-[0.1em] uppercase opacity-50">0{i + 1}</span>
+                <span className="font-mono text-[6.5px] tracking-[0.1em] uppercase opacity-70">
+                  0{i + 1}
+                </span>
                 <Bar w="100%" h={3} o={0.55} />
                 <Bar w="65%" h={3} o={0.25} />
               </div>
@@ -232,8 +234,18 @@ function renderMock(m: Offer['mock']) {
                 'linear-gradient(90deg, rgba(24,24,24,.07) 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(rgba(24,24,24,.07) 1px, transparent 1px) 0 0 / 18px 18px, #fff7f2',
             }}
           />
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 110" preserveAspectRatio="none">
-            <path d="M0 80 C 50 60, 80 95, 130 55 S 190 40, 200 30" stroke="#ff8a5b" strokeWidth="5" fill="none" opacity=".5" />
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 200 110"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 80 C 50 60, 80 95, 130 55 S 190 40, 200 30"
+              stroke="#ff8a5b"
+              strokeWidth="5"
+              fill="none"
+              opacity=".5"
+            />
           </svg>
           {[
             [22, 30],
@@ -241,7 +253,10 @@ function renderMock(m: Offer['mock']) {
             [78, 26],
           ].map(([l, t], i) => (
             <span key={i} className="absolute" style={{ left: `${l}%`, top: `${t}%` }}>
-              <span className="om-anim om-ping absolute -inset-1.5 rounded-full bg-[#181818]/25" style={{ animationDelay: `${i * 400}ms` }} />
+              <span
+                className="om-anim om-ping absolute -inset-1.5 rounded-full bg-[#181818]/25"
+                style={{ animationDelay: `${i * 400}ms` }}
+              />
               <span className="relative block rounded-full border-2 border-white bg-[#181818] px-1.5 py-[1px] font-mono text-[7px] font-bold text-white">
                 {['New', 'View', 'Tour'][i]}
               </span>

@@ -2,26 +2,32 @@ import { useEffect } from 'react';
 import { Head } from 'vite-react-ssg';
 import { allServices } from '../../data/servicesData';
 import { FAQ_ITEMS } from '../../data/faq';
+import { BUSINESSES } from '../../data/businesses';
 import type { RouteView } from '../../types';
 import type { LandingPage } from '../../content/landingPages';
 
 const SITE_URL = 'https://rymthos.dev';
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-const OG_IMAGE_ALT = 'Rymthos Dev — independent product builder';
+const OG_IMAGE_ALT = 'Rymthos Dev, an independent software studio';
 
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/#founder`;
 
-const HOME_TITLE = 'Web Development, Mobile Apps & AI Automation Studio | Rymthos Dev';
+const HOME_TITLE = 'Rymthos Dev | Websites, Mobile Apps & AI Automation';
 const HOME_DESCRIPTION =
   'Custom website design, Flutter app development and AI chatbot & workflow automation from $180. Fixed prices, 50/50 milestones, full code ownership. Bangladesh-based, working worldwide.';
-const SERVICES_TITLE = 'Services & Pricing: Websites, E-Commerce, Apps & AI Automation | Rymthos Dev';
+const SERVICES_TITLE =
+  'Services & Pricing: Websites, E-Commerce, Apps & AI Automation | Rymthos Dev';
 const SERVICES_DESCRIPTION =
   'Starting prices for custom websites, online stores, Flutter mobile apps, SaaS MVPs and AI chatbots, voice agents and workflow automation. Fixed scope, quoted in writing.';
-const BUILDER_TITLE = 'Project Builder — Configure & Price Your Build | Rymthos Dev';
+const BUILDER_TITLE = 'Project Builder | Rymthos Dev';
 const BUILDER_DESCRIPTION =
-  'Pick your package, answer three scope questions, add power-ups, choose hosting and care — live discounted pricing, agency comparison, one-tap project brief.';
+  'Choose a project, add features, and compare hosting and care plans. See an itemized estimate and send your brief to Rymthos Dev.';
+const BUSINESS_TITLE =
+  'See Your Business, Built: Website, App, AI Assistant & Dashboard | Rymthos Dev';
+const BUSINESS_DESCRIPTION =
+  'Pick your type of business and type its name. See your website, your customers’ booking app, an AI assistant answering real questions and your owner dashboard, working together as one system.';
 
 const websiteSchema = {
   '@type': 'WebSite',
@@ -121,9 +127,56 @@ const builderSchema = {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Project builder', item: `${SITE_URL}/builder` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Project builder',
+            item: `${SITE_URL}/builder`,
+          },
         ],
       },
+    },
+    organizationSchema,
+  ],
+};
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}/your-business#webpage`,
+      url: `${SITE_URL}/your-business`,
+      name: BUSINESS_TITLE,
+      description: BUSINESS_DESCRIPTION,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORGANIZATION_ID },
+      inLanguage: 'en-US',
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Your business, built',
+            item: `${SITE_URL}/your-business`,
+          },
+        ],
+      },
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Business types you can preview',
+      numberOfItems: BUSINESSES.length,
+      itemListElement: BUSINESSES.map((demo) => ({
+        '@type': 'CreativeWork',
+        name: `${demo.label}: website, app, assistant and dashboard`,
+        description: demo.web.headline,
+        genre: demo.label,
+        url: `${SITE_URL}/your-business?type=${demo.id}`,
+        creator: { '@id': ORGANIZATION_ID },
+      })),
     },
     organizationSchema,
   ],
@@ -231,7 +284,7 @@ function buildLandingSchema(page: LandingPage) {
                 price: String(page.price.usd),
                 priceCurrency: 'USD',
                 url: canonical,
-                description: `${page.price.label} — starting scope, final quote agreed in writing`,
+                description: `${page.price.label}: starting scope, final quote agreed in writing`,
               },
             }
           : {}),
@@ -270,7 +323,12 @@ function buildLandingSchema(page: LandingPage) {
         '@id': breadcrumbId,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: page.kind === 'case-study' ? 'Work' : 'Services', item: parent },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: page.kind === 'case-study' ? 'Work' : 'Services',
+            item: parent,
+          },
           { '@type': 'ListItem', position: 3, name: page.eyebrow, item: canonical },
         ],
       },
@@ -349,7 +407,9 @@ function syncHead(
     [
       'name',
       'robots',
-      (noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
+      noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ],
     ['property', 'og:type', 'website'],
     ['property', 'og:site_name', 'Rymthos Dev'],
@@ -403,11 +463,54 @@ export default function Seo({ view, page }: { view: RouteView; page?: LandingPag
   const isServices = view === 'services';
   const notFound = view === 'not-found';
   const isBuilder = view === 'builder';
-  const title = notFound ? 'Page not found | Rymthos Dev' : page ? page.metaTitle : isServices ? SERVICES_TITLE : isBuilder ? BUILDER_TITLE : HOME_TITLE;
-  const description = notFound ? 'The requested page could not be found. Browse Rymthos Dev services and project guides.' : page ? page.description : isServices ? SERVICES_DESCRIPTION : isBuilder ? BUILDER_DESCRIPTION : HOME_DESCRIPTION;
-  const canonical = page ? `${SITE_URL}${page.path}` : isServices ? `${SITE_URL}/services` : isBuilder ? `${SITE_URL}/builder` : `${SITE_URL}/`;
-  const schema = page ? buildLandingSchema(page) : isServices ? servicesSchema : isBuilder ? builderSchema : homeSchema;
-  const markdownPath = page ? `${page.path}.md` : isServices ? '/services.md' : '/index.md';
+  const isBusiness = view === 'business';
+  const title = notFound
+    ? 'Page not found | Rymthos Dev'
+    : page
+      ? page.metaTitle
+      : isServices
+        ? SERVICES_TITLE
+        : isBuilder
+          ? BUILDER_TITLE
+          : isBusiness
+            ? BUSINESS_TITLE
+            : HOME_TITLE;
+  const description = notFound
+    ? 'The requested page could not be found. Browse Rymthos Dev services and project guides.'
+    : page
+      ? page.description
+      : isServices
+        ? SERVICES_DESCRIPTION
+        : isBuilder
+          ? BUILDER_DESCRIPTION
+          : isBusiness
+            ? BUSINESS_DESCRIPTION
+            : HOME_DESCRIPTION;
+  const canonical = page
+    ? `${SITE_URL}${page.path}`
+    : isServices
+      ? `${SITE_URL}/services`
+      : isBuilder
+        ? `${SITE_URL}/builder`
+        : isBusiness
+          ? `${SITE_URL}/your-business`
+          : `${SITE_URL}/`;
+  const schema = page
+    ? buildLandingSchema(page)
+    : isServices
+      ? servicesSchema
+      : isBuilder
+        ? builderSchema
+        : isBusiness
+          ? businessSchema
+          : homeSchema;
+  const markdownPath = page
+    ? `${page.path}.md`
+    : isServices
+      ? '/services.md'
+      : isBusiness
+        ? '/your-business.md'
+        : '/index.md';
 
   useEffect(() => {
     syncHead(title, description, canonical, schema, notFound, markdownPath);
@@ -424,7 +527,11 @@ export default function Seo({ view, page }: { view: RouteView; page?: LandingPag
       <meta name="author" content="Rymthos Dev" />
       <meta
         name="robots"
-        content={notFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+        content={
+          notFound
+            ? 'noindex, nofollow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        }
       />
       <link rel="canonical" href={canonical} />
 
@@ -453,10 +560,17 @@ export default function Seo({ view, page }: { view: RouteView; page?: LandingPag
       <link rel="service-desc" type="application/json" href="/api/openapi.json" />
       <link rel="service-doc" href="/llms.txt" type="text/plain" />
       <link rel="describedby" href={markdownPath} type="text/markdown" />
-      <link rel="alternate" type="application/rss+xml" title="Rymthos Dev guides and case studies" href="/feed.xml" />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="Rymthos Dev guides and case studies"
+        href="/feed.xml"
+      />
       <link rel="me" href="https://github.com/enoch77-max" />
 
-      <script type="application/ld+json" data-seo="jsonld">{JSON.stringify(schema)}</script>
+      <script type="application/ld+json" data-seo="jsonld">
+        {JSON.stringify(schema)}
+      </script>
     </Head>
   );
 }

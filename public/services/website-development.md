@@ -1,11 +1,11 @@
-# A website built around your business — not a template.
+# A website built around your business.
 
 > Custom website development for businesses, portfolios and booking sites. Mobile-first design, on-page SEO, contact forms and full code ownership from $180.
 
 URL: https://rymthos.dev/services/website-development
 Type: service
 
-Rymthos Dev designs and develops fast, responsive websites for founders, service businesses and growing teams. You get a clear scope, a fixed quote and the source code when the work is done.
+We design responsive sites for founders and growing teams, from a single launch page to a complete business website.
 
 ## Starting scope
 

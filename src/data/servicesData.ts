@@ -107,7 +107,7 @@ export const allServices: ServiceItem[] = [
     title: 'AI Website Concierge & Knowledge Assistant',
     tag: 'AI CHATBOT',
     shortDesc:
-      'A branded 24/7 AI chat assistant trained on your website, PDFs, pricing, and FAQs — answers visitors, captures leads, and hands off to WhatsApp.',
+      'An AI assistant answers questions using your website, PDFs, and FAQs, then hands off to your team on WhatsApp.',
     fullDesc:
       'We configure an AI assistant around your approved service information, pricing, and FAQs using OpenAI or Claude. It can answer routine questions, collect enquiry details, and route conversations to your business when a person needs to follow up.',
     startingPrice: { usd: 200, bdt: 23000 },
@@ -235,7 +235,7 @@ export const allServices: ServiceItem[] = [
     shortDesc:
       'Fast online stores and restaurant/retail ordering systems with Stripe/PayPal or bKash/Nagad checkout, inventory tracking, and courier dispatch.',
     fullDesc:
-      'Launch a custom online store or table/counter ordering system that you own 100% — without paying monthly percentage cuts to third-party platforms. Supports international cards (Stripe, PayPal, Apple Pay) and Bangladeshi payment rails (bKash, Nagad, SSLCommerz, Cash on Delivery), complete with an easy admin dashboard for products, orders, discounts, and courier booking.',
+      'Manage products, orders, discounts, and deliveries for your online store or point of sale from one dashboard. Accept payment through Stripe, PayPal, Apple Pay, bKash, Nagad, SSLCommerz, or cash on delivery.',
     startingPrice: { usd: 450, bdt: 50000 },
     timeline: '10–14 days',
     stack: ['Next.js', 'Supabase / PostgreSQL', 'Stripe', 'bKash & Nagad', 'Tailwind CSS'],
@@ -317,7 +317,7 @@ export const allServices: ServiceItem[] = [
     title: 'Website Redesign, Speed Tune-Up & AI Upgrade',
     tag: 'REVAMP',
     shortDesc:
-      'Transform an outdated, slow, or clunky website into a fast, modern, high-trust digital experience — while keeping your existing domain and SEO.',
+      'Refresh a slow or outdated website while keeping your domain and search rankings in mind.',
     fullDesc:
       'If a site looks dated on mobile or is difficult to navigate, we can refresh its interface and improve the page structure. Existing URLs are reviewed before changes; migration and redirects are scoped to help protect search visibility. AI chat or WhatsApp enquiries can be added where they fit.',
     startingPrice: { usd: 230, bdt: 25000 },

@@ -1,11 +1,11 @@
-# AI that removes a repetitive task — with a human still in control.
+# AI that takes care of repetitive tasks.
 
 > Practical AI chatbots, lead automation, document processing and voice booking from $200. Human approval, your provider accounts and no AI-usage markup.
 
 URL: https://rymthos.dev/services/ai-automation
 Type: service
 
-Rymthos Dev builds focused AI chatbots and workflow automations for enquiries, documents, bookings and catalogue content. The goal is a measurable reduction in manual work, not an AI feature added for its own sake.
+Give your team a head start on customer replies, appointment bookings, and document processing while keeping the final decision in human hands.
 
 ## Starting scope
 

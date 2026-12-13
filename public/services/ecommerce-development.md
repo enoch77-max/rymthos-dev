@@ -1,11 +1,11 @@
-# An online store you own — from product page to dispatch.
+# An online store you own, from product page to dispatch.
 
 > Custom e-commerce development with catalogue, checkout, order admin, Stripe or bKash/Nagad payments and courier integrations. Full store ownership from $450.
 
 URL: https://rymthos.dev/services/ecommerce-development
 Type: service
 
-We build focused e-commerce websites for brands that need a clean buying journey and practical order operations. Your catalogue, checkout, payment accounts and customer data stay under your control.
+We build online stores that keep your catalogue, checkout, payment accounts, and customer data under your control.
 
 ## Starting scope
 

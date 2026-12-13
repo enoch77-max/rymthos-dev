@@ -3,9 +3,9 @@ import App from './App';
 
 export const routes: RouteRecord[] = [
   { path: '/', element: <App /> },
-  { path: '/studio', element: <App /> },
   { path: '/services', element: <App /> },
   { path: '/builder', element: <App /> },
+  { path: '/your-business', element: <App /> },
   { path: '/services/:slug', element: <App /> },
   { path: '/guides/:slug', element: <App /> },
   { path: '/work/:slug', element: <App /> },

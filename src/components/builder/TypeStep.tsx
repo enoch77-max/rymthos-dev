@@ -1,21 +1,28 @@
-import { Check } from 'lucide-react';
-import { Doodle } from '../ui/Doodle';
 import {
-  BUILD_KINDS,
-  listPrice, listPriceBdt, money, savePct,
-  type BuildKind,
-} from '../../data/builder';
+  AppWindow,
+  Bot,
+  Check,
+  PanelsTopLeft,
+  PencilLine,
+  ShoppingBag,
+  Smartphone,
+} from 'lucide-react';
+import { BUILD_KINDS, money, type BuildKind, type Tier } from '../../data/builder';
 import type { Currency } from '../../types';
 
-/**
- * STEP 01 — What are you building?
- * One elegant card per project type: icon, name, outcome, from-price on the
- * right, and a filled dot on selection. Picking a type reveals its packages
- * (or a description field for "Other") — nothing else is on screen yet.
- */
+const icons = {
+  website: PanelsTopLeft,
+  ai: Bot,
+  store: ShoppingBag,
+  mobile: Smartphone,
+  webapp: AppWindow,
+  other: PencilLine,
+};
+
 export default function TypeStep({
   currency,
   kind,
+  tiers,
   tierId,
   otherNote,
   onKind,
@@ -24,6 +31,7 @@ export default function TypeStep({
 }: {
   currency: Currency;
   kind: BuildKind;
+  tiers: Tier[];
   tierId: string;
   otherNote: string;
   onKind: (k: BuildKind) => void;
@@ -38,26 +46,27 @@ export default function TypeStep({
         {BUILD_KINDS.map((k) => {
           const on = k.id === kind;
           const from = k.tiers[0];
+          const Icon = icons[k.id];
           return (
             <button
               key={k.id}
               type="button"
               role="radio"
+              tabIndex={on ? 0 : -1}
               aria-checked={on}
               onClick={() => onKind(k.id)}
               className={`bd-kind tone-${k.tone} ${on ? 'is-on' : ''}`}
             >
-              <span className="bd-kind__ico"><Doodle name={k.icon} tone={k.tone} size={26} /></span>
+              <Icon size={23} strokeWidth={1.7} />
               <span className="bd-kind__copy">
                 <strong>{k.label}</strong>
-                <small>{k.line}</small>
+                <small>
+                  {from ? `From ${money(from.usd, from.bdt, currency)}` : 'Custom quote'}
+                </small>
               </span>
-              {from && (
-                <span className="bd-kind__from">
-                  from {money(from.usd, from.bdt, currency)}
-                </span>
-              )}
-              <span className="bd-kind__check" aria-hidden>{on && <Check size={13} strokeWidth={3.2} />}</span>
+              <span className="bd-kind__check" aria-hidden>
+                {on && <Check size={13} strokeWidth={3.2} />}
+              </span>
             </button>
           );
         })}
@@ -75,31 +84,36 @@ export default function TypeStep({
         </label>
       ) : (
         <div className="bd-tiers" role="radiogroup" aria-label={`${active.label} packages`}>
-          {active.tiers.map((t) => {
+          <h3>Choose a package</h3>
+          {tiers.map((t) => {
             const on = t.id === tierId;
-            const lp = listPrice(t.usd);
             return (
               <button
                 key={t.id}
                 type="button"
                 role="radio"
+                tabIndex={on ? 0 : -1}
                 aria-checked={on}
                 onClick={() => onTier(t.id)}
                 className={`bd-tier ${on ? 'is-on' : ''}`}
               >
                 <span className="bd-tier__head">
+                  <span className="bd-kind__check" aria-hidden>
+                    {on && <Check size={13} strokeWidth={3} />}
+                  </span>
                   <strong>{t.name}</strong>
                   <span className="bd-tier__days">{t.days}</span>
                 </span>
                 <ul>
                   {t.lines.map((line) => (
-                    <li key={line}><Check size={13} strokeWidth={2.4} aria-hidden />{line}</li>
+                    <li key={line}>
+                      <Check size={13} strokeWidth={2.4} aria-hidden />
+                      {line}
+                    </li>
                   ))}
                 </ul>
                 <span className="bd-tier__price">
-                  <s>{money(lp, listPriceBdt(t.bdt), currency)}</s>
                   <strong>{money(t.usd, t.bdt, currency)}</strong>
-                  <em>save {savePct(lp, t.usd)}%</em>
                 </span>
               </button>
             );

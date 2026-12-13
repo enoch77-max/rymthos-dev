@@ -63,6 +63,17 @@ Modern development tools and AI-assisted workflows keep delivery efficient. Clie
 
 ---
 
+## See Your Business, Built
+
+Visitors choose their type of business (restaurant, salon and spa, clinic, boutique, fitness studio or consultancy), type its name, and see one connected system assembled around it:
+
+- **Your website** — the public site, with the right headline, hours and call to action for that kind of business.
+- **Your customers’ app** — booking, ordering and reminders from the phone, with a working flow that completes a sample booking.
+- **Your AI assistant** — answers realistic customer questions using that business’s hours, prices and policies.
+- **Solis** — A mobile wellness companion with a live wind-down timer, sleep context, reminder controls, and reduced-motion support.
+
+Try it at https://rymthos.dev/your-business.
+
 ## Selected Live Products
 
 - **100ToolCrate** (`https://100toolcrate.com`): A live web platform featuring 100+ browser-based utilities for creators and developers — instant execution, zero tracking scripts, and clean responsive UX.

@@ -3,7 +3,7 @@
   "healthy": true,
   "service": "rymthos-dev",
   "version": "1.0.0",
-  "timestamp": "2026-12-11T10:25:29.163Z",
+  "timestamp": "2026-12-13T17:42:40.218Z",
   "services": {
     "leadPipeline": "operational",
     "webAudit": "operational"

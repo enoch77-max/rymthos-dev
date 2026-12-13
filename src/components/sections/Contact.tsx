@@ -1,220 +1,220 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, FileText, KeyRound, Mail, MessageCircle, Wallet } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { ArrowUpRight, Check, X } from 'lucide-react';
 import type { LegalDoc } from '../../types';
 import type { FormBriefPayload } from '../../utils/calculatorBrief';
+import { BUDGET_BANDS } from '../../data/builder';
 import { WA_NUMBER, EMAIL } from '../../lib/lead';
 import { deliverBrief } from '../../lib/sendBrief';
 
 const TYPES = ['Website', 'AI System', 'E-Commerce', 'Mobile App', 'Web App', 'Other'];
-const BUDGETS = ['Not sure yet', 'Under $200', '$200–$500', '$500–$1,000', '$1,000–$2,500', '$2,500+'];
+const BLANK = { type: 'Website', budget: 'Not sure yet', message: '' };
 
-export default function Contact({
-  onOpenLegal,
-  initialBrief,
-  onClearBrief,
-  onOpenCalculator,
-}: {
+interface ContactProps {
   onOpenLegal: (doc: LegalDoc) => void;
-  initialBrief?: FormBriefPayload | null;
-  onClearBrief?: () => void;
-  onOpenCalculator?: () => void;
-}) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'delivered' | 'fallback'>('idle');
-  const [hp, setHp] = useState('');
-  const [form, setForm] = useState({ name: '', email: '', type: 'Website', budget: 'Not sure yet', message: '' });
+  initialBrief: FormBriefPayload | null;
+  onClearBrief: () => void;
+}
 
-  useEffect(() => {
-    if (!initialBrief) return;
-    setForm((current) => ({
-      ...current,
-      type: initialBrief.type || current.type,
-      budget: initialBrief.budget || current.budget,
-      message: initialBrief.message || current.message,
-    }));
-    setStatus('idle');
-  }, [initialBrief]);
+export default function Contact({ onOpenLegal, initialBrief, onClearBrief }: ContactProps) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'fallback'>('idle');
+  const [form, setForm] = useState(() => ({
+    name: '',
+    email: '',
+    type: initialBrief?.type || BLANK.type,
+    budget: initialBrief?.budget || BLANK.budget,
+    message: initialBrief?.message || '',
+  }));
+  const sending = status === 'sending';
+  const text = [
+    'Hello Rymthos team,',
+    '',
+    form.name && `Name: ${form.name}`,
+    form.email && `Email: ${form.email}`,
+    `Project: ${form.type}`,
+    `Budget: ${form.budget}`,
+    '',
+    form.message,
+  ].join('\n');
+  const whatsapp = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const email = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry: ${form.type}`)}&body=${encodeURIComponent(text)}`;
 
-  const briefText = () =>
-    [
-      'Hello Rymthos team,',
-      '',
-      `Name: ${form.name || 'Not provided'}`,
-      `Email: ${form.email || 'Not provided'}`,
-      `Project: ${form.type}`,
-      `Budget: ${form.budget}`,
-      '',
-      form.message,
-    ].join('\n');
-
-  const openWhatsApp = () =>
-    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(briefText())}`, '_blank', 'noopener,noreferrer');
-
-  const openEmail = () => {
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project enquiry: ${form.type}`)}&body=${encodeURIComponent(briefText())}`;
-  };
-
-  const submit = async (event: React.FormEvent) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (hp) {
-      setStatus('delivered');
-      return;
-    }
+    if (sending || new FormData(event.currentTarget).get('company')) return;
     setStatus('sending');
-    const delivered = await deliverBrief(form);
-    if (delivered) setStatus('delivered');
-    else {
-      openWhatsApp();
-      setStatus('fallback');
-    }
+    const sent = await deliverBrief(form);
+    if (sent) onClearBrief();
+    setStatus(sent ? 'sent' : 'fallback');
   };
 
-  const done = status === 'delivered' || status === 'fallback';
+  const clear = () => {
+    onClearBrief();
+    setForm((old) => ({ ...old, ...BLANK }));
+  };
 
   return (
-    <section id="contact" className="contact">
-      <div className="shell">
-        <div className="sec-head" data-reveal>
-          <span className="sec-head__left">09 / Contact</span>
-          <span className="sec-head__right">Rough description is fine</span>
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <img
+        src="/images/dusk.webp"
+        width="2048"
+        height="1152"
+        loading="lazy"
+        alt=""
+        className="contact-dusk"
+      />
+      <div className="shell split">
+        <div className="split-heading">
+          <h2 id="contact-title" className="page-title">
+            Let&apos;s <span className="pixel">talk</span>
+          </h2>
+          <p>Tell us what you have in mind. We&apos;ll get back to you within one business day.</p>
+          <a href={`mailto:${EMAIL}`} className="inline-action">
+            {EMAIL} <ArrowUpRight />
+          </a>
         </div>
-
-        <div className="contact__panel" data-reveal="fade">
-          <div className="shell contact__grid">
-            <div className="contact__intro">
-              <h2 className="t-h2">
-                Have something in mind? <em>Let’s make it real.</em>
-              </h2>
-              <p className="lede">
-                A rough description is enough. You’ll get a practical scope and a fixed quote within
-                one business day.
-              </p>
-              <ul className="contact-promises">
-                <li>
-                  <FileText size={17} aria-hidden /> Scope and price in writing
-                </li>
-                <li>
-                  <Wallet size={17} aria-hidden /> 50% to start, 50% after preview
-                </li>
-                <li>
-                  <KeyRound size={17} aria-hidden /> 100% yours when it’s done
-                </li>
-              </ul>
-              <div className="contact-direct">
-                <span>Or reach out directly</span>
-                <a href={`mailto:${EMAIL}`}>
-                  <Mail size={18} aria-hidden /> {EMAIL}
-                </a>
-                <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle size={18} aria-hidden /> WhatsApp <ArrowUpRight size={16} aria-hidden />
+        {status === 'sent' || status === 'fallback' ? (
+          <div className="contact-result" role="status">
+            {status === 'sent' ? (
+              <>
+                <h3>
+                  <Check /> Brief received
+                </h3>
+                <p>
+                  Thanks, {form.name}. We&apos;ll reply to {form.email} within one business day.
+                </p>
+                <button
+                  type="button"
+                  className="inline-action"
+                  onClick={() => {
+                    clear();
+                    setStatus('idle');
+                  }}
+                >
+                  Write another message
+                </button>
+              </>
+            ) : (
+              <>
+                <h3>Send your brief directly</h3>
+                <p>
+                  We couldn&apos;t deliver your message. Your details are ready to send by email or
+                  WhatsApp.
+                </p>
+                <div className="flex flex-wrap items-center gap-6">
+                  <a className="button button-lime button-small" href={email}>
+                    Email <ArrowUpRight />
+                  </a>
+                  <a className="inline-action" href={whatsapp} target="_blank" rel="noreferrer">
+                    WhatsApp <ArrowUpRight />
+                  </a>
+                  <button type="button" className="inline-action" onClick={() => setStatus('idle')}>
+                    Edit brief
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        ) : (
+          <form className="contact-form" onSubmit={submit}>
+            {initialBrief && (
+              <div className="prefill-note">
+                <span>Project details added</span>
+                <button type="button" onClick={clear}>
+                  Clear <X size={14} />
+                </button>
+              </div>
+            )}
+            <div className="contact-pair contact-names">
+              <label>
+                Name
+                <input
+                  name="name"
+                  required
+                  autoComplete="name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="Your name"
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  name="email"
+                  required
+                  type="email"
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.com"
+                />
+              </label>
+            </div>
+            <div className="contact-pair">
+              <label>
+                Project type
+                <select
+                  name="type"
+                  value={form.type}
+                  onChange={(e) => setForm({ ...form, type: e.target.value })}
+                >
+                  {TYPES.map((type) => (
+                    <option key={type}>{type}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Budget (USD)
+                <select
+                  name="budget"
+                  value={form.budget}
+                  onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                >
+                  {BUDGET_BANDS.map((band) => (
+                    <option key={band}>{band}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <label>
+              Project details
+              <textarea
+                name="message"
+                required
+                rows={3}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                placeholder="What do you want to build?"
+              />
+            </label>
+            <div className="hp-field" aria-hidden="true">
+              <label>
+                Company
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+            <div>
+              <div className="contact-actions">
+                <button type="submit" disabled={sending} className="button button-lime">
+                  {sending ? 'Sending...' : 'Send brief'} <ArrowUpRight />
+                </button>
+                <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-action">
+                  WhatsApp <ArrowUpRight />
                 </a>
               </div>
+              <p className="form-terms">
+                By sending, you accept our{' '}
+                <button type="button" onClick={() => onOpenLegal('terms')}>
+                  terms
+                </button>{' '}
+                and{' '}
+                <button type="button" onClick={() => onOpenLegal('privacy')}>
+                  privacy policy
+                </button>
+                .
+              </p>
             </div>
-
-            <div className="form-card" data-reveal style={{ '--d': '.1s' } as React.CSSProperties}>
-              {done ? (
-                <div className="form-success" role="status">
-                  <span>
-                    <Check size={24} aria-hidden />
-                  </span>
-                  <h3>{status === 'delivered' ? 'Brief received.' : 'Your brief is ready.'}</h3>
-                  <p>
-                    {status === 'delivered'
-                      ? 'Your note is in our inbox — reply within one business day.'
-                      : 'WhatsApp opened with your details. Tap send there to deliver it.'}
-                  </p>
-                  {status === 'fallback' && (
-                    <button type="button" className="btn btn--accent btn-small" onClick={openWhatsApp}>
-                      Open WhatsApp again <ArrowUpRight size={14} aria-hidden />
-                    </button>
-                  )}
-                  <div>
-                    <button type="button" className="text-link" onClick={openEmail}>
-                      Send by email instead
-                    </button>
-                    <button type="button" className="text-link" onClick={() => setStatus('idle')}>
-                      Write another
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={submit} className="contact-form">
-                  {initialBrief && (
-                    <div className="loaded-brief">
-                      <span>
-                        <Check size={14} aria-hidden />
-                        {initialBrief.estimate
-                          ? `${initialBrief.estimate.planName} · ${initialBrief.estimate.buildTotalFormatted}`
-                          : `${initialBrief.type} package loaded`}
-                      </span>
-                      <div>
-                        {onOpenCalculator && <button type="button" onClick={onOpenCalculator}>Open builder</button>}
-                        {onClearBrief && <button type="button" onClick={() => { onClearBrief(); setForm((c) => ({ ...c, message: '' })); }}>Clear</button>}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="form-row">
-                    <label>
-                      Name
-                      <input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" />
-                    </label>
-                    <label>
-                      Email
-                      <input required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" />
-                    </label>
-                  </div>
-
-                  <fieldset>
-                    <legend>What are you building?</legend>
-                    <div className="type-chips" role="radiogroup" aria-label="Project type">
-                      {TYPES.map((type) => (
-                        <button key={type} type="button" role="radio" aria-checked={form.type === type} onClick={() => setForm({ ...form, type })}>
-                          {type}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  <label>
-                    Budget <span>(optional)</span>
-                    <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })}>
-                      {BUDGETS.map((budget) => (
-                        <option key={budget}>{budget}</option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label>
-                    Tell us about it
-                    <textarea required rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="The problem, the goal, and any deadline you have." />
-                  </label>
-
-                  <div className="hp" aria-hidden="true">
-                    <label>
-                      Company
-                      <input type="text" name="company" value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" />
-                    </label>
-                  </div>
-
-                  <div className="form-submit">
-                    <button type="submit" disabled={status === 'sending'} className="btn btn-primary">
-                      {status === 'sending' ? 'Sending…' : 'Send project brief'}
-                      <ArrowUpRight size={16} aria-hidden />
-                    </button>
-                    <button type="button" onClick={openWhatsApp} className="text-link">
-                      Use WhatsApp instead <ArrowUpRight size={14} aria-hidden />
-                    </button>
-                  </div>
-                  <p className="form-terms">
-                    By sending this form you accept the{' '}
-                    <button type="button" onClick={() => onOpenLegal('terms')}>terms</button> &amp;{' '}
-                    <button type="button" onClick={() => onOpenLegal('privacy')}>privacy policy</button>.
-                  </p>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
+          </form>
+        )}
       </div>
     </section>
   );

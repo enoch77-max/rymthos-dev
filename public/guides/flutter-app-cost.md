@@ -5,7 +5,7 @@
 URL: https://rymthos.dev/guides/flutter-app-cost
 Type: guide
 
-A focused Flutter MVP at Rymthos Dev starts at $350, while a broader dual-platform release starts at $800. The honest answer for any custom app is that the finished user journeys, backend and integrations determine the price — not the number of screens alone.
+A focused Flutter MVP starts at $350 and a broader dual-platform release starts at $800. Here is how the features, backend, and integrations affect your quote.
 
 ## Flutter app pricing at a glance
 Add-on prices are starting points for this studio, not an industry average. A fixed quote follows a written scope so you know what is included before paying a deposit.

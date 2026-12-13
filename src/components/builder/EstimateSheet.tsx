@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronUp } from 'lucide-react';
+import { useBodyScrollLock, useFocusTrap } from '../../hooks';
 
 export interface SheetLine {
   label: string;
@@ -14,7 +15,7 @@ export interface SheetGroup {
 }
 
 /**
- * The live price sheet, pinned to the bottom of the builder.
+ * Desktop sidebar and mobile price sheet. Below 961px the breakdown slides up.
  *
  * Collapsed: total + primary action. Tap the handle or drag it up and the
  * itemised breakdown opens ABOVE the bar, so the total and the button never
@@ -26,10 +27,7 @@ export default function EstimateSheet({
   groups,
   total,
   totalLabel,
-  crossed,
-  savings,
   note,
-  compare,
   primaryLabel,
   onPrimary,
   onWhatsApp,
@@ -38,19 +36,20 @@ export default function EstimateSheet({
   groups: SheetGroup[];
   total: string;
   totalLabel: string;
-  crossed?: string;
-  savings?: string;
   note?: string;
-  compare?: { agency: string; yours: string; pct: number };
   primaryLabel: string;
   onPrimary: () => void;
   onWhatsApp?: () => void;
   onEmail?: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [wide, setWide] = useState(false);
   const [dragH, setDragH] = useState<number | null>(null);
   const [maxH, setMaxH] = useState(0);
   const innerRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useBodyScrollLock(open);
+  useFocusTrap(open, sheetRef);
   const drag = useRef<{ y: number; startH: number; maxH: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
 
@@ -65,10 +64,17 @@ export default function EstimateSheet({
   // Re-measure whenever the content or the viewport changes.
   useEffect(() => {
     measure();
-  }, [groups, compare, open, measure]);
+  }, [groups, open, measure]);
   useEffect(() => {
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    const update = () => {
+      const sidebar = window.matchMedia('(min-width: 961px)').matches;
+      setWide(sidebar);
+      if (sidebar) setOpen(false);
+      measure();
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
   }, [measure]);
 
   useEffect(() => {
@@ -114,8 +120,8 @@ export default function EstimateSheet({
     setOpen((v) => !v);
   };
 
-  const height = dragH ?? (open ? maxH : 0);
-  const expanded = open || dragH !== null;
+  const height = wide ? 'auto' : (dragH ?? (open ? maxH : 0));
+  const expanded = wide || open || dragH !== null;
 
   return (
     <>
@@ -124,7 +130,13 @@ export default function EstimateSheet({
         onClick={() => setOpen(false)}
         aria-hidden
       />
-      <div className={`bd-sheet ${open ? 'is-open' : ''} ${dragH !== null ? 'is-dragging' : ''}`} data-lenis-prevent>
+      <div
+        ref={sheetRef}
+        className={`bd-sheet ${open ? 'is-open' : ''} ${dragH !== null ? 'is-dragging' : ''}`}
+        role={open ? 'dialog' : 'region'}
+        aria-label="Project estimate"
+        aria-modal={open || undefined}
+      >
         <button
           type="button"
           className="bd-sheet__handle"
@@ -143,7 +155,12 @@ export default function EstimateSheet({
           </span>
         </button>
 
-        <div id="bd-sheet-body" className="bd-sheet__body" style={{ height }} aria-hidden={!expanded}>
+        <div
+          id="bd-sheet-body"
+          className="bd-sheet__body"
+          style={{ height }}
+          aria-hidden={!expanded}
+        >
           <div ref={innerRef} className="bd-sheet__inner">
             {groups.map((group) => (
               <section key={group.title} className="bd-sheet__group">
@@ -162,23 +179,9 @@ export default function EstimateSheet({
               </section>
             ))}
 
-            {compare && (
-              <div className="bd-sheet__compare">
-                <div>
-                  <span>Typical agency estimate</span>
-                  <s>{compare.agency}</s>
-                </div>
-                <div className="is-yours">
-                  <span>With Rymthos</span>
-                  <strong>{compare.yours}</strong>
-                </div>
-                <em>about {compare.pct}% less — same scope, written quote, full code ownership</em>
-              </div>
-            )}
-
             {(onWhatsApp || onEmail) && (
               <div className="bd-sheet__alt">
-                <span>Send this another way:</span>
+                <span>Share via</span>
                 {onWhatsApp && (
                   <button type="button" tabIndex={expanded ? 0 : -1} onClick={onWhatsApp}>
                     WhatsApp <ArrowUpRight size={12} aria-hidden />
@@ -195,16 +198,21 @@ export default function EstimateSheet({
         </div>
 
         <div className="bd-sheet__bar">
-          <div className="bd-sheet__totals">
+          <div className="bd-sheet__totals" aria-live="polite">
             <span className="bd-sheet__label">{totalLabel}</span>
             <span className="bd-sheet__price">
               <strong>{total}</strong>
-              {crossed && <s>{crossed}</s>}
-              {savings && <em>{savings}</em>}
             </span>
             {note && <span className="bd-sheet__note">{note}</span>}
           </div>
-          <button type="button" className="bd-sheet__cta" onClick={onPrimary}>
+          <button
+            type="button"
+            className="bd-sheet__cta button button-small"
+            onClick={() => {
+              setOpen(false);
+              onPrimary();
+            }}
+          >
             {primaryLabel} <ArrowUpRight size={15} aria-hidden />
           </button>
         </div>

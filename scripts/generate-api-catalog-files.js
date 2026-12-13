@@ -38,6 +38,7 @@ function writeSitemap(baseDir) {
     { loc: 'https://rymthos.dev/', priority: '1.0', changefreq: 'weekly', image: true },
     { loc: 'https://rymthos.dev/services', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://rymthos.dev/builder', priority: '0.8', changefreq: 'monthly' },
+    { loc: 'https://rymthos.dev/your-business', priority: '0.9', changefreq: 'monthly' },
     { loc: 'https://rymthos.dev/docs/api.html', priority: '0.5', changefreq: 'monthly' },
     ...LANDING_PAGES.map((page) => ({
       loc: `https://rymthos.dev${page.path}`,

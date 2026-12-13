@@ -21,6 +21,7 @@ export async function deliverBrief(brief: BriefInput): Promise<boolean> {
     try {
       const response = await fetch(API_ENDPOINT, {
         method: 'POST',
+        signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...brief, kind: 'project' }),
       });
@@ -34,6 +35,7 @@ export async function deliverBrief(brief: BriefInput): Promise<boolean> {
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,

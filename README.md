@@ -1,21 +1,8 @@
-# Rymthos Interface Lab
-
-The home page is the Rymthos Studio portfolio. Its hero embeds three working mobile app demos — Roam, Orbit and Sona — with no separate gallery page.
-Roam, Orbit and Sona share one device frame on the homepage, switched with tabs, arrow keys, or the Next app control. There is no separate gallery page. On a
-phone, select a concept by its name or swipe between screens. Focus view enlarges
-the existing prototype without resetting its state.
-
-- **Roam**: save an alpine trail, inspect its notes, and select map waypoints.
-- **Orbit**: send demo funds, view receipts, hide the balance, or freeze a card.
-- **Sona**: play original synthesized audio, seek, change tracks, and save favorites.
-
-These are browser prototypes, not native releases. No real payments are made.
-The portfolio is at `/`; its case studies, service catalogue and project builder keep their original routes. `/studio` is retained as an alias for existing links. Gallery source is in
-`src/components/lab/`, with local artwork and attribution in `public/lab/`.
+# Portfolio-Arena
 
 High-performance engineering portfolio and agency platform built with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Static Site Generation (`vite-react-ssg`).
 
-**Live studio:** [rymthos.dev](https://rymthos.dev) · [Services & pricing](https://rymthos.dev/services) · [Website cost guide](https://rymthos.dev/guides/website-cost) · [Flutter app cost guide](https://rymthos.dev/guides/flutter-app-cost)
+**Live studio:** [rymthos.dev](https://rymthos.dev) · [See your business built](https://rymthos.dev/your-business) · [Services & pricing](https://rymthos.dev/services) · [Website cost guide](https://rymthos.dev/guides/website-cost) · [Flutter app cost guide](https://rymthos.dev/guides/flutter-app-cost)
 
 Public work: [100ToolCrate case study](https://rymthos.dev/work/100toolcrate) · [Salah Companion Flutter case study](https://rymthos.dev/work/salah-companion)
 
@@ -24,32 +11,44 @@ Public work: [100ToolCrate case study](https://rymthos.dev/work/100toolcrate) ·
 ## Quick Start
 
 ### 1. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 2. Local Development
+
 ```bash
 npm run dev
 ```
+
 Starts the local development server with Hot Module Replacement (HMR).
 
-### 3. Verification & Tests
-```bash
-npm test
-```
-Runs the automated verification suite checking API catalog generation, RFC 9727 discovery, and markdown content negotiation.
+### 3. Production Build
 
-### 4. Production Build
 ```bash
 npm run build
 ```
-Generates production SSG static files in `dist/`.
+
+Generates the static routes in `dist/`, keeps the prerendered home in `dist/index.ssg.html`, and creates a self-contained `dist/index.html` for Arena. The standalone entry uses browser history when hosted at the site root and in-memory navigation when embedded.
+
+### 4. Verification & Tests
+
+```bash
+npm test
+```
+
+Run after building. The tests check the generated files, API catalog, RFC 9727 discovery, and Markdown content negotiation.
 
 ### 5. Preview Production Build
+
 ```bash
 npm run preview
 ```
+
+### Updating Images and Fonts
+
+The artwork in `public/images/` and the fonts in `public/fonts/` are served locally. The home screen and eye layer use the same artwork coordinates; keep their proportions aligned. After adding or replacing any binary assets, refresh the text-only backup with `node scripts/restore-binary-assets.mjs --snapshot`.
 
 ---
 
@@ -60,6 +59,7 @@ Portfolio-Arena/
 ├── src/                          # Frontend source code
 │   ├── assets/                   # Vector graphics, logos, photos
 │   ├── components/               # Modular UI components (modals, layout, sections, UI)
+│   ├── components/business/      # "Your business, built" configurator: website, app, assistant, dashboard
 │   ├── content/                  # Site markdown, copy, and API definitions
 │   ├── data/                     # Services, tech stack, and portfolio data
 │   ├── hooks/                    # React custom hooks (currency, routes, etc.)
@@ -90,9 +90,9 @@ Copy `.env.example` to `.env` when deploying or connecting to live backend servi
 cp .env.example .env
 ```
 
-| Variable | Description |
-|---|---|
-| `VITE_LEAD_API` | Endpoint URL for the lead intake pipeline |
-| `VITE_AUDIT_API` | Endpoint URL for the web audit analysis service |
-| `VITE_SUPABASE_URL` | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Public Supabase anonymous client key |
+| Variable                 | Description                                     |
+| ------------------------ | ----------------------------------------------- |
+| `VITE_LEAD_API`          | Endpoint URL for the lead intake pipeline       |
+| `VITE_AUDIT_API`         | Endpoint URL for the web audit analysis service |
+| `VITE_SUPABASE_URL`      | Supabase project URL                            |
+| `VITE_SUPABASE_ANON_KEY` | Public Supabase anonymous client key            |

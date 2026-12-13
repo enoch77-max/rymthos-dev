@@ -8,7 +8,7 @@ Type: case-study
 100ToolCrate is a live web platform offering more than 100 free online tools for developers, designers and students. The product brief is simple: solve a small task quickly, without an account, advertising clutter or an unnecessary upload step.
 
 ## The product problem
-Many simple utility tasks — formatting JSON, converting a value or generating an asset — are wrapped in signup walls, heavy pages and distracting advertising. 100ToolCrate organises those tasks into one consistent interface so visitors can get an answer and leave.
+Formatting JSON or converting a value can mean navigating signup walls, heavy pages, and distracting ads. 100ToolCrate organises those tasks into one consistent interface so visitors can get an answer and leave.
 
 ## The implementation approach
 - Client-side processing for tasks that do not require a server

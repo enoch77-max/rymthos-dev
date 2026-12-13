@@ -5,7 +5,7 @@
 URL: https://rymthos.dev/services/flutter-app-development
 Type: service
 
-We build practical Flutter apps for founders who need a working first release without maintaining two separate native codebases. Scope stays focused on one clear user journey, with offline behaviour and store handover planned from the start.
+Launch on Android and iOS from a single Flutter codebase, with offline support and store submission planned from the start.
 
 ## Starting scope
 

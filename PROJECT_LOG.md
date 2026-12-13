@@ -15,6 +15,16 @@ Authoritative main repository for Rymthos Dev — a high-performance personal po
 
 ## Update & Commit History
 
+### [2026-12-13] — Portfolio Advance Full Replacement
+- **Archive Source**: `D:\Websites\Website designs\Portfolio-Arena\portfolio-advance.zip`
+- **Backup Archive**: `D:\Websites\portfolio old.zip`
+- **Author**: `enoch77-max`
+- **Type**: Full Visual & Architecture Replacement
+- **Summary**:
+  - Replaced the previous portfolio build with the latest `portfolio-advance.zip` release (Meadow/CRT hero + `Soundscape`, `YourBusiness` simulator + `/your-business` route, `Offers` carousel, `AiStudio` workflows, inline `Estimator`, `/services`, `/builder`, and all 8 guide/service/case-study pages).
+  - Removed all superseded files from the previous build so zero conflicts remain.
+  - Verified `npm run typecheck`, `npm run build` (12 static pages + API catalog + single-file preview), and `npm test` passing cleanly.
+
 ### [a4084bc] — 2026-12-11 13:26:43 (+03:00)
 - **Archive Source**: `D:\Websites\Website designs\Portfolio-Arena\portfolio.zip`
 - **Author**: `enoch77-max`

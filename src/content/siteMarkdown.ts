@@ -81,6 +81,17 @@ Modern development tools and AI-assisted workflows keep delivery efficient. Clie
 
 ---
 
+## See Your Business, Built
+
+Visitors choose their type of business (restaurant, salon and spa, clinic, boutique, fitness studio or consultancy), type its name, and see one connected system assembled around it:
+
+- **Your website** — the public site, with the right headline, hours and call to action for that kind of business.
+- **Your customers’ app** — booking, ordering and reminders from the phone, with a working flow that completes a sample booking.
+- **Your AI assistant** — answers realistic customer questions using that business’s hours, prices and policies.
+- **Solis** — A mobile wellness companion with a live wind-down timer, sleep context, reminder controls, and reduced-motion support.
+
+Try it at https://rymthos.dev/your-business.
+
 ## Selected Live Products
 
 - **100ToolCrate** (\`https://100toolcrate.com\`): A live web platform featuring 100+ browser-based utilities for creators and developers — instant execution, zero tracking scripts, and clean responsive UX.
@@ -218,10 +229,13 @@ Browse product packages, AI services, deliverables, timelines, and optional add-
 `;
 
 const LANDING_RESOURCES = LANDING_PAGES.map(
-  (page) => `- [${page.metaTitle}](https://rymthos.dev${page.path}) — ${page.description} [Markdown](https://rymthos.dev${page.path}.md)`
+  (page) =>
+    `- [${page.metaTitle}](https://rymthos.dev${page.path}) — ${page.description} [Markdown](https://rymthos.dev${page.path}.md)`
 ).join('\n');
 
-const LANDING_FULL_MARKDOWN = LANDING_PAGES.map((page) => `\n\n---\n\n${landingPageToMarkdown(page)}`).join('');
+const LANDING_FULL_MARKDOWN = LANDING_PAGES.map(
+  (page) => `\n\n---\n\n${landingPageToMarkdown(page)}`
+).join('');
 
 export const LLMS_TXT = `# Rymthos Dev
 > Web development, Flutter mobile app and AI automation studio. Custom websites from $180, e-commerce from $450, mobile/web app MVPs from $350, AI chatbots and workflow automation from $200. Based in Bangladesh, serving clients worldwide; English, Bengali and Arabic.
@@ -232,6 +246,7 @@ Direct studio communication, transparent fixed-scope pricing, 50/50 milestone pr
 
 - [Home Page Overview](https://rymthos.dev/index.md): Studio positioning, services, pricing tiers, and contact channels.
 - [Services Catalog](https://rymthos.dev/services.md): Full breakdown of web, AI automation, e-commerce, and app MVP packages in USD and BDT.
+- [See Your Business, Built](https://rymthos.dev/your-business): Pick your type of business and see your website, customer app, AI assistant and dashboard working together. [Markdown](https://rymthos.dev/your-business.md)
 - [Full Context Document](https://rymthos.dev/llms-full.txt): Consolidated text documentation for AI agents.
 - [Content Index](https://rymthos.dev/.well-known/content-index.json): Machine-readable index of service, guide and case-study pages.
 - [RSS Feed](https://rymthos.dev/feed.xml): New service guides and case studies.

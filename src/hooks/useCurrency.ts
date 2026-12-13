@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { checkRemoteIsBangladesh, detectIsBangladesh } from '../lib/geo';
+import { detectIsBangladesh } from '../lib/geo';
 import type { Currency } from '../types';
 
 export function useCurrency() {
@@ -17,8 +17,6 @@ export function useCurrency() {
   };
 
   useEffect(() => {
-    let active = true;
-
     try {
       const saved = localStorage.getItem('rymthos_currency');
       if (saved === 'USD' || saved === 'BDT') {
@@ -29,20 +27,8 @@ export function useCurrency() {
       // ignore
     }
 
-    if (detectIsBangladesh()) {
-      setCurrencyState('BDT');
-      return;
-    }
-
-    checkRemoteIsBangladesh().then((isBD) => {
-      if (active && isBD) {
-        setCurrencyState('BDT');
-      }
-    });
-
-    return () => {
-      active = false;
-    };
+    // Keep the initial guess local. A delayed IP lookup must not override an explicit choice.
+    if (detectIsBangladesh()) setCurrencyState('BDT');
   }, []);
 
   return { currency, setCurrency };

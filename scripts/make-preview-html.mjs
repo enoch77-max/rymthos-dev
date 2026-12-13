@@ -9,9 +9,9 @@
  */
 import fs from 'node:fs';
 
-const TITLE = 'Rymthos Studio — Websites, Flutter Apps & Interface Lab';
+const TITLE = 'Rymthos Dev | Websites, Mobile Apps &amp; AI Automation';
 const DESCRIPTION =
-  'Independent studio building websites, Flutter apps and practical AI workflows. Explore the Interface Lab, three interactive mobile app concepts.';
+  'Independent product studio building focused websites, apps, online stores and practical AI workflows. Written scope, fixed pricing, full code ownership.';
 const CANONICAL = 'https://rymthos.dev/';
 const OG_IMAGE = 'https://rymthos.dev/og-image.jpg';
 
@@ -33,7 +33,7 @@ const fallback = [
   '<meta property="og:image:type" content="image/jpeg" />',
   '<meta property="og:image:width" content="1200" />',
   '<meta property="og:image:height" content="630" />',
-  '<meta property="og:image:alt" content="Rymthos Dev — websites, apps and practical AI workflows" />',
+  '<meta property="og:image:alt" content="Rymthos Dev, an independent software studio" />',
   '<meta name="twitter:card" content="summary_large_image" />',
   `<meta name="twitter:title" content="${TITLE}" />`,
   `<meta name="twitter:description" content="${DESCRIPTION}" />`,
