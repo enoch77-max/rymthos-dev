@@ -201,7 +201,7 @@ export default function EstimateSheet({
           <div className="bd-sheet__totals" aria-live="polite">
             <span className="bd-sheet__label">{totalLabel}</span>
             <span className="bd-sheet__price">
-              <strong>{total}</strong>
+              <strong key={total}>{total}</strong>
             </span>
             {note && <span className="bd-sheet__note">{note}</span>}
           </div>

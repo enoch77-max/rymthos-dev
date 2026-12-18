@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // A quiet, locally synthesized loop. No audio or network activity before the first click.
-function playMeadow(ctx: AudioContext) {
+function playValley(ctx: AudioContext) {
   const volume = ctx.createGain();
   volume.gain.value = 0.24;
   volume.connect(ctx.destination);
@@ -45,6 +45,7 @@ export default function Soundscape() {
   const [playing, setPlaying] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const stop = useRef<(() => void) | null>(null);
+  const [available, setAvailable] = useState(true);
 
   const silence = () => {
     stop.current?.();
@@ -53,6 +54,7 @@ export default function Soundscape() {
   };
 
   useEffect(() => {
+    if (!window.AudioContext) setAvailable(false);
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) silence();
     });
@@ -68,22 +70,29 @@ export default function Soundscape() {
     };
   }, []);
 
+  if (!available) return null;
+
   return (
     <button
       ref={button}
       type="button"
-      aria-label="Ambient sound"
       aria-pressed={playing}
       className="sound"
       onClick={() => {
         if (playing) return silence();
-        const audio = new AudioContext();
-        void audio.resume();
-        stop.current = playMeadow(audio);
-        setPlaying(true);
+        try {
+          const audio = new AudioContext();
+          void audio.resume().catch(silence);
+          stop.current = playValley(audio);
+          setPlaying(true);
+        } catch {
+          setAvailable(false);
+        }
       }}
     >
       <span className="sound-wave" aria-hidden="true">
+        <i />
+        <i />
         <i />
         <i />
         <i />

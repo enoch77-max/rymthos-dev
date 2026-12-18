@@ -69,7 +69,7 @@ export default function LandingPageView({ page, currency, onCurrencyChange, onCo
             ) : (
               <>
                 {words.slice(0, -1).join(' ')}{' '}
-                <span className="pixel">{words[words.length - 1]}</span>
+                <em className="accent-type">{words[words.length - 1]}</em>
               </>
             )}
           </h1>

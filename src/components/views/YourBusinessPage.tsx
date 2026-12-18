@@ -1,7 +1,6 @@
-import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import BusinessStudio from '../business/BusinessStudio';
-import { PIECES } from '../../data/businesses';
 import type { Currency } from '../../types';
 
 const PROMISES = [
@@ -22,40 +21,18 @@ const PROMISES = [
 export default function YourBusinessPage({ currency }: { currency: Currency }) {
   return (
     <article className="ybp">
-      <header className="ybp-hero">
+      <header className="ybp-hero page-sky">
         <div className="shell">
-          <Link className="ybp-back" to="/">
+          <Link className="back-link" to="/#your-business">
             <ArrowLeft aria-hidden="true" /> Back to the studio
           </Link>
-          <div className="ybp-hero-grid">
-            <div>
-              <p className="ybp-kicker">
-                <span aria-hidden="true" /> See it built for you
-              </p>
-              <h1>
-                Your business, <span className="pixel">built.</span>
-              </h1>
-              <p className="ybp-lead">
-                Choose your kind of business and give it a name. Then scroll: your website, your
-                customers’ app, your AI assistant and your dashboard — one system, all talking to
-                each other.
-              </p>
-              <a className="button button-lime" href="#website">
-                Start with your website <ArrowDown aria-hidden="true" />
-              </a>
-            </div>
-            <ol className="ybp-pieces" aria-label="What you will see">
-              {PIECES.map((piece, index) => (
-                <li key={piece.id}>
-                  <span className="mono">0{index + 1}</span>
-                  <div>
-                    <b>{piece.label}</b>
-                    <p>{piece.copy}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <h1 className="page-title">
+            Your business, <em className="accent-type">built.</em>
+          </h1>
+          <p className="body-copy">
+            Try your website, book something in the app, and watch the booking appear in your
+            dashboard.
+          </p>
         </div>
       </header>
 
@@ -63,11 +40,8 @@ export default function YourBusinessPage({ currency }: { currency: Currency }) {
 
       <section className="ybp-work" aria-labelledby="ybp-work-title">
         <div className="shell">
-          <p className="ybp-kicker ybp-kicker--light">
-            <span aria-hidden="true" /> How we work
-          </p>
-          <h2 id="ybp-work-title">
-            No surprises, <span className="pixel">no lock-in.</span>
+          <h2 id="ybp-work-title" className="title">
+            How we <em className="accent-type">work</em>
           </h2>
           <ul className="ybp-work-grid">
             {PROMISES.map((item, index) => (
@@ -81,7 +55,7 @@ export default function YourBusinessPage({ currency }: { currency: Currency }) {
           <div className="ybp-work-cta">
             <p>Ready when you are.</p>
             <div>
-              <Link className="button button-lime" to="/builder">
+              <Link className="button button-light" to="/builder">
                 Start a project <ArrowUpRight aria-hidden="true" />
               </Link>
               <Link className="button button-ghost" to="/#contact">

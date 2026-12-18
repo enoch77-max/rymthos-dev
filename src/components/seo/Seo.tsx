@@ -8,7 +8,8 @@ import type { LandingPage } from '../../content/landingPages';
 
 const SITE_URL = 'https://rymthos.dev';
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-const OG_IMAGE_ALT = 'Rymthos Dev, an independent software studio';
+const OG_IMAGE_ALT =
+  'Rymthos.dev, an independent software studio, with Scout flying over the mountains';
 
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Approach from './Approach';
 import Stack from './Stack';
+import { Reveal } from '../ui/Studio';
 
 const TABS = [
   ['studio', 'About us'],
@@ -20,14 +22,26 @@ export default function About() {
     <section id="about" className="sec about" aria-labelledby="about-title">
       <div className="shell">
         <figure>
-          <img src="/photo.jpg" width="640" height="800" loading="lazy" alt="Md. Billal Hossain" />
+          <div className="portrait">
+            <motion.img
+              src="/photo.jpg"
+              width="640"
+              height="800"
+              loading="lazy"
+              alt="Md. Billal Hossain"
+              initial={{ scale: 1.12 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
           <figcaption>
             Md. Billal Hossain <span>Founder &amp; Lead Engineer</span>
           </figcaption>
         </figure>
-        <div>
+        <Reveal>
           <h2 id="about-title" className="title">
-            The <span className="pixel">studio</span>
+            The <em className="accent-type">studio</em>
           </h2>
           <div className="tabs" role="group" aria-label="About the studio">
             {TABS.map(([slug, label]) => (
@@ -39,6 +53,13 @@ export default function About() {
                 onClick={() => setTab(slug)}
               >
                 {label}
+                {slug === tab && (
+                  <motion.span
+                    className="tab-line"
+                    layoutId="about-tab"
+                    transition={{ type: 'spring', stiffness: 390, damping: 34 }}
+                  />
+                )}
               </button>
             ))}
           </div>
@@ -46,7 +67,7 @@ export default function About() {
             {tab === 'studio' ? (
               <>
                 <p className="studio-intro">
-                  Rymthos Dev is an independent software studio based in Bangladesh, working with
+                  Rymthos.dev is an independent software studio based in Bangladesh, working with
                   clients worldwide.
                 </p>
                 <p className="body-copy">
@@ -64,7 +85,7 @@ export default function About() {
               <Stack />
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

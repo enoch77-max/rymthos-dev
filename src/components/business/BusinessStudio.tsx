@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   Briefcase,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Dumbbell,
   MessageCircle,
@@ -29,6 +30,7 @@ import {
 } from '../../data/businesses';
 import { money } from '../../data/builder';
 import type { Currency } from '../../types';
+import { Reveal } from '../ui/Studio';
 
 const ICONS: Record<BusinessId, typeof UtensilsCrossed> = {
   restaurant: UtensilsCrossed,
@@ -61,51 +63,69 @@ function slugify(name: string) {
 
 function Controls({
   business,
-  name,
   typedName,
   onType,
   onName,
+  compact,
 }: {
   business: BusinessProfile;
-  name: string;
   typedName: string;
   onType: (id: BusinessId) => void;
   onName: (value: string) => void;
+  compact?: boolean;
 }) {
   return (
     <div className="bz-controls">
-      <div className="bz-types" role="group" aria-label="Choose your type of business">
-        {BUSINESSES.map((item) => {
-          const Icon = ICONS[item.id];
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={business.id === item.id}
-              onClick={() => onType(item.id)}
+      {compact ? (
+        <label className="bz-name">
+          <span>Business type</span>
+          <span className="bz-name-field">
+            <select
+              value={business.id}
+              onChange={(event) => onType(event.target.value as BusinessId)}
             >
-              <Icon aria-hidden="true" />
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
+              {BUSINESSES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={18} aria-hidden="true" />
+          </span>
+        </label>
+      ) : (
+        <div className="bz-types" role="group" aria-label="Choose your type of business">
+          {BUSINESSES.map((item) => {
+            const Icon = ICONS[item.id];
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={business.id === item.id}
+                onClick={() => onType(item.id)}
+              >
+                <Icon aria-hidden="true" />
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
       <label className="bz-name">
         <span>Your business name</span>
         <span className="bz-name-field">
           <input
+            aria-label="Your business name"
             value={typedName}
             maxLength={NAME_LIMIT}
             onChange={(event) => onName(cleanName(event.target.value))}
             placeholder={business.defaultName}
             autoComplete="organization"
           />
-          {typedName ? (
+          {typedName && (
             <button type="button" aria-label="Clear name" onClick={() => onName('')}>
               <X aria-hidden="true" />
             </button>
-          ) : (
-            <em>e.g. {name}</em>
           )}
         </span>
       </label>
@@ -128,14 +148,11 @@ function Website({
 }) {
   const { web } = business;
   return (
-    <div className="bz-site">
+    <div className="bz-site" key={business.id}>
       <div className="bz-site-nav">
-        <strong className={business.serif ? 'is-serif' : ''}>{name}</strong>
-        <nav aria-label={`${name} website sections`}>
-          {web.nav.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </nav>
+        <strong className={business.serif ? 'is-serif' : ''} title={name}>
+          {name}
+        </strong>
         <button type="button" className="bz-site-navcta" onClick={onBook}>
           {web.cta}
         </button>
@@ -158,7 +175,6 @@ function Website({
             <button type="button" className="bz-site-cta" onClick={onBook}>
               {web.cta} <ArrowRight aria-hidden="true" />
             </button>
-            <span className="bz-site-secondary">{web.secondary}</span>
           </div>
         </div>
       </div>
@@ -225,7 +241,9 @@ function App({
           <i aria-hidden="true" />
         </div>
         <header className="bz-phone-head">
-          <strong className={business.serif ? 'is-serif' : ''}>{name}</strong>
+          <strong className={business.serif ? 'is-serif' : ''} title={name}>
+            {name}
+          </strong>
           <span>
             <Bell aria-hidden="true" />
           </span>
@@ -488,9 +506,10 @@ export default function BusinessStudio({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const params = useMemo(() => new URLSearchParams(location.search), [location.search]);
-  const [typeId, setTypeId] = useState<BusinessId>(() => getBusiness(params.get('type')).id);
-  const [typedName, setTypedName] = useState(() => cleanName(params.get('name') ?? ''));
+  const [initial] = useState(() => new URLSearchParams(location.search));
+  const [ready, setReady] = useState(false);
+  const [typeId, setTypeId] = useState<BusinessId>(BUSINESSES[0].id);
+  const [typedName, setTypedName] = useState('');
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [reset, setReset] = useState(0);
   const appRef = useRef<HTMLDivElement>(null);
@@ -498,9 +517,15 @@ export default function BusinessStudio({
   const business = getBusiness(typeId);
   const name = typedName.trim() || business.defaultName;
 
+  useEffect(() => {
+    setTypeId(getBusiness(initial.get('type')).id);
+    setTypedName(cleanName(initial.get('name') ?? ''));
+    setReady(true);
+  }, [initial]);
+
   // Keep the page URL shareable, without polluting history.
   useEffect(() => {
-    if (compact) return;
+    if (compact || !ready) return;
     const next = new URLSearchParams();
     if (typeId !== BUSINESSES[0].id) next.set('type', typeId);
     if (typedName.trim()) next.set('name', typedName.trim());
@@ -508,7 +533,16 @@ export default function BusinessStudio({
     if (search !== location.search) {
       navigate({ pathname: location.pathname, search, hash: location.hash }, { replace: true });
     }
-  }, [compact, typeId, typedName, location.pathname, location.search, location.hash, navigate]);
+  }, [
+    compact,
+    ready,
+    typeId,
+    typedName,
+    location.pathname,
+    location.search,
+    location.hash,
+    navigate,
+  ]);
 
   const chooseType = (id: BusinessId) => {
     if (id === typeId) return;
@@ -529,20 +563,32 @@ export default function BusinessStudio({
   const builderLink = `/builder?kind=${business.kind}`;
 
   const scrollToApp = () => {
-    appRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    appRef.current?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
   };
 
   if (compact) {
     return (
       <div className="bz bz--compact" style={style}>
-        <Controls
-          business={business}
-          name={name}
-          typedName={typedName}
-          onType={chooseType}
-          onName={setTypedName}
-        />
-        <div className="bz-frame">
+        <div className="yb-head">
+          <Reveal>
+            <h2 id="yb-title" className="title">
+              See yours <em className="accent-type">built</em>
+            </h2>
+            <p className="body-copy">
+              Enter your business name to preview a website, then try the app, AI assistant, and
+              dashboard.
+            </p>
+          </Reveal>
+          <Controls
+            compact
+            business={business}
+            typedName={typedName}
+            onType={chooseType}
+            onName={setTypedName}
+          />
+        </div>
+        <Reveal className="bz-frame">
           <div className="bz-frame-bar">
             <span className="bz-dots" aria-hidden="true">
               <i />
@@ -556,36 +602,10 @@ export default function BusinessStudio({
             name={name}
             onBook={() => navigate(`/your-business${query}#app`)}
           />
-        </div>
-        <div className="bz-compact-row">
-          <div className="bz-compact-card">
-            <span>
-              <ShoppingBag aria-hidden="true" />
-            </span>
-            <b>Your customers’ app</b>
-            <p>{business.app.title} in two taps, with reminders sent for you.</p>
-          </div>
-          <div className="bz-compact-card">
-            <span>
-              <Sparkles aria-hidden="true" />
-            </span>
-            <b>Your AI assistant</b>
-            <p>“{business.assistant.questions[0].ask}” — answered in seconds, any hour.</p>
-          </div>
-          <div className="bz-compact-card">
-            <span>
-              <MessageCircle aria-hidden="true" />
-            </span>
-            <b>Your dashboard</b>
-            <p>{business.dash.metrics.today[0][0]}, revenue and messages, on one calm screen.</p>
-          </div>
-        </div>
-        <div className="bz-compact-cta">
-          <Link className="button button-lime" to={`/your-business${query}`}>
-            See the whole system for {name} <ArrowUpRight />
-          </Link>
-          <span>Takes about a minute. Nothing to sign up for.</span>
-        </div>
+        </Reveal>
+        <Link className="button" to={`/your-business${query}`}>
+          Try the full demo <ArrowUpRight />
+        </Link>
       </div>
     );
   }
@@ -596,7 +616,6 @@ export default function BusinessStudio({
         <div className="shell">
           <Controls
             business={business}
-            name={name}
             typedName={typedName}
             onType={chooseType}
             onName={setTypedName}
@@ -636,7 +655,7 @@ export default function BusinessStudio({
       <section className="bz-piece bz-piece--pair" id="app" aria-labelledby="bz-app-title">
         <div className="shell">
           <div className="bz-pair">
-            <div ref={appRef}>
+            <div ref={appRef} className="bz-app-pane">
               <header className="bz-piece-head">
                 <span className="bz-step">2</span>
                 <div>
@@ -654,7 +673,7 @@ export default function BusinessStudio({
                 onConfirm={(booking) => setBookings((list) => [booking, ...list].slice(0, 2))}
               />
             </div>
-            <div>
+            <div id="assistant">
               <header className="bz-piece-head">
                 <span className="bz-step">3</span>
                 <div>
@@ -704,9 +723,6 @@ export default function BusinessStudio({
         <div className="shell">
           <div className="bz-summary-grid">
             <div>
-              <p className="bz-summary-kicker">
-                <span aria-hidden="true" /> Where to start
-              </p>
               <h3 id="bz-summary-title">
                 For a {business.label.toLowerCase()} like {name}, we would start here.
               </h3>
@@ -744,7 +760,7 @@ export default function BusinessStudio({
             </ul>
           </div>
           <div className="bz-summary-actions">
-            <Link className="button button-lime" to={builderLink}>
+            <Link className="button" to={builderLink}>
               Get a price for {name} <ArrowUpRight />
             </Link>
             <Link className="inline-action" to="/#contact">

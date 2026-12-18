@@ -202,7 +202,7 @@ export default function Legal({ doc, onClose }: { doc: LegalDoc; onClose: () => 
             Back
           </button>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-paper">
               <Icon className="h-3.5 w-3.5" />
             </span>
             <span className="text-base font-medium lg:text-lg">{title}</span>

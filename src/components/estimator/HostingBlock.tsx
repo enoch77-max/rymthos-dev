@@ -26,7 +26,7 @@ export default function HostingBlock({ currency }: { currency: Currency }) {
       <div className="shell">
         <div className="intro-row">
           <h2 className="title">
-            Hosting <span className="pixel">options</span>
+            Hosting <em className="accent-type">options</em>
           </h2>
           <a
             className="inline-action"

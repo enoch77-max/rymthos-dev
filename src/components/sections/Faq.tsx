@@ -1,29 +1,33 @@
-import { Plus, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FAQ_ITEMS } from '../../data/faq';
+import Fold from '../ui/Fold';
+import { Reveal } from '../ui/Studio';
 
 export default function Faq() {
+  const [open, setOpen] = useState(-1);
   return (
     <section id="faq" aria-labelledby="faq-title" className="shell sec split faq">
-      <div className="split-heading">
+      <Reveal className="split-heading">
         <h2 id="faq-title" className="title">
-          Common
-          <br />
-          <span className="pixel">questions</span>
+          Common <em className="accent-type">questions</em>
         </h2>
         <Link to="/#contact" className="inline-action">
           Ask us something else <ArrowUpRight />
         </Link>
-      </div>
+      </Reveal>
       <div className="folds">
-        {FAQ_ITEMS.map((item) => (
-          <details key={item.q} className="fold" name="faq">
-            <summary>
-              {item.q}
-              <Plus />
-            </summary>
-            <p className="body-copy fold-panel">{item.long}</p>
-          </details>
+        {FAQ_ITEMS.map((item, index) => (
+          <Fold
+            key={item.q}
+            id={`question-${index}`}
+            title={item.q}
+            open={open === index}
+            onToggle={() => setOpen(open === index ? -1 : index)}
+          >
+            <p className="body-copy">{item.long}</p>
+          </Fold>
         ))}
       </div>
     </section>

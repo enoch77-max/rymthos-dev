@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
 import type { Currency, LegalDoc } from '../../types';
 import { EMAIL, WA_NUMBER } from '../../lib/lead';
 import { deliverBrief } from '../../lib/sendBrief';
@@ -575,7 +576,7 @@ export default function BuilderPage({
       <header className="bd-header">
         <div>
           <h1 className="title">
-            Project <span className="pixel">builder</span>
+            Project <em className="accent-type">builder</em>
           </h1>
           <p className="body-copy">Choose what you need. Your estimate updates as you go.</p>
         </div>
@@ -590,11 +591,13 @@ export default function BuilderPage({
             disabled={status === 'sending'}
             onClick={() => goTo(i)}
             aria-current={i === active ? 'step' : undefined}
+            data-complete={i < active}
           >
-            <span className="pixel" aria-hidden="true">
-              0{i + 1}
+            <span className="step-number" aria-hidden="true">
+              {i < active ? <Check size={15} /> : `0${i + 1}`}
             </span>
             {step.label}
+            {i === active && <motion.span layoutId="builder-position" className="tab-line" />}
           </button>
         ))}
       </nav>

@@ -1,10 +1,18 @@
+import { useId, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
 import type { Currency } from '../../types';
 
 export function Wordmark() {
   return (
     <span className="wordmark" aria-hidden="true">
-      <svg viewBox="0 0 22 20" fill="currentColor" fillRule="evenodd">
-        <path d="M3 0h16v1h1v1h1v12h-1v1h-1v1h-5v2h4v2H4v-2h4v-2H3v-1H2v-1H1V2h1V1h1Z M7 4h2v4H7zm6 0h2v4h-2zM5 9h2v1h1v1h6v-1h1V9h2v2h-1v1h-2v1H8v-1H6v-1H5Z" />
+      <svg viewBox="0 0 44 40" fill="currentColor">
+        <path d="M24 13l5-9" fill="none" stroke="currentColor" strokeWidth="3" />
+        <circle cx="30" cy="4" r="3.95" className="signal" />
+        <path d="M0 22a3 3 0 0 1 3-3v12a3 3 0 0 1-3-3zm44 0a3 3 0 0 0-3-3v12a3 3 0 0 0 3-3z" />
+        <path
+          fillRule="evenodd"
+          d="M22 10C9.4 10 5 13 5 24.3 5 35.1 9.8 38 22 38s17-2.9 17-13.7C39 13 34.6 10 22 10ZM13.5 22a2.55 2.55 0 1 1 5.1 0v5.25a2.55 2.55 0 1 1-5.1 0zm11.9 0a2.55 2.55 0 1 1 5.1 0v5.25a2.55 2.55 0 1 1-5.1 0z"
+        />
       </svg>
       Rymthos
     </span>
@@ -18,6 +26,7 @@ export function CurrencySwitch({
   currency: Currency;
   onChange: (value: Currency) => void;
 }) {
+  const id = useId();
   return (
     <div className="currency" role="group" aria-label="Display prices in">
       {(['USD', 'BDT'] as const).map((value) => (
@@ -27,6 +36,14 @@ export function CurrencySwitch({
           aria-pressed={currency === value}
           onClick={() => onChange(value)}
         >
+          {currency === value && (
+            <motion.span
+              aria-hidden="true"
+              layoutId={id}
+              className="currency-highlight"
+              transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+            />
+          )}
           {value}
         </button>
       ))}
@@ -34,10 +51,25 @@ export function CurrencySwitch({
   );
 }
 
-export function PixelDown() {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   return (
-    <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="currentColor">
-      <path d="M7 0h2v13h1v-2h2V9h2V7h2v3h-2v2h-2v2h-2v2H9v1H7v-1H6v-2H4v-2H2v-2H0V7h2v2h2v2h2v2h1V0Z" />
-    </svg>
+    <motion.div
+      className={className}
+      data-reveal=""
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '0px 0px 24px 0px' }}
+    >
+      {children}
+    </motion.div>
   );
 }

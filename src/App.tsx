@@ -41,13 +41,13 @@ export default function App() {
         Skip to content
       </a>
       <Navbar home={view === 'home'} />
-      <main id="main" className={view === 'home' ? undefined : 'subpage'}>
+      <main id="main" key={view} className={view === 'home' ? 'studio-home' : 'subpage'}>
         {view === 'home' && (
           <>
             <Hero />
             <Work />
-            <YourBusiness currency={currency} />
             <Services />
+            <YourBusiness currency={currency} />
             <Pricing {...pricing} />
             <About />
             <Faq />
@@ -72,9 +72,9 @@ export default function App() {
         )}
         {view === 'business' && <YourBusinessPage currency={currency} />}
         {view === 'not-found' && (
-          <section className="shell sec">
+          <section className="shell sec missing">
             <h1 className="page-title">
-              <span className="pixel">404</span> Page not found
+              <span className="accent-type">404</span> Page not found
             </h1>
             <p className="body-copy my-7">
               This link is out of date. Try the home page or browse our services.

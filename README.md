@@ -46,9 +46,11 @@ Run after building. The tests check the generated files, API catalog, RFC 9727 d
 npm run preview
 ```
 
-### Updating Images and Fonts
+### Artwork and Motion
 
-The artwork in `public/images/` and the fonts in `public/fonts/` are served locally. The home screen and eye layer use the same artwork coordinates; keep their proportions aligned.
+The artwork in `public/images/` and the fonts in `public/fonts/` are served locally. Scout's head, body and waving hand use a shared 1344 x 1344 coordinate system. Layer offsets, eye positions and the day/night scene are in `src/sky.css`. The browser synthesizes ambient sound only after a visitor opts in.
+
+`src/components/fx/ServiceField.tsx` draws the service illustrations on one responsive canvas. Each shape samples the same grid so the points can morph between services. The canvas stops rendering off screen, and reduced-motion preferences switch it to a single static frame per selection.
 
 ---
 

@@ -72,16 +72,20 @@ function scrollToAnchor(id: string) {
   };
 }
 
+export function normalizePath(path: string) {
+  return (
+    path
+      .toLowerCase()
+      .replace(/\/index(\.ssg)?\.html$/, '/')
+      .replace(/\/+$/, '') || '/'
+  );
+}
+
 export function useRoute() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const pathname =
-    location.pathname
-      .toLowerCase()
-      // Static servers happily serve /page/index.html; it is the same page.
-      .replace(/\/index(\.ssg)?\.html$/, '/')
-      .replace(/\/+$/, '') || '/';
+  const pathname = normalizePath(location.pathname);
   const landingPage = getLandingPage(pathname);
   const view: RouteView =
     pathname === '/'
@@ -96,6 +100,10 @@ export function useRoute() {
               ? 'landing'
               : 'not-found';
 
+  // Typing in the business demo replaces the query string on every keystroke.
+  // Keep the preview in place while still handling deliberate anchor changes.
+  const routeKey = view === 'business' ? pathname : location.key;
+
   // Restore anchor targets on direct loads and keep route changes at the top.
   // The hash is read from `location.hash` and, as a fallback, from the entry's
   // `state`: the memory router used by the self-contained preview build can
@@ -106,7 +114,7 @@ export function useRoute() {
       return scrollToAnchor(target.slice(1));
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.key, location.pathname, location.hash, location.state]);
+  }, [routeKey, location.pathname, location.hash, location.state]);
 
   const navigateToHome = (anchor?: string) => {
     const hash = anchor && anchor !== '#home' ? anchor : '';

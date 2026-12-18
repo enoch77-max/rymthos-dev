@@ -1,91 +1,96 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { PixelDown } from '../ui/Studio';
 import Soundscape from '../fx/Soundscape';
+import Scout from '../fx/Scout';
 
-function Meadow() {
-  const [hearts, setHearts] = useState(false);
-
-  return (
-    <div className="meadow">
-      <img
-        className="meadow-art"
-        src="/images/meadow.webp"
-        alt=""
-        width="2048"
-        height="1408"
-        fetchPriority="high"
-      />
-      <button
-        className="crt"
-        type="button"
-        aria-label="Give the smiling computer heart eyes"
-        aria-pressed={hearts}
-        onClick={() => setHearts((on) => !on)}
-      >
-        <img
-          className="crt-eyes"
-          src="/images/eyes.webp"
-          alt=""
-          width="400"
-          height="356"
-          fetchPriority="high"
-        />
-        {hearts && (
-          <svg
-            viewBox="0 0 400 356"
-            aria-hidden="true"
-            className="crt-hearts"
-            preserveAspectRatio="none"
-          >
-            <g transform="rotate(-3 187 139) skewX(-6)" fill="currentColor">
-              {[105, 219].map((x) => (
-                <path
-                  key={x}
-                  transform={`translate(${x} 105) scale(7)`}
-                  d="M1 0h3v1h1v1h1V1h1V0h3v1h1v4h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V1h1Z"
-                />
-              ))}
-            </g>
-          </svg>
-        )}
-      </button>
-    </div>
-  );
-}
+// Use deterministic positions so the server and the hydrated sky are identical.
+const motes = Array.from({ length: 23 }, (_, n) => ({
+  left: `${(n * 21.7) % 100}%`,
+  bottom: `${(n * 15.77) % 28}%`,
+  animationDelay: `${-n * 1.1}s`,
+  animationDuration: `${6 + (n % 5)}s`,
+}));
 
 export default function Hero() {
+  const scene = useRef<HTMLElement>(null);
+  const visible = useInView(scene, { initial: true });
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+  const still = paused || !!reduced;
+  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start', 'end start'] });
+  const skyY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const flightY = useTransform(scrollYProgress, [0, 1], ['0%', '-34%']);
+
   return (
-    <section id="home" className="hero" aria-labelledby="studio-name">
-      <div className="shell hero-copy">
-        <p className="availability mono">
-          <span aria-hidden="true" />
-          Available for new projects
-        </p>
-        <h1 id="studio-name">
-          Rymthos <span className="pixel">Dev</span>
-        </h1>
-        <p className="hero-intro">
-          We build the websites, apps and AI assistants your business runs on — designed for owners,
-          not engineers.
-        </p>
-        <div className="hero-actions">
-          <Link className="button" to="/builder">
-            Start a project <ArrowUpRight />
-          </Link>
-          <Link className="button button-glass" to="/your-business">
-            See yours built <ArrowDown />
-          </Link>
-        </div>
+    <section
+      id="home"
+      className="hero"
+      aria-labelledby="studio-name"
+      ref={scene}
+      data-still={still || !visible}
+    >
+      <motion.div className="valley" aria-hidden="true" style={{ y: still ? 0 : skyY }}>
+        <picture>
+          <source
+            media="(max-width: 720px) and (max-aspect-ratio: 4/3)"
+            srcSet="/images/valley-small.webp"
+          />
+          <img src="/images/valley.webp" alt="" fetchPriority="high" width="2048" height="1152" />
+        </picture>
+        <div className="night-sky" />
+      </motion.div>
+      <div className="motes" aria-hidden="true">
+        {motes.map((style, n) => (
+          <i style={style} key={n} />
+        ))}
       </div>
-      <Meadow />
-      <div className="hero-bottom shell mono">
+      <div className="shell hero-stage">
+        <div className="hero-copy">
+          <p className="availability">
+            <span aria-hidden="true" />
+            Available for new projects
+          </p>
+          <h1 id="studio-name">
+            Rymthos<span className="dot">.</span>
+            <em>dev</em>
+          </h1>
+          <p className="hero-intro">
+            An independent software studio building websites, mobile apps, and AI tools for growing
+            businesses.
+          </p>
+          <div className="hero-actions">
+            <Link className="button" to="/builder">
+              Start a project <ArrowUpRight />
+            </Link>
+            <Link className="button button-glass" to="/#work">
+              View our work <ArrowDown />
+            </Link>
+          </div>
+        </div>
+        <motion.div className="scout-stage" style={{ y: still ? 0 : flightY }}>
+          <Scout still={still || !visible} />
+        </motion.div>
+      </div>
+      <div className="hero-bottom shell">
         <Link to="/#work" className="scroll-link">
-          <PixelDown />
+          <span>
+            <ArrowDown size={17} />
+          </span>{' '}
           Scroll to explore
         </Link>
-        <Soundscape />
+        <div className="scene-controls">
+          <Soundscape />
+          <button
+            type="button"
+            className="motion-toggle"
+            aria-label={paused ? 'Play animation' : 'Pause animation'}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+        </div>
       </div>
     </section>
   );

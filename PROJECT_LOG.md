@@ -15,6 +15,15 @@ Authoritative main repository for Rymthos Dev — a high-performance personal po
 
 ## Update & Commit History
 
+### [2026-12-18] — Sky / Scout Visual & Canvas Update
+- **Archive Source**: `rymthos-dev-portfolio.zip` (`D:\Websites\Website designs\Rymthos Dev Portfolio\rymthos-dev-portfolio.zip`)
+- **Author**: `enoch77-max`
+- **Type**: Visual & Interactive Frontend Update
+- **Summary**:
+  - Updated the site from `rymthos-dev-portfolio.zip`, adding the new day/night valley sky theme (`src/sky.css`), animated `Scout` hero mascot, interactive `ServiceField` canvas, and `Fold` accordion component along with updated styles and assets (`public/images/valley*.webp`, `public/images/scout-*.webp`, `public/images/stars.svg`, `public/fonts/instrument-serif-italic.woff2`).
+  - Preserved cleaned `package.json` (excluding duplicate `node` devDependency) and local `.env` / workspace files without re-introducing `.agents/` into Git.
+  - Verified `npm run typecheck`, `npm run build` (12 static pages), and `npm test` passing cleanly.
+
 ### [2026-12-13] — Codebase Cleanup & Dead Asset Removal
 - **Author**: `enoch77-max`
 - **Type**: Maintenance & Performance Cleanup

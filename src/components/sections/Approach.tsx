@@ -10,7 +10,7 @@ export default function Approach() {
     <ol className="process-list">
       {STEPS.map(([label, detail], index) => (
         <li key={label}>
-          <span className="pixel">0{index + 1}</span>
+          <span className="mono">0{index + 1}</span>
           <div>
             <strong>{label}</strong>
             <p>{detail}</p>

@@ -1,13 +1,53 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, X } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { ArrowUpRight, Check, Copy, LoaderCircle, X } from 'lucide-react';
 import type { LegalDoc } from '../../types';
 import type { FormBriefPayload } from '../../utils/calculatorBrief';
 import { BUDGET_BANDS } from '../../data/builder';
 import { WA_NUMBER, EMAIL } from '../../lib/lead';
 import { deliverBrief } from '../../lib/sendBrief';
+import { Reveal } from '../ui/Studio';
 
 const TYPES = ['Website', 'AI System', 'E-Commerce', 'Mobile App', 'Web App', 'Other'];
 const BLANK = { type: 'Website', budget: 'Not sure yet', message: '' };
+
+function EmailAddress() {
+  const address = useRef<HTMLAnchorElement>(null);
+  const [label, setLabel] = useState('Copy email');
+  useEffect(() => {
+    if (label === 'Copy email') return;
+    const reset = window.setTimeout(() => setLabel('Copy email'), 2400);
+    return () => window.clearTimeout(reset);
+  }, [label]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setLabel('Copied');
+    } catch {
+      // Embedded previews can restrict clipboard access. Leave a manual selection ready.
+      if (address.current) window.getSelection()?.selectAllChildren(address.current);
+      setLabel('Copy selected email');
+    }
+  };
+
+  return (
+    <div className="email-row">
+      <a href={`mailto:${EMAIL}`} ref={address} className="inline-action">
+        {EMAIL}
+      </a>
+      <button
+        type="button"
+        className="copy-email"
+        aria-label="Copy email address"
+        onClick={copy}
+        data-active={label !== 'Copy email'}
+      >
+        {label === 'Copied' ? <Check /> : <Copy />}
+        <span role="status">{label}</span>
+      </button>
+    </div>
+  );
+}
 
 interface ContactProps {
   onOpenLegal: (doc: LegalDoc) => void;
@@ -17,6 +57,12 @@ interface ContactProps {
 
 export default function Contact({ onOpenLegal, initialBrief, onClearBrief }: ContactProps) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'fallback'>('idle');
+  const result = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === 'sent' || status === 'fallback') {
+      result.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [status]);
   const [form, setForm] = useState(() => ({
     name: '',
     email: '',
@@ -54,26 +100,16 @@ export default function Contact({ onOpenLegal, initialBrief, onClearBrief }: Con
 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
-      <img
-        src="/images/dusk.webp"
-        width="2048"
-        height="1152"
-        loading="lazy"
-        alt=""
-        className="contact-dusk"
-      />
       <div className="shell split">
-        <div className="split-heading">
+        <Reveal className="split-heading">
           <h2 id="contact-title" className="page-title">
-            Let&apos;s <span className="pixel">talk</span>
+            Let&apos;s <em className="accent-type">talk</em>
           </h2>
           <p>Tell us what you have in mind. We&apos;ll get back to you within one business day.</p>
-          <a href={`mailto:${EMAIL}`} className="inline-action">
-            {EMAIL} <ArrowUpRight />
-          </a>
-        </div>
+          <EmailAddress />
+        </Reveal>
         {status === 'sent' || status === 'fallback' ? (
-          <div className="contact-result" role="status">
+          <div className="contact-result" ref={result} role="status">
             {status === 'sent' ? (
               <>
                 <h3>
@@ -101,7 +137,7 @@ export default function Contact({ onOpenLegal, initialBrief, onClearBrief }: Con
                   WhatsApp.
                 </p>
                 <div className="flex flex-wrap items-center gap-6">
-                  <a className="button button-lime button-small" href={email}>
+                  <a className="button button-light button-small" href={email}>
                     Email <ArrowUpRight />
                   </a>
                   <a className="inline-action" href={whatsapp} target="_blank" rel="noreferrer">
@@ -115,7 +151,7 @@ export default function Contact({ onOpenLegal, initialBrief, onClearBrief }: Con
             )}
           </div>
         ) : (
-          <form className="contact-form" onSubmit={submit}>
+          <form className="contact-form" onSubmit={submit} aria-busy={sending}>
             {initialBrief && (
               <div className="prefill-note">
                 <span>Project details added</span>
@@ -194,8 +230,16 @@ export default function Contact({ onOpenLegal, initialBrief, onClearBrief }: Con
             </div>
             <div>
               <div className="contact-actions">
-                <button type="submit" disabled={sending} className="button button-lime">
-                  {sending ? 'Sending...' : 'Send brief'} <ArrowUpRight />
+                <button type="submit" disabled={sending} className="button button-light">
+                  {sending ? (
+                    <>
+                      Sending... <LoaderCircle className="animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Send brief <ArrowUpRight />
+                    </>
+                  )}
                 </button>
                 <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-action">
                   WhatsApp <ArrowUpRight />

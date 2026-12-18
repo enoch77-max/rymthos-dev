@@ -172,19 +172,21 @@ export default function ServicesPage({ currency, onCurrencyChange, onContact }: 
 
   return (
     <div className="catalog">
-      <div className="shell">
-        <header className="inside-header">
+      <header className="page-sky">
+        <div className="shell">
           <Link className="back-link" to="/#services">
             <ArrowLeft /> Back to the studio
           </Link>
           <h1 className="page-title">
-            Services <span className="pixel">&amp; add-ons</span>
+            Services <em className="accent-type">&amp; add-ons</em>
           </h1>
           <p className="body-copy">
             Compare starting prices, explore what&apos;s included, and add extras to your project
             brief.
           </p>
-        </header>
+        </div>
+      </header>
+      <div className="shell">
         <div className="catalog-tools">
           <div className="catalog-search">
             <Search size={20} />
@@ -242,7 +244,7 @@ export default function ServicesPage({ currency, onCurrencyChange, onContact }: 
       <HostingBlock currency={currency} />
       <nav className="shell sec reading" aria-labelledby="resources">
         <h2 id="resources" className="title">
-          Further <span className="pixel">reading</span>
+          Further <em className="accent-type">reading</em>
         </h2>
         <div>
           {LANDING_PAGES.map((page) => (
@@ -263,7 +265,7 @@ export default function ServicesPage({ currency, onCurrencyChange, onContact }: 
             <button type="button" onClick={() => setSelection([])}>
               Clear
             </button>
-            <button type="button" className="button button-small button-lime" onClick={addToBrief}>
+            <button type="button" className="button button-small button-light" onClick={addToBrief}>
               Add to brief <ArrowUpRight />
             </button>
           </div>
